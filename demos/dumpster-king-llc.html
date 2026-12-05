@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Dumpster King LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #dd1f26;
+      --qc-accent-hover: #b8181e;
+      --qc-accent-soft: rgba(221, 31, 38, 0.16);
+      --qc-header-bg: #151821;
+    }
+  </style>
+</head>
+<body class="qc-dark">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Dumpster King LLC</strong> using publicly posted rates from
+    <a href="https://www.dumpsterkingllc.com/sizes-pricing" target="_blank" rel="noopener noreferrer">dumpsterkingllc.com</a>. Not affiliated with Dumpster King LLC.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Dumpster King LLC: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Reply to our email or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Just reply "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://www.dumpsterkingllc.com/sizes-pricing" target="_blank" rel="noopener noreferrer">https://www.dumpsterkingllc.com/sizes-pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Dumpster King LLC",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Dumpster King LLC · Ankeny & Des Moines Metro, IA",
+  "phoneDisplay": "(515) 988-2454",
+  "phoneClean": "+15159882454",
+  "enableSms": true,
+  "sourceUrl": "https://www.dumpsterkingllc.com/sizes-pricing",
+  "defaultTierIdx": 2,
+  "maxYards": 40,
+  "defaultDurationLabel": "7-day rental",
+  "overweightRate": 60,
+  "projects": [
+    {
+      "label": "Garage / Tight Driveway",
+      "tierIdx": 0
+    },
+    {
+      "label": "Bath / Small Remodel",
+      "tierIdx": 1
+    },
+    {
+      "label": "Home Cleanout / Roof",
+      "tierIdx": 2
+    },
+    {
+      "label": "Large Remodel / Build",
+      "tierIdx": 3
+    },
+    {
+      "label": "Demolition / Commercial",
+      "tierIdx": 4
+    }
+  ],
+  "tiers": [
+    {
+      "name": "10 / 11-Yard Dumpster",
+      "shortName": "10/11-Yard",
+      "yards": 11,
+      "price": 325,
+      "dims": "14' L × 78\" W × 42\" H",
+      "sub": "2.0 tons incl.",
+      "desc": "Compact roll-off with delivery, pickup & up to 2.0 tons (4,000 lbs) disposal.",
+      "tags": [
+        "2.0 tons (4,000 lbs)",
+        "Driveway-friendly"
+      ]
+    },
+    {
+      "name": "15-Yard Dumpster",
+      "shortName": "15-Yard",
+      "yards": 15,
+      "price": 335,
+      "dims": "Mid-size residential",
+      "sub": "2.0 tons incl.",
+      "desc": "Great step-up capacity for just $10 more, including up to 2.0 tons disposal.",
+      "tags": [
+        "2.0 tons included",
+        "Residential fit"
+      ]
+    },
+    {
+      "name": "20-Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 345,
+      "popular": true,
+      "dims": "Most popular size",
+      "sub": "2.0 tons incl.",
+      "desc": "Top value in the fleet for cleanouts, roofs, and remodels with 2.0 tons included.",
+      "tags": [
+        "2.0 tons included",
+        "Best value"
+      ]
+    },
+    {
+      "name": "30-Yard Dumpster",
+      "shortName": "30-Yard",
+      "yards": 30,
+      "price": 465,
+      "dims": "Large renovation",
+      "sub": "3.0 tons incl.",
+      "desc": "High-capacity container for big home cleanouts and construction jobs (3.0 tons).",
+      "tags": [
+        "3.0 tons included",
+        "Heavy capacity"
+      ]
+    },
+    {
+      "name": "40-Yard Dumpster",
+      "shortName": "40-Yard",
+      "yards": 40,
+      "price": 665,
+      "dims": "Commercial / demo",
+      "sub": "3.0 tons incl.",
+      "desc": "Largest roll-off container for demolition and commercial projects (3.0 tons).",
+      "tags": [
+        "3.0 tons included",
+        "Max volume"
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "id": "appliance",
+      "name": "Appliances (per unit)",
+      "price": 60,
+      "note": "Published surcharge"
+    },
+    {
+      "id": "mattress",
+      "name": "Mattresses (per unit)",
+      "price": 20,
+      "note": "Published surcharge"
+    }
+  ],
+  "disclaimerNote": "Additional weight is $60/ton prorated. A distance-based fuel surcharge is added to every dumpster on booking."
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Bella Junk Removal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #2563eb;
+      --qc-accent-hover: #1d4ed8;
+      --qc-accent-soft: rgba(37, 99, 235, 0.09);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Bella Junk Removal</strong> using publicly posted rates from
+    <a href="https://bellajunkremoval.com/pricing/" target="_blank" rel="noopener noreferrer">bellajunkremoval.com</a>. Not affiliated with Bella Junk Removal.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Bella Junk Removal: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Reply to our email or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Just reply "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://bellajunkremoval.com/pricing/" target="_blank" rel="noopener noreferrer">https://bellajunkremoval.com/pricing/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Bella Junk Removal",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Bella Junk Removal · Verde Valley, AZ",
+  "phoneDisplay": "(928) 395-6441",
+  "phoneClean": "+19283956441",
+  "enableSms": true,
+  "sourceUrl": "https://bellajunkremoval.com/pricing/",
+  "defaultTierIdx": 4,
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Single Item Pickup",
+      "shortName": "Single Item",
+      "price": 125,
+      "fill": 0.1,
+      "maxUnits": 2,
+      "sub": "1–2 items",
+      "desc": "Ideal for a single sofa, fridge, washer, or mattress.",
+      "tags": [
+        "Quick pickup",
+        "Labor included"
+      ]
+    },
+    {
+      "name": "1/8 Truck Load",
+      "shortName": "1/8 Truck",
+      "price": 150,
+      "fill": 0.15,
+      "maxUnits": 4,
+      "sub": "~2 cu yd",
+      "desc": "Small pile of boxes, a chair, or minor garage clutter.",
+      "tags": [
+        "~1 pickup bed",
+        "Labor included"
+      ]
+    },
+    {
+      "name": "1/4 Truck Load",
+      "shortName": "1/4 Truck",
+      "price": 275,
+      "fill": 0.25,
+      "maxUnits": 7,
+      "sub": "~4 cu yd",
+      "desc": "Small room cleanout, loveseat + boxes, or yard debris.",
+      "tags": [
+        "~2 pickup beds",
+        "Sweep-up included"
+      ]
+    },
+    {
+      "name": "1/3 Truck Load",
+      "shortName": "1/3 Truck",
+      "price": 350,
+      "fill": 0.34,
+      "maxUnits": 10,
+      "sub": "~5.5 cu yd",
+      "desc": "Half a garage bay, bedroom set, or light remodel debris.",
+      "tags": [
+        "~2.5–3 pickup beds",
+        "Labor included"
+      ]
+    },
+    {
+      "name": "1/2 Truck Load",
+      "shortName": "1/2 Truck",
+      "price": 450,
+      "fill": 0.5,
+      "maxUnits": 15,
+      "popular": true,
+      "sub": "~8 cu yd",
+      "desc": "Full garage cleanout, living room furniture, or storage unit.",
+      "tags": [
+        "~4 pickup beds",
+        "Most popular"
+      ]
+    },
+    {
+      "name": "3/4 Truck Load",
+      "shortName": "3/4 Truck",
+      "price": 550,
+      "fill": 0.75,
+      "maxUnits": 22,
+      "sub": "~12 cu yd",
+      "desc": "Multi-room cleanout, appliances + furniture, or estate haul.",
+      "tags": [
+        "~6 pickup beds",
+        "Heavy lifting included"
+      ]
+    },
+    {
+      "name": "Full Truck Load",
+      "shortName": "Full Truck",
+      "price": 675,
+      "fill": 1.0,
+      "maxUnits": 999,
+      "sub": "14'×8'×4' box",
+      "desc": "Maximum capacity for whole-home, estate, or commercial cleanouts.",
+      "tags": [
+        "~8 pickup beds",
+        "14' × 8' × 4'"
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "id": "tire_off",
+      "name": "Tire (off rim)",
+      "price": 15,
+      "note": "Disposal fee"
+    },
+    {
+      "id": "tire_on",
+      "name": "Tire (on rim)",
+      "price": 20,
+      "note": "Disposal fee"
+    },
+    {
+      "id": "freon",
+      "name": "Freon Appliance (Fridge / Freezer)",
+      "price": 25,
+      "note": "Certified refrigerant handling"
+    },
+    {
+      "id": "ac_small",
+      "name": "A/C Unit (up to 5 tons)",
+      "price": 55,
+      "note": "Disposal fee"
+    },
+    {
+      "id": "ac_large",
+      "name": "A/C Unit (over 5 tons)",
+      "price": 105,
+      "note": "Commercial unit disposal"
+    },
+    {
+      "id": "hottub",
+      "name": "Hot Tub Removal",
+      "priceLow": 250,
+      "priceHigh": 350,
+      "note": "Quoted on-site by size & access"
+    }
+  ],
+  "disclaimerNote": "Estimate based on published volume rates. Final no-obligation price is confirmed on-site before any work begins."
+});
+  </script>
+</body>
+</html>

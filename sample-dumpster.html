@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sample Dumpster Estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./demos/engine.css"/>
+  <style>
+    :root { --qc-accent: #ea580c; --qc-accent-hover: #c2410c; --qc-accent-soft: rgba(234,88,12,0.10); --qc-header-bg: #0f172a; }
+    .qc-page { padding: 14px 14px 20px; }
+  </style>
+</head>
+<body>
+  <main class="qc-page"><div id="qc-app"></div></main>
+  <script src="./demos/engine.js"></script>
+  <script>window.initQuoteCraft({"mode": "dumpster", "companyName": "Example Roll-Off Co.", "title": "Instant Dumpster Rental Estimator", "subtitle": "Interactive Sample \u00b7 Fictional Rates", "phoneDisplay": "(555) 010-4050", "phoneClean": "+15550104050", "enableSms": true, "sourceUrl": "example.com/dumpsters", "defaultTierIdx": 1, "maxYards": 40, "extraDayRate": 15, "overweightRate": 70, "extraMileRate": 3, "includedMiles": 25, "projects": [{"label": "Garage Cleanout", "tierIdx": 0}, {"label": "Kitchen / Roof Remodel", "tierIdx": 1}, {"label": "Large Renovation", "tierIdx": 2}, {"label": "Demolition / Build", "tierIdx": 3}], "durations": [{"label": "7-Day Rental", "priceKey": "price"}, {"label": "14-Day Rental", "priceKey": "price14"}], "tiers": [{"name": "10-Yard Dumpster", "shortName": "10-Yard", "yards": 10, "price": 295, "price14": 335, "dims": "12' \u00d7 8' \u00d7 3.5'", "sub": "2 tons incl.", "desc": "Compact footprint for garage and attic cleanouts.", "tags": ["2 tons included", "Driveway safe"]}, {"name": "20-Yard Dumpster", "shortName": "20-Yard", "yards": 20, "price": 375, "price14": 425, "popular": true, "dims": "22' \u00d7 8' \u00d7 4'", "sub": "3 tons incl.", "desc": "Most popular size for remodels, roofs, and estates.", "tags": ["3 tons included", "Most popular"]}, {"name": "30-Yard Dumpster", "shortName": "30-Yard", "yards": 30, "price": 465, "price14": 520, "dims": "22' \u00d7 8' \u00d7 6'", "sub": "4 tons incl.", "desc": "High-wall roll-off for large builds and cleanouts.", "tags": ["4 tons included"]}, {"name": "40-Yard Dumpster", "shortName": "40-Yard", "yards": 40, "price": 565, "price14": 630, "dims": "22' \u00d7 8' \u00d7 8'", "sub": "5 tons incl.", "desc": "Maximum capacity for demolition and commercial jobs.", "tags": ["5 tons included"]}], "addons": [{"id": "mattress", "name": "Mattress / Box Spring", "price": 25, "note": "Landfill fee"}], "disclaimerNote": "Sample demonstration only. Every calculator is customized to your exact pricing, weight limits, and service area."});</script>
+</body>
+</html>

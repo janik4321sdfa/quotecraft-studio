@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Dumpster Size & Price Estimator — Concept Prototype for Iowa Dumpsters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #c32026;
+      --qc-accent-hover: #9f181d;
+      --qc-accent-soft: rgba(195, 32, 38, 0.10);
+      --qc-header-bg: #181a1f;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Iowa Dumpsters</strong> using publicly posted rates from
+    <a href="https://www.iowa-dumpsters.com/sizes-and-pricing" target="_blank" rel="noopener noreferrer">iowa-dumpsters.com</a>. Not affiliated with Iowa Dumpsters.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Iowa Dumpsters: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Reply to our email or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Just reply "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://www.iowa-dumpsters.com/sizes-and-pricing" target="_blank" rel="noopener noreferrer">https://www.iowa-dumpsters.com/sizes-and-pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Iowa Dumpsters",
+  "title": "Instant Dumpster Size & Price Estimator",
+  "subtitle": "Concept prototype for Iowa Dumpsters · Des Moines, IA",
+  "phoneDisplay": "(515) 505-4407",
+  "phoneClean": "+15155054407",
+  "enableSms": true,
+  "sourceUrl": "https://www.iowa-dumpsters.com/sizes-and-pricing",
+  "defaultTierIdx": 1,
+  "maxYards": 30,
+  "defaultDurationLabel": "7-day rental included",
+  "projects": [
+    {
+      "label": "Garage / Small Cleanout",
+      "tierIdx": 0
+    },
+    {
+      "label": "Remodel / Roofing",
+      "tierIdx": 1
+    },
+    {
+      "label": "Whole-Home Cleanout",
+      "tierIdx": 2
+    },
+    {
+      "label": "Major Construction",
+      "tierIdx": 3
+    }
+  ],
+  "tiers": [
+    {
+      "name": "10-Yard Dumpster",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 295,
+      "dims": "12' L × 7.5' W × 3' H",
+      "sub": "Up to 3,000 lbs",
+      "desc": "Includes delivery, pickup, 7-day rental, and disposal up to 3,000 lbs.",
+      "tags": [
+        "12' × 7.5' × 3'",
+        "3,000 lbs incl."
+      ]
+    },
+    {
+      "name": "20-Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 345,
+      "popular": true,
+      "dims": "14' L × 8' W × 5' H",
+      "sub": "Up to 4,000 lbs",
+      "desc": "Best value for remodels, flooring, and mid-size cleanouts. Up to 4,000 lbs included.",
+      "tags": [
+        "14' × 8' × 5'",
+        "4,000 lbs incl."
+      ]
+    },
+    {
+      "name": "25-Yard Dumpster",
+      "shortName": "25-Yard",
+      "yards": 25,
+      "price": 395,
+      "dims": "15' L × 8' W × 6' H",
+      "sub": "Up to 4,000 lbs",
+      "desc": "Extra vertical room for bulky furniture, estate clear-outs, and larger remodels.",
+      "tags": [
+        "15' × 8' × 6'",
+        "4,000 lbs incl."
+      ]
+    },
+    {
+      "name": "30-Yard Dumpster",
+      "shortName": "30-Yard",
+      "yards": 30,
+      "price": 455,
+      "dims": "20' L × 8' W × 6' H",
+      "sub": "Up to 5,000 lbs",
+      "desc": "Full 20-foot container for major renovations, cleanouts, and construction.",
+      "tags": [
+        "20' × 8' × 6'",
+        "5,000 lbs incl."
+      ]
+    }
+  ],
+  "disclaimerNote": "7-day rental, delivery, pickup, and listed weight allowance included. Call (515) 505-4407 for extended rental periods or extra weight pricing."
+});
+  </script>
+</body>
+</html>

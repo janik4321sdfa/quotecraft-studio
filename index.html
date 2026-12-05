@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>QuoteCraft Studio — Custom Instant Quote Calculators for Local Service Businesses</title>
+  <meta name="description" content="One-time flat-fee interactive pricing calculators for junk removal, dumpster rental, and home service companies. Zero monthly SaaS fees."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --soft: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .logo {
+      font-weight: 900; font-size: 18px; letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px;
+      border: none; cursor: pointer; transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-ghost {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+
+    .hero { padding: 68px 0 46px; }
+    .kicker {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent-dark);
+      background: var(--soft); border: 1px solid #fed7aa;
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.8vw, 50px);
+      line-height: 1.08; letter-spacing: -0.035em; font-weight: 900;
+      margin: 0 0 18px; max-width: 780px;
+    }
+    .lead {
+      font-size: 18px; color: var(--muted); max-width: 660px; margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .hero-facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      border-top: 1px solid var(--border); padding-top: 24px;
+    }
+    @media (max-width: 700px) { .hero-facts { grid-template-columns: 1fr; } }
+    .fact strong { display: block; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+    .fact span { font-size: 13.5px; color: var(--muted); }
+
+    section { padding: 48px 0; }
+    .section-title {
+      font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 10px;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 26px; max-width: 640px; }
+
+    .compare-table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      font-size: 14.5px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    .compare-table th { background: #f1f5f9; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .hl { color: var(--accent-dark); font-weight: 800; }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    @media (max-width: 740px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .plan {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 26px; display: flex; flex-direction: column;
+    }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 12px 32px rgba(234, 88, 12, 0.09); }
+    .plan-name { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .plan-price { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; margin: 6px 0 4px; }
+    .plan-price span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .plan ul { list-style: none; padding: 0; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; }
+    .plan li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+
+    .demo-frame-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .demo-tabs {
+      display: flex; gap: 8px; padding: 12px 16px; background: #f1f5f9; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .demo-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 7px 14px; border-radius: 7px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .demo-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .demo-frame-wrap iframe { width: 100%; height: 760px; border: 0; display: block; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    @media (max-width: 740px) { .steps { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .step-card strong { display: block; font-size: 16px; margin-bottom: 6px; }
+    .step-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 42px;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">QuoteCraft<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#compare">Why One-Time</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">For Junk Removal, Dumpster Rental &amp; Local Services</span>
+      <h1>Turn your static pricing table into an instant quote calculator — for a one-time fee.</h1>
+      <p class="lead">
+        Customers hate guessing whether they need a 1/4 truck or a 20-yard dumpster. We build a fast, mobile-ready calculator matched to your exact rates and brand — no monthly SaaS subscription required.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#demo">Try Live Sample Calculator</a>
+        <a class="btn btn-ghost" href="#pricing">See One-Time Pricing</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><strong>$0 / month</strong><span>You own the standalone HTML/JS file forever.</span></div>
+        <div class="fact"><strong>48-hour delivery</strong><span>Built from your published rates and matched to your site.</span></div>
+        <div class="fact"><strong>2-minute embed</strong><span>Drop one line into WordPress, Wix, Squarespace, or Duda.</span></div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2 class="section-title">Interactive Sample Calculators</h2>
+      <p class="section-sub">Both templates below use fictional example rates to show how visitors build their own load or dumpster estimate and click straight to call or text you.</p>
+      <div class="demo-frame-wrap">
+        <div class="demo-tabs">
+          <button class="demo-tab active" type="button" onclick="loadSample('sample-junk.html', this)">Junk Removal Volume Estimator</button>
+          <button class="demo-tab" type="button" onclick="loadSample('sample-dumpster.html', this)">Roll-Off Dumpster Estimator</button>
+        </div>
+        <iframe id="sample-iframe" src="./sample-junk.html" title="Interactive sample pricing calculator"></iframe>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="section-title">Why pay $180+/month for a quoting widget?</h2>
+      <p class="section-sub">Typical quoting SaaS tools lock you into $2,000+ per year just to show a price range. If you already take bookings by phone, SMS, or an existing form, a standalone calculator pays for itself in two months.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Quoting SaaS (e.g. ResponsiBid / plugins)</th>
+            <th>QuoteCraft Custom Widget</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cost over 12 months</td><td>$600 – $2,700+ / year</td><td class="hl">$390 once ($0/mo)</td></tr>
+          <tr><td>Works on WordPress / Wix / Squarespace / Duda</td><td>Yes (external script)</td><td class="hl">Yes (1-line embed or self-hosted)</td></tr>
+          <tr><td>Matches your exact volume / weight / surcharge rules</td><td>Generic templates</td><td class="hl">100% custom-coded to your rate sheet</td></tr>
+          <tr><td>Page speed impact</td><td>Heavy third-party bundle</td><td class="hl">&lt; 15 KB zero-dependency JS</td></tr>
+          <tr><td>Updating prices later</td><td>Monthly subscription required</td><td class="hl">Edit one plain JSON block in 10 seconds</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Simple One-Time Pricing</h2>
+      <p class="section-sub">No contracts, no subscriptions, no surprise renewals. You test your working prototype before paying a dollar.</p>
+      <div class="pricing-grid">
+        <div class="plan">
+          <div class="plan-name">Standard Calculator</div>
+          <div class="plan-price">$390 <span>one-time</span></div>
+          <ul>
+            <li>Custom-built around your exact rates, sizes &amp; surcharges</li>
+            <li>Interactive visual truck-load or dumpster-size selector</li>
+            <li>Click-to-call &amp; pre-filled SMS quote summary buttons</li>
+            <li>Matched to your brand colors and typography</li>
+            <li>Standalone HTML/CSS/JS files you own forever</li>
+            <li>1-line embed instructions for WordPress, Wix, Squarespace or Duda</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">Calculator + Lead Capture</div>
+          <div class="plan-price">$590 <span>one-time</span></div>
+          <ul>
+            <li>Everything in Standard Calculator</li>
+            <li>Built-in "Request This Quote" form (Name, Phone, ZIP, Preferred Date)</li>
+            <li>Instant email / webhook lead delivery with full item breakdown</li>
+            <li>ZIP / service-area mileage fee rules configured</li>
+            <li>Done-for-you installation &amp; mobile QA on your live site</li>
+            <li>30 days of free rate &amp; copy adjustments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step-card">
+          <strong>1. Test Your Live Prototype</strong>
+          <p>We send you a private, working prototype modeled on your published pricing so you can click through it on desktop and mobile first.</p>
+        </div>
+        <div class="step-card">
+          <strong>2. Confirm Tweaks</strong>
+          <p>Tell us any rate adjustments, logo placement, or form fields you want changed. We finalize within 48 hours.</p>
+        </div>
+        <div class="step-card">
+          <strong>3. Embed &amp; Own Forever</strong>
+          <p>Drop the standalone widget onto your pricing page. Zero monthly fees, zero vendor lock-in.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      QuoteCraft Studio — Independent web widgets for local service businesses.
+    </div>
+  </footer>
+
+  <script>
+    function loadSample(file, btn) {
+      document.getElementById('sample-iframe').src = './' + file;
+      document.querySelectorAll('.demo-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>16-Yard Trailer Load Estimator — Concept Prototype for Foothills Disposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #e06d1b;
+      --qc-accent-hover: #bf5911;
+      --qc-accent-soft: rgba(224, 109, 27, 0.10);
+      --qc-header-bg: #1b1f24;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Foothills Disposal</strong> using publicly posted rates from
+    <a href="https://foothillsdisposal.com/pricing/" target="_blank" rel="noopener noreferrer">foothillsdisposal.com</a>. Not affiliated with Foothills Disposal.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Foothills Disposal: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Reply to our email or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Just reply "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://foothillsdisposal.com/pricing/" target="_blank" rel="noopener noreferrer">https://foothillsdisposal.com/pricing/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Foothills Disposal",
+  "title": "16-Yard Trailer Load Estimator",
+  "subtitle": "Concept prototype for Foothills Disposal · Knoxville, TN",
+  "phoneDisplay": "(865) 257-9184",
+  "phoneClean": "+18652579184",
+  "enableSms": true,
+  "sourceUrl": "https://foothillsdisposal.com/pricing/",
+  "defaultTierIdx": 1,
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ],
+  "tierHeading": "Choose 16-Yard Trailer Load Size",
+  "tiers": [
+    {
+      "name": "1/4 Trailer Load",
+      "shortName": "1/4 Trailer",
+      "price": 125,
+      "plus": true,
+      "fill": 0.25,
+      "maxUnits": 6,
+      "sub": "Starting at $125",
+      "desc": "5–7 moving boxes, small sofa/loveseat, 1–2 chairs, small dresser, or yard bags.",
+      "tags": [
+        "4 cu yd",
+        "16-yd high-sided trailer"
+      ]
+    },
+    {
+      "name": "1/2 Trailer Load",
+      "shortName": "1/2 Trailer",
+      "price": 400,
+      "plus": true,
+      "fill": 0.5,
+      "maxUnits": 13,
+      "popular": true,
+      "sub": "Starting at $400",
+      "desc": "8–12 moving boxes, large sofa/sectional, dining table + 4 chairs, medium dresser.",
+      "tags": [
+        "8 cu yd",
+        "Most popular"
+      ]
+    },
+    {
+      "name": "3/4 Trailer Load",
+      "shortName": "3/4 Trailer",
+      "price": 600,
+      "plus": true,
+      "fill": 0.75,
+      "maxUnits": 20,
+      "sub": "Starting at $600",
+      "desc": "15–20 moving boxes, full sectional, washer/dryer set, large dresser & nightstand.",
+      "tags": [
+        "12 cu yd",
+        "Heavy lifting included"
+      ]
+    },
+    {
+      "name": "Full Trailer Load",
+      "shortName": "Full Trailer",
+      "price": 800,
+      "plus": true,
+      "fill": 1.0,
+      "maxUnits": 999,
+      "sub": "Starting at $800",
+      "desc": "20–30 moving boxes, large sectional, dining set, appliances, 2 large dressers & yard waste.",
+      "tags": [
+        "16 cu yd capacity",
+        "Larger than standard trucks"
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "id": "mattress",
+      "name": "Mattress or Box Spring",
+      "price": 50,
+      "note": "Per piece surcharge"
+    },
+    {
+      "id": "refrigerant",
+      "name": "Refrigerant Appliance (Fridge / Freezer / A/C)",
+      "price": 50,
+      "note": "Per unit surcharge"
+    }
+  ],
+  "disclaimerNote": "Starting estimates for Foothills Disposal's 16-yard trailer. Fixed guaranteed price confirmed after free on-site assessment. Demolition priced by scope."
+});
+  </script>
+</body>
+</html>

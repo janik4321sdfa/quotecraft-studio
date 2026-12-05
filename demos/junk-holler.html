@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Volume Price Estimator — Concept Prototype for Junk Holler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #1e7a46;
+      --qc-accent-hover: #166036;
+      --qc-accent-soft: rgba(30, 122, 70, 0.10);
+      --qc-header-bg: #14241c;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Junk Holler</strong> using publicly posted rates from
+    <a href="https://junkholler.com/pricing/" target="_blank" rel="noopener noreferrer">junkholler.com</a>. Not affiliated with Junk Holler.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Junk Holler: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Reply to our email or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Just reply "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://junkholler.com/pricing/" target="_blank" rel="noopener noreferrer">https://junkholler.com/pricing/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Junk Holler",
+  "title": "Instant Volume Price Estimator",
+  "subtitle": "Concept prototype for Junk Holler · Boise & Treasure Valley, ID",
+  "phoneDisplay": "(208) 899-4000",
+  "phoneClean": "+12088994000",
+  "enableSms": true,
+  "sourceUrl": "https://junkholler.com/pricing/",
+  "defaultTierIdx": 2,
+  "curbsideToggle": true,
+  "paymentOptions": [
+    {
+      "label": "Debit / Cash / Venmo / Check (0% fee)",
+      "pct": 0
+    },
+    {
+      "label": "Credit Card (+3% processing)",
+      "pct": 3
+    }
+  ],
+  "tracksHeading": "Select Service Category",
+  "tracks": [
+    {
+      "name": "Standard Junk Removal",
+      "short": "Standard",
+      "tiers": [
+        {
+          "name": "Minimum / Single Item",
+          "shortName": "Min / Single",
+          "priceLow": 79,
+          "priceHigh": 129,
+          "fill": 0.12,
+          "maxUnits": 3,
+          "sub": "1–2 items",
+          "desc": "Couch, mattress, fridge, or small pile of household items.",
+          "tags": [
+            "Upfront estimate",
+            "Donation sorting"
+          ]
+        },
+        {
+          "name": "1/4 Truck Load",
+          "shortName": "1/4 Load",
+          "priceLow": 129,
+          "priceHigh": 199,
+          "fill": 0.25,
+          "maxUnits": 7,
+          "sub": "Small cleanout",
+          "desc": "Bedroom furniture, small garage section, or stacked boxes.",
+          "tags": [
+            "Labor included",
+            "Eco disposal"
+          ]
+        },
+        {
+          "name": "1/2 Truck Load",
+          "shortName": "1/2 Load",
+          "priceLow": 225,
+          "priceHigh": 399,
+          "fill": 0.5,
+          "maxUnits": 14,
+          "popular": true,
+          "sub": "Garage / multi-room",
+          "desc": "Most common haul for garage cleanouts, storage units, and moves.",
+          "tags": [
+            "Most popular",
+            "Full sweep-up"
+          ]
+        },
+        {
+          "name": "Full Truck Load",
+          "shortName": "Full Load",
+          "priceLow": 400,
+          "priceHigh": 650,
+          "plus": true,
+          "fill": 1.0,
+          "maxUnits": 999,
+          "sub": "Whole-home haul",
+          "desc": "Large estate cleanouts, full home clear-outs, or commercial jobs.",
+          "tags": [
+            "Max capacity",
+            "Multi-load available"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Remodel & Construction Debris",
+      "short": "Remodel",
+      "tiers": [
+        {
+          "name": "Light Debris Load",
+          "shortName": "Light Debris",
+          "priceLow": 99,
+          "priceHigh": 225,
+          "fill": 0.25,
+          "maxUnits": 6,
+          "sub": "Drywall / trim",
+          "desc": "Small bathroom refresh, cabinets, flooring scraps, or drywall.",
+          "tags": [
+            "Contractor friendly",
+            "Weight-adjusted"
+          ]
+        },
+        {
+          "name": "Standard Debris Load",
+          "shortName": "Standard Debris",
+          "priceLow": 229,
+          "priceHigh": 399,
+          "fill": 0.55,
+          "maxUnits": 14,
+          "popular": true,
+          "sub": "Kitchen / remodel",
+          "desc": "Full kitchen tear-out, decking boards, or medium renovation debris.",
+          "tags": [
+            "Most popular",
+            "Fast jobsite sweep"
+          ]
+        },
+        {
+          "name": "Heavy Debris Load",
+          "shortName": "Heavy Debris",
+          "priceLow": 400,
+          "priceHigh": 699,
+          "fill": 1.0,
+          "maxUnits": 999,
+          "sub": "Roofing / tile / concrete",
+          "desc": "Dense construction material such as tile, shingles, or lumber.",
+          "tags": [
+            "Heavy-duty haul",
+            "Bedload priced"
+          ]
+        }
+      ]
+    }
+  ],
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ],
+  "disclaimerNote": "Ranges reflect published volume & remodel tiers. Final no-obligation quote is confirmed on-site before loading."
+});
+  </script>
+</body>
+</html>

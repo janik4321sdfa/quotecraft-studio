@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sample Junk Estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./demos/engine.css"/>
+  <style>
+    :root { --qc-accent: #ea580c; --qc-accent-hover: #c2410c; --qc-accent-soft: rgba(234,88,12,0.10); --qc-header-bg: #0f172a; }
+    .qc-page { padding: 14px 14px 20px; }
+  </style>
+</head>
+<body>
+  <main class="qc-page"><div id="qc-app"></div></main>
+  <script src="./demos/engine.js"></script>
+  <script>window.initQuoteCraft({"mode": "junk", "companyName": "Example Hauling Co.", "title": "Instant Junk Removal Estimator", "subtitle": "Interactive Sample \u00b7 Fictional Rates", "phoneDisplay": "(555) 010-2030", "phoneClean": "+15550102030", "enableSms": true, "sourceUrl": "example.com/pricing", "defaultTierIdx": 2, "itemHelper": [{"id": "sofa", "label": "Sofa / Couch", "units": 3}, {"id": "mattress", "label": "Mattress / Box", "units": 2}, {"id": "appliance", "label": "Washer / Fridge", "units": 2}, {"id": "dresser", "label": "Dresser / Table", "units": 2}, {"id": "chair", "label": "Chair / Desk", "units": 1}, {"id": "boxes", "label": "5 Moving Boxes", "units": 1}], "tiers": [{"name": "Minimum / Single Item", "shortName": "Single Item", "price": 125, "fill": 0.12, "maxUnits": 2, "sub": "1\u20132 items", "desc": "Sofa, fridge, mattress, or small pile.", "tags": ["Labor included"]}, {"name": "1/4 Truck Load", "shortName": "1/4 Truck", "price": 265, "fill": 0.25, "maxUnits": 6, "sub": "~4 cu yd", "desc": "Small room cleanout or garage corner.", "tags": ["~2 pickup beds"]}, {"name": "1/2 Truck Load", "shortName": "1/2 Truck", "price": 425, "fill": 0.5, "maxUnits": 14, "popular": true, "sub": "~8 cu yd", "desc": "Full garage cleanout or living room set.", "tags": ["Most popular", "~4 pickup beds"]}, {"name": "3/4 Truck Load", "shortName": "3/4 Truck", "price": 560, "fill": 0.75, "maxUnits": 21, "sub": "~12 cu yd", "desc": "Multi-room cleanout or remodel haul.", "tags": ["~6 pickup beds"]}, {"name": "Full Truck Load", "shortName": "Full Truck", "price": 695, "fill": 1.0, "maxUnits": 999, "sub": "16 cu yd", "desc": "Whole-home, estate, or commercial cleanout.", "tags": ["~8 pickup beds"]}], "addons": [{"id": "tire", "name": "Tire disposal", "price": 15, "note": "Per tire"}, {"id": "freon", "name": "Refrigerant appliance", "price": 35, "note": "Fridge / freezer / AC"}, {"id": "mattress", "name": "Mattress surcharge", "price": 25, "note": "Local recycling fee"}], "disclaimerNote": "Sample demonstration only. Every calculator is built to match your exact published tiers and surcharges."});</script>
+</body>
+</html>

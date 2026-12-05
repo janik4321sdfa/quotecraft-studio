@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sample Home Service Estimator — QuoteCraft Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./demos/engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #0284c7;
+      --qc-accent-hover: #0369a1;
+      --qc-accent-soft: rgba(2, 132, 199, 0.10);
+      --qc-header-bg: #0f172a;
+    }
+    .qc-page { padding-top: 16px; padding-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <main class="qc-page">
+    <div id="qc-app"></div>
+  </main>
+  <script src="./demos/engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+      mode: "service",
+      serviceKind: "window",
+      companyName: "ClearView Window & Wash (Example)",
+      title: "Instant Window Cleaning Estimator",
+      subtitle: "Sample interactive template · Fictional example rates",
+      phoneDisplay: "(555) 014-8820",
+      phoneClean: "+15550148820",
+      enableSms: true,
+      sourceUrl: "https://janik4321sdfa.github.io/quotecraft-studio/",
+      defaultTierIdx: 1,
+      tierHeading: "Choose Window Cleaning Service",
+      addonsHeading: "Screens, Skylights & Exterior Add-Ons",
+      tiers: [
+        {
+          name: "Exterior Window Cleaning",
+          shortName: "Exterior Only",
+          price: 185,
+          dims: "Pure-water deionized wash",
+          sub: "$5/pane · $185 min",
+          desc: "Streak-free exterior glass cleaning, frames brushed, and sills wiped clean.",
+          unitCalc: {
+            label: "Estimated Number of Window Panes",
+            sliderHint: "Slide to match your home's pane count",
+            unit: "panes",
+            unitSingular: "pane",
+            unitRate: 5,
+            min: 12,
+            max: 90,
+            step: 2,
+            defaultVal: 38,
+            minCharge: 185,
+            plus: true
+          }
+        },
+        {
+          name: "Interior & Exterior Window Cleaning",
+          shortName: "Interior + Exterior",
+          price: 185,
+          popular: true,
+          dims: "Full inside & outside glass",
+          sub: "$8/pane · $185 min",
+          desc: "Complete inside and outside glass wash, sill & track wipe-down, and sliding glass doors.",
+          unitCalc: {
+            label: "Estimated Number of Window Panes",
+            sliderHint: "Slide to match your home's pane count",
+            unit: "panes",
+            unitSingular: "pane",
+            unitRate: 8,
+            min: 12,
+            max: 90,
+            step: 2,
+            defaultVal: 34,
+            minCharge: 185,
+            plus: true
+          }
+        },
+        {
+          name: "Gutter Cleanout + Exterior Wash",
+          shortName: "Gutter + Wash",
+          price: 275,
+          plus: true,
+          dims: "1–2 story homes",
+          sub: "Bundle savings",
+          desc: "Hand-bagged gutter debris removal, downspout flush, and soft-wash exterior rinse."
+        }
+      ],
+      addons: [
+        { id: "screens", name: "Screen Deep Wash", price: 3, note: "$3 per screen" },
+        { id: "skylight", name: "Skylight Cleaning", price: 20, note: "$20 per skylight" },
+        { id: "driveway", name: "Driveway Surface Wash", price: 149, note: "Add-on bundle rate" }
+      ],
+      disclaimerNote: "Fictional sample rates for demonstration. Your live calculator uses your exact pricing rules and connects directly to your phone, SMS, or inbox."
+    });
+  </script>
+</body>
+</html>

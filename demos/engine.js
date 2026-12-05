@@ -1,26 +1,35 @@
-/* QuoteCraft Studio — Zero-dependency Interactive Estimator Engine v2 */
+/* QuoteCraft Studio — Zero-dependency Interactive Estimator Engine v3 */
 (function () {
   function fmt(n) {
     return '$' + Math.round(n).toLocaleString('en-US');
   }
 
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function renderTruckSVG(fillRatio, accent, label) {
     var clamped = Math.max(0.08, Math.min(1, fillRatio));
-    var bedX = 18, bedY = 26, bedW = 114, bedH = 52;
+    var bedX = 16, bedY = 26, bedW = 116, bedH = 52;
     var fillW = Math.round(bedW * clamped);
     return (
-      '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Truck load visualizer">' +
-      '  <rect x="' + bedX + '" y="' + bedY + '" width="' + bedW + '" height="' + bedH + '" rx="5" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>' +
-      '  <rect x="' + (bedX + 2) + '" y="' + (bedY + 2) + '" width="' + Math.max(8, fillW - 4) + '" height="' + (bedH - 4) + '" rx="3" fill="' + accent + '" fill-opacity="0.88"/>' +
-      '  <line x1="' + (bedX + bedW * 0.25) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.25) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3"/>' +
-      '  <line x1="' + (bedX + bedW * 0.5) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.5) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3"/>' +
-      '  <line x1="' + (bedX + bedW * 0.75) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.75) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3"/>' +
-      '  <path d="M136 42 H174 L190 60 V78 H136 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>' +
-      '  <path d="M144 47 H170 L181 59 H144 Z" fill="currentColor" fill-opacity="0.08"/>' +
-      '  <line x1="14" y1="82" x2="194" y2="82" stroke="currentColor" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round"/>' +
-      '  <circle cx="52" cy="88" r="12" fill="currentColor" fill-opacity="0.85"/><circle cx="52" cy="88" r="5" fill="#fff" fill-opacity="0.8"/>' +
-      '  <circle cx="164" cy="88" r="12" fill="currentColor" fill-opacity="0.85"/><circle cx="164" cy="88" r="5" fill="#fff" fill-opacity="0.8"/>' +
-      '  <text x="' + (bedX + bedW / 2) + '" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="0.72">' + label + '</text>' +
+      '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Truck load visualizer">' +
+      '  <rect x="' + bedX + '" y="' + bedY + '" width="' + bedW + '" height="' + bedH + '" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>' +
+      '  <rect x="' + (bedX + 2) + '" y="' + (bedY + 2) + '" width="' + Math.max(10, fillW - 4) + '" height="' + (bedH - 4) + '" rx="4" fill="' + accent + '" fill-opacity="0.90"/>' +
+      '  <rect x="' + (bedX + 2) + '" y="' + (bedY + 2) + '" width="' + Math.max(10, fillW - 4) + '" height="10" rx="3" fill="#ffffff" fill-opacity="0.16"/>' +
+      '  <line x1="' + (bedX + bedW * 0.25) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.25) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3"/>' +
+      '  <line x1="' + (bedX + bedW * 0.5) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.5) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3"/>' +
+      '  <line x1="' + (bedX + bedW * 0.75) + '" y1="' + bedY + '" x2="' + (bedX + bedW * 0.75) + '" y2="' + (bedY + bedH) + '" stroke="currentColor" stroke-opacity="0.22" stroke-dasharray="3 3"/>' +
+      '  <path d="M136 40 H175 L192 59 V78 H136 Z" fill="currentColor" fill-opacity="0.13" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>' +
+      '  <path d="M144 46 H171 L183 59 H144 Z" fill="currentColor" fill-opacity="0.09"/>' +
+      '  <line x1="12" y1="82" x2="198" y2="82" stroke="currentColor" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>' +
+      '  <circle cx="52" cy="88" r="12" fill="currentColor" fill-opacity="0.88"/><circle cx="52" cy="88" r="5" fill="#fff" fill-opacity="0.85"/>' +
+      '  <circle cx="166" cy="88" r="12" fill="currentColor" fill-opacity="0.88"/><circle cx="166" cy="88" r="5" fill="#fff" fill-opacity="0.85"/>' +
+      '  <text x="' + (bedX + bedW / 2) + '" y="17" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" fill-opacity="0.78">' + esc(label) + '</text>' +
       '</svg>'
     );
   }
@@ -28,76 +37,134 @@
   function renderDumpsterSVG(yards, maxYards, accent, dims) {
     var ratio = Math.max(0.32, Math.min(1, yards / (maxYards || 40)));
     var h = Math.round(30 + ratio * 34);
-    var yTop = 82 - h;
-    var w = Math.round(108 + ratio * 54);
-    var xLeft = Math.round((210 - w) / 2);
+    var yTop = 80 - h;
+    var w = Math.round(112 + ratio * 54);
+    var xLeft = Math.round((214 - w) / 2);
+    var pickups = Math.max(2, Math.round(yards / 3.2));
     return (
-      '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Dumpster size visualizer">' +
-      '  <polygon points="' + xLeft + ',' + yTop + ' ' + (xLeft + w) + ',' + yTop + ' ' + (xLeft + w - 10) + ',82 ' + (xLeft + 10) + ',82" fill="' + accent + '" fill-opacity="0.88" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>' +
-      '  <line x1="' + (xLeft + w * 0.33) + '" y1="' + yTop + '" x2="' + (xLeft + w * 0.35) + '" y2="82" stroke="#fff" stroke-opacity="0.28" stroke-width="2"/>' +
-      '  <line x1="' + (xLeft + w * 0.67) + '" y1="' + yTop + '" x2="' + (xLeft + w * 0.65) + '" y2="82" stroke="#fff" stroke-opacity="0.28" stroke-width="2"/>' +
-      '  <rect x="' + (xLeft + 12) + '" y="82" width="' + (w - 24) + '" height="6" rx="2" fill="currentColor" fill-opacity="0.5"/>' +
-      '  <text x="105" y="' + Math.round(yTop + h / 2 + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">' + yards + ' YD</text>' +
-      '  <text x="105" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.72">' + (dims || '') + '</text>' +
+      '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Dumpster size visualizer">' +
+      '  <polygon points="' + xLeft + ',' + yTop + ' ' + (xLeft + w) + ',' + yTop + ' ' + (xLeft + w - 10) + ',80 ' + (xLeft + 10) + ',80" fill="' + accent + '" fill-opacity="0.90" stroke="currentColor" stroke-opacity="0.28" stroke-width="2"/>' +
+      '  <rect x="' + (xLeft - 2) + '" y="' + (yTop - 3) + '" width="' + (w + 4) + '" height="5" rx="2" fill="currentColor" fill-opacity="0.45"/>' +
+      '  <line x1="' + (xLeft + w * 0.28) + '" y1="' + yTop + '" x2="' + (xLeft + w * 0.30) + '" y2="80" stroke="#fff" stroke-opacity="0.26" stroke-width="2"/>' +
+      '  <line x1="' + (xLeft + w * 0.50) + '" y1="' + yTop + '" x2="' + (xLeft + w * 0.50) + '" y2="80" stroke="#fff" stroke-opacity="0.26" stroke-width="2"/>' +
+      '  <line x1="' + (xLeft + w * 0.72) + '" y1="' + yTop + '" x2="' + (xLeft + w * 0.70) + '" y2="80" stroke="#fff" stroke-opacity="0.26" stroke-width="2"/>' +
+      '  <rect x="' + (xLeft + 14) + '" y="80" width="' + (w - 28) + '" height="6" rx="2" fill="currentColor" fill-opacity="0.55"/>' +
+      '  <circle cx="' + (xLeft + 26) + '" cy="87" r="4" fill="currentColor" fill-opacity="0.7"/>' +
+      '  <circle cx="' + (xLeft + w - 26) + '" cy="87" r="4" fill="currentColor" fill-opacity="0.7"/>' +
+      '  <text x="107" y="' + Math.round(yTop + h / 2 + 5) + '" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">' + yards + ' YD</text>' +
+      '  <text x="107" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.74">' + esc(dims || ('≈ ' + pickups + ' pickup truck loads')) + '</text>' +
       '</svg>'
     );
   }
 
   function renderServiceSVG(kind, accent, badge, sub) {
-    var label = (badge || 'SERVICE').slice(0, 18);
-    var subTxt = (sub || '').slice(0, 26);
+    var label = esc((badge || 'SERVICE').slice(0, 18));
+    var subTxt = esc((sub || '').slice(0, 28));
     if (kind === 'window') {
       return (
-        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Window cleaning visualizer">' +
-        '  <rect x="52" y="14" width="106" height="72" rx="6" fill="' + accent + '" fill-opacity="0.14" stroke="' + accent + '" stroke-width="2.5"/>' +
-        '  <line x1="105" y1="14" x2="105" y2="86" stroke="' + accent + '" stroke-width="2.2"/>' +
-        '  <line x1="52" y1="50" x2="158" y2="50" stroke="' + accent + '" stroke-width="2.2"/>' +
-        '  <line x1="65" y1="24" x2="82" y2="41" stroke="#fff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round"/>' +
-        '  <line x1="118" y1="58" x2="136" y2="76" stroke="#fff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>' +
-        '  <rect x="44" y="84" width="122" height="5" rx="2.5" fill="currentColor" fill-opacity="0.35"/>' +
-        '  <text x="105" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + subTxt + '</text>' +
+        '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Window cleaning visualizer">' +
+        '  <rect x="52" y="14" width="110" height="72" rx="7" fill="' + accent + '" fill-opacity="0.14" stroke="' + accent + '" stroke-width="2.5"/>' +
+        '  <line x1="107" y1="14" x2="107" y2="86" stroke="' + accent + '" stroke-width="2.2"/>' +
+        '  <line x1="52" y1="50" x2="162" y2="50" stroke="' + accent + '" stroke-width="2.2"/>' +
+        '  <line x1="65" y1="24" x2="84" y2="43" stroke="#fff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>' +
+        '  <line x1="120" y1="58" x2="139" y2="77" stroke="#fff" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>' +
+        '  <rect x="44" y="84" width="126" height="5" rx="2.5" fill="currentColor" fill-opacity="0.35"/>' +
+        '  <text x="107" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + subTxt + '</text>' +
         '</svg>'
       );
     }
     if (kind === 'epoxy') {
       return (
-        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Garage floor coating visualizer">' +
-        '  <polygon points="48,26 162,26 190,82 20,82" fill="' + accent + '" fill-opacity="0.82" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>' +
-        '  <line x1="76" y1="26" x2="62" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
-        '  <line x1="134" y1="26" x2="148" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
-        '  <line x1="34" y1="54" x2="176" y2="54" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
-        '  <circle cx="85" cy="40" r="2.2" fill="#fff" fill-opacity="0.75"/><circle cx="122" cy="66" r="2.2" fill="#fff" fill-opacity="0.75"/>' +
-        '  <circle cx="145" cy="42" r="1.8" fill="#fff" fill-opacity="0.65"/><circle cx="65" cy="68" r="2" fill="#fff" fill-opacity="0.65"/>' +
-        '  <text x="105" y="59" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">' + label + '</text>' +
-        '  <text x="105" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.74">' + subTxt + '</text>' +
+        '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Garage floor coating visualizer">' +
+        '  <polygon points="48,24 166,24 194,82 20,82" fill="' + accent + '" fill-opacity="0.86" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>' +
+        '  <line x1="78" y1="24" x2="64" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <line x1="136" y1="24" x2="150" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <line x1="34" y1="53" x2="180" y2="53" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <circle cx="85" cy="39" r="2.2" fill="#fff" fill-opacity="0.78"/><circle cx="124" cy="66" r="2.2" fill="#fff" fill-opacity="0.78"/>' +
+        '  <circle cx="147" cy="41" r="1.8" fill="#fff" fill-opacity="0.65"/><circle cx="67" cy="68" r="2" fill="#fff" fill-opacity="0.65"/>' +
+        '  <text x="107" y="58" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">' + label + '</text>' +
+        '  <text x="107" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + subTxt + '</text>' +
         '</svg>'
       );
     }
     if (kind === 'moving') {
       return (
-        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Moving crew visualizer">' +
-        '  <rect x="20" y="22" width="112" height="56" rx="5" fill="' + accent + '" fill-opacity="0.88" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>' +
-        '  <text x="76" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">' + label + '</text>' +
-        '  <path d="M136 40 H174 L190 58 V78 H136 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>' +
-        '  <circle cx="54" cy="86" r="11" fill="currentColor" fill-opacity="0.85"/><circle cx="54" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
-        '  <circle cx="164" cy="86" r="11" fill="currentColor" fill-opacity="0.85"/><circle cx="164" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
-        '  <text x="105" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" fill-opacity="0.72">' + subTxt + '</text>' +
+        '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Moving crew visualizer">' +
+        '  <rect x="20" y="22" width="114" height="56" rx="6" fill="' + accent + '" fill-opacity="0.90" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>' +
+        '  <text x="77" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">' + label + '</text>' +
+        '  <path d="M138 40 H176 L193 58 V78 H138 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>' +
+        '  <circle cx="54" cy="86" r="11" fill="currentColor" fill-opacity="0.88"/><circle cx="54" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
+        '  <circle cx="166" cy="86" r="11" fill="currentColor" fill-opacity="0.88"/><circle cx="166" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
+        '  <text x="107" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" fill-opacity="0.74">' + subTxt + '</text>' +
         '</svg>'
       );
     }
-    // Exterior / Pressure Wash default
     return (
-      '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Exterior wash visualizer">' +
-      '  <polygon points="105,14 44,50 166,50" fill="' + accent + '" fill-opacity="0.88"/>' +
-      '  <rect x="56" y="50" width="98" height="36" rx="3" fill="' + accent + '" fill-opacity="0.16" stroke="' + accent + '" stroke-width="2"/>' +
-      '  <rect x="94" y="62" width="22" height="24" rx="2" fill="' + accent + '" fill-opacity="0.65"/>' +
+      '<svg viewBox="0 0 214 114" xmlns="http://www.w3.org/2000/svg" aria-label="Exterior wash visualizer">' +
+      '  <polygon points="107,14 44,50 170,50" fill="' + accent + '" fill-opacity="0.90"/>' +
+      '  <rect x="56" y="50" width="102" height="36" rx="3" fill="' + accent + '" fill-opacity="0.16" stroke="' + accent + '" stroke-width="2"/>' +
+      '  <rect x="96" y="62" width="22" height="24" rx="2" fill="' + accent + '" fill-opacity="0.65"/>' +
       '  <circle cx="32" cy="36" r="4" fill="' + accent + '" fill-opacity="0.75"/>' +
-      '  <circle cx="178" cy="34" r="3.5" fill="' + accent + '" fill-opacity="0.6"/>' +
-      '  <circle cx="184" cy="54" r="2.8" fill="' + accent + '" fill-opacity="0.5"/>' +
-      '  <text x="105" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + (subTxt || label) + '</text>' +
+      '  <circle cx="180" cy="34" r="3.5" fill="' + accent + '" fill-opacity="0.6"/>' +
+      '  <circle cx="186" cy="54" r="2.8" fill="' + accent + '" fill-opacity="0.5"/>' +
+      '  <text x="107" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + (subTxt || label) + '</text>' +
       '</svg>'
     );
   }
+
+  function autoTags(cfg, tier) {
+    if (tier.tags && tier.tags.length) return tier.tags;
+    var out = [];
+    if (cfg.mode === 'dumpster') {
+      var yd = tier.yards || 20;
+      var pickups = Math.max(2, Math.round(yd / 3.2));
+      var bags = Math.round(yd * 6);
+      out.push('≈ ' + pickups + ' pickup loads');
+      out.push('~' + bags + ' trash bags');
+      if (tier.sub) out.push(tier.sub);
+      if (yd <= 20) out.push('Fits standard driveway');
+    } else if (cfg.mode === 'junk') {
+      var subLow = (tier.sub || '').toLowerCase();
+      if (tier.sub) {
+        out.push(tier.sub);
+      } else {
+        var f = tier.fill || 0.5;
+        var beds = Math.max(1, Math.round(f * 8));
+        out.push('≈ ' + beds + ' pickup truck' + (beds > 1 ? 's' : ''));
+      }
+      if (tier.dims && tier.dims.toLowerCase() !== subLow) out.push(tier.dims);
+      out.push('Labor & disposal included');
+    } else {
+      var seen = {};
+      function pushUnique(v) {
+        if (!v) return;
+        var norm = v.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!norm || seen[norm]) return;
+        for (var k in seen) { if (k.indexOf(norm) !== -1 || norm.indexOf(k) !== -1) return; }
+        seen[norm] = true;
+        out.push(v);
+      }
+      pushUnique(tier.dims);
+      pushUnique(tier.sub);
+      pushUnique('Upfront published rate');
+      pushUnique('No hidden fees');
+    }
+    return out.slice(0, 3);
+  }
+
+  var DEBRIS_TYPES = [
+    { id: 'household', label: 'Household Junk', warn: null },
+    { id: 'remodel', label: 'Remodel / Drywall', warn: null },
+    { id: 'roofing', label: 'Roofing Shingles', warn: 'Heavy material note: Asphalt shingles average ~250–350 lbs per square (100 sq ft). Confirm tonnage limit before loading.' },
+    { id: 'concrete', label: 'Concrete / Dirt / Brick', warn: 'Heavy material note: Concrete, brick, and dirt usually require a smaller 10-yd container or dedicated heavy-debris load — call to confirm weight rules.' }
+  ];
+
+  var JUNK_PRESETS = [
+    { label: '1–2 Bulky Items', items: { sofa: 1, chair: 1 } },
+    { label: 'Garage Cleanout', items: { boxes: 4, dresser: 1, chair: 2 } },
+    { label: '2-Room Furniture', items: { sofa: 1, mattress: 1, dresser: 2, chair: 2, boxes: 3 } },
+    { label: 'Whole-Home / Estate', items: { sofa: 2, mattress: 2, appliance: 2, dresser: 3, boxes: 6 } }
+  ];
 
   window.initQuoteCraft = function (cfg) {
     var root = document.getElementById('qc-app');
@@ -107,6 +174,7 @@
       trackIdx: 0,
       tierIdx: cfg.defaultTierIdx != null ? cfg.defaultTierIdx : 0,
       durationIdx: 0,
+      debrisId: 'household',
       extraDays: 0,
       extraTons: 0,
       extraMiles: 0,
@@ -114,7 +182,13 @@
       addons: {},
       items: {},
       paymentIdx: 0,
-      curbside: false
+      curbside: false,
+      leadOpen: false,
+      leadSubmitted: null,
+      leadName: '',
+      leadPhone: '',
+      leadZip: '',
+      leadWhen: 'This week'
     };
     (cfg.addons || []).forEach(function (a) { state.addons[a.id] = 0; });
     (cfg.itemHelper || []).forEach(function (it) { state.items[it.id] = 0; });
@@ -198,7 +272,6 @@
           lines.push({ label: uc.baseFeeLabel || 'Base fee', value: '+' + fmt(uc.baseFee) });
         }
       } else {
-        // Junk removal or flat/range service tier
         var lo = tier.priceLow != null ? tier.priceLow : tier.price;
         var hi = tier.priceHigh != null ? tier.priceHigh : (tier.price != null ? tier.price : lo);
         low += lo; high += hi;
@@ -221,11 +294,8 @@
           var ahi = baseHi * qty * mult;
           low += alo; high += ahi;
           var suffix = '';
-          if (a.perHour && activeHours) {
-            suffix = ' (' + qty + ' × ' + activeHours + ' hrs)';
-          } else if (qty > 1) {
-            suffix = ' × ' + qty;
-          }
+          if (a.perHour && activeHours) suffix = ' (' + qty + ' × ' + activeHours + ' hrs)';
+          else if (qty > 1) suffix = ' × ' + qty;
           lines.push({
             label: a.name + suffix,
             value: alo === ahi ? '+' + fmt(alo) : '+' + fmt(alo) + '–' + fmt(ahi)
@@ -250,13 +320,58 @@
       var priceTxt = calc.low === calc.high
         ? fmt(calc.low) + (calc.hasPlus ? '+' : '')
         : fmt(calc.low) + ' - ' + fmt(calc.high) + (calc.hasPlus ? '+' : '');
-      var parts = [
-        cfg.companyName + ' — Instant Estimate: ' + priceTxt
-      ];
+      var parts = [cfg.companyName + ' — Instant Estimate: ' + priceTxt];
       calc.lines.forEach(function (l) { parts.push('• ' + l.label + ': ' + l.value); });
+      if (cfg.mode === 'dumpster') {
+        var deb = DEBRIS_TYPES.filter(function (d) { return d.id === state.debrisId; })[0];
+        if (deb) parts.push('• Material type: ' + deb.label);
+      }
       if (cfg.curbsideToggle && state.curbside) parts.push('• Curbside pickup selected');
-      parts.push('Estimated using published rates (' + cfg.sourceUrl + ').');
+      parts.push('Estimated from published rates (' + cfg.sourceUrl + ').');
       return parts.join('\n');
+    }
+
+    function mountOwnerPriceEditor() {
+      var ownerBody = document.querySelector('.qc-owner-body');
+      if (!ownerBody) return;
+      var holder = document.getElementById('qc-owner-pe');
+      if (!holder) {
+        holder = document.createElement('div');
+        holder.id = 'qc-owner-pe';
+        ownerBody.insertBefore(holder, ownerBody.firstChild);
+      }
+      var tiers = activeTiers();
+      var editable = tiers.filter(function (t) { return !t.unitCalc && (t.price != null || t.priceLow != null); });
+      if (!editable.length) { holder.innerHTML = ''; return; }
+      holder.innerHTML =
+        '<p style="margin-top:0;"><strong>Try editing your rates live (10-second update, no developer needed):</strong></p>' +
+        '<div class="qc-price-editor">' +
+        tiers.map(function (t, i) {
+          if (t.unitCalc) return '';
+          var cur = t.price != null ? t.price : t.priceLow;
+          if (cur == null) return '';
+          return '<div class="qc-pe-item"><label>' + esc(t.shortName) + ' ($)</label>' +
+            '<input type="number" min="1" step="5" value="' + Math.round(cur) + '" data-pe-idx="' + i + '"/></div>';
+        }).join('') +
+        '</div>';
+      holder.querySelectorAll('[data-pe-idx]').forEach(function (inp) {
+        inp.onchange = function () {
+          var idx = parseInt(inp.getAttribute('data-pe-idx'), 10);
+          var val = parseFloat(inp.value);
+          if (!isNaN(val) && val > 0) {
+            var t = activeTiers()[idx];
+            if (t.priceLow != null && t.priceHigh != null && t.priceLow !== t.priceHigh) {
+              var diff = t.priceHigh - t.priceLow;
+              t.priceLow = val; t.priceHigh = val + diff; t.price = val;
+            } else {
+              t.price = val;
+              if (t.priceLow != null) t.priceLow = val;
+              if (t.priceHigh != null) t.priceHigh = val;
+            }
+            render();
+          }
+        };
+      });
     }
 
     function render() {
@@ -270,10 +385,10 @@
 
       if (cfg.tracks && cfg.tracks.length) {
         leftHtml += '<div class="qc-step">' +
-          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.tracksHeading || 'Select Job Type') + '</div></div>' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + esc(cfg.tracksHeading || 'Select Job Type') + '</div></div>' +
           '<div class="qc-seg">' +
           cfg.tracks.map(function (tr, i) {
-            return '<button type="button" class="qc-pill' + (i === state.trackIdx ? ' active' : '') + '" data-track="' + i + '">' + tr.name + '</button>';
+            return '<button type="button" class="qc-pill' + (i === state.trackIdx ? ' active' : '') + '" data-track="' + i + '">' + esc(tr.name) + '</button>';
           }).join('') +
           '</div></div>';
       }
@@ -283,22 +398,31 @@
           '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>What Project Are You Tackling?</div><span class="qc-hint">Auto-selects recommended size</span></div>' +
           '<div class="qc-seg">' +
           cfg.projects.map(function (pr) {
-            return '<button type="button" class="qc-pill' + (pr.tierIdx === state.tierIdx ? ' active' : '') + '" data-proj="' + pr.tierIdx + '">' + pr.label + '</button>';
+            return '<button type="button" class="qc-pill' + (pr.tierIdx === state.tierIdx ? ' active' : '') + '" data-proj="' + pr.tierIdx + '">' + esc(pr.label) + '</button>';
           }).join('') +
           '</div></div>';
       }
 
       if (cfg.itemHelper && cfg.itemHelper.length) {
-        var totalUnits = 0;
-        cfg.itemHelper.forEach(function (it) { totalUnits += (state.items[it.id] || 0) * it.units; });
+        var totalUnits = 0, totalCount = 0;
+        cfg.itemHelper.forEach(function (it) {
+          var q = state.items[it.id] || 0;
+          totalUnits += q * it.units;
+          totalCount += q;
+        });
         leftHtml += '<div class="qc-step">' +
-          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Quick Item Builder <span class="qc-hint" style="font-weight:500;">(optional)</span></div>' +
-          (totalUnits > 0 ? '<button type="button" class="qc-pill" data-clear-items="1" style="padding:4px 9px;font-size:11.5px;">Reset items</button>' : '<span class="qc-hint">Tap items to auto-size your load</span>') +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Quick Item Builder <span class="qc-hint" style="font-weight:500;">(auto-sizes truck)</span></div>' +
+          (totalCount > 0 ? '<button type="button" class="qc-pill" data-clear-items="1" style="padding:4px 10px;font-size:11.5px;">Clear (' + totalCount + ')</button>' : '<span class="qc-hint">Pick a preset or tap items</span>') +
+          '</div>' +
+          '<div class="qc-presets">' +
+          JUNK_PRESETS.map(function (pr, pi) {
+            return '<button type="button" class="qc-preset-btn" data-preset="' + pi + '">' + esc(pr.label) + '</button>';
+          }).join('') +
           '</div>' +
           '<div class="qc-items-grid">' +
           cfg.itemHelper.map(function (it) {
             var q = state.items[it.id] || 0;
-            return '<div class="qc-item-btn"><span>' + it.label + '</span>' +
+            return '<div class="qc-item-btn' + (q > 0 ? ' has-qty' : '') + '"><span>' + esc(it.label) + '</span>' +
               '<span class="qc-mini-ctrl"><button type="button" data-item-dec="' + it.id + '">−</button><span>' + q + '</span><button type="button" data-item-inc="' + it.id + '">+</button></span></div>';
           }).join('') +
           '</div></div>';
@@ -310,17 +434,20 @@
       } else if (cfg.mode === 'service') {
         vizSvg = renderServiceSVG(cfg.serviceKind || 'wash', accent, tier.shortName, tier.dims || tier.sub);
       } else {
-        vizSvg = renderTruckSVG(tier.fill || 0.5, accent, tier.vizLabel || (Math.round((tier.fill || 0.5) * 100) + '% of truck'));
+        vizSvg = renderTruckSVG(tier.fill || 0.5, accent, tier.vizLabel || (Math.round((tier.fill || 0.5) * 100) + '% full'));
       }
 
-      var vizTags = (tier.tags || []).map(function (t) { return '<span class="qc-tag">' + t + '</span>'; }).join('');
+      var tagsArr = autoTags(cfg, tier);
+      var vizTags = tagsArr.map(function (t, idx) {
+        return '<span class="qc-tag' + (idx > 0 ? ' neutral' : '') + '">' + esc(t) + '</span>';
+      }).join('');
       var defaultHeading = cfg.mode === 'dumpster' ? 'Choose Dumpster Size' : (cfg.mode === 'service' ? 'Choose Service Package' : 'Choose Load Size');
 
       leftHtml += '<div class="qc-step">' +
-        '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.tierHeading || defaultHeading) + '</div></div>' +
+        '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + esc(cfg.tierHeading || defaultHeading) + '</div></div>' +
         '<div class="qc-viz">' +
         '  <div>' + vizSvg + '</div>' +
-        '  <div class="qc-viz-meta"><h4>' + tier.name + '</h4><p>' + (tier.desc || '') + '</p><div class="qc-viz-tags">' + vizTags + '</div></div>' +
+        '  <div class="qc-viz-meta"><h4>' + esc(tier.name) + '</h4><p>' + esc(tier.desc || '') + '</p><div class="qc-viz-tags">' + vizTags + '</div></div>' +
         '</div>' +
         '<div class="qc-options">' +
         tiers.map(function (t, i) {
@@ -339,24 +466,37 @@
           }
           return '<button type="button" class="qc-opt' + (i === state.tierIdx ? ' active' : '') + '" data-tier="' + i + '">' +
             (t.popular ? '<span class="qc-opt-badge">Popular</span>' : '') +
-            '<span class="qc-opt-name">' + t.shortName + '</span>' +
+            '<span class="qc-opt-name">' + esc(t.shortName) + '</span>' +
             '<span class="qc-opt-price">' + pDisp + '</span>' +
-            '<span class="qc-opt-sub">' + (t.sub || '') + '</span>' +
+            '<span class="qc-opt-sub">' + esc(t.sub || '') + '</span>' +
             '</button>';
         }).join('') +
         '</div></div>';
 
-      // Dynamic Unit Slider for hourly / per-pane / per-sqft tiers
       if (tier.unitCalc) {
         var uc = tier.unitCalc;
         var qty = getUnitQty(tier, state.tierIdx);
         var qtyFmt = (qty % 1 === 0 ? qty : qty.toFixed(1)) + ' ' + uc.unit;
         leftHtml += '<div class="qc-step">' +
-          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + uc.label + '</div>' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + esc(uc.label) + '</div>' +
           (uc.minCharge ? '<span class="qc-hint">Minimum charge: ' + fmt(uc.minCharge) + '</span>' : '') +
           '</div>' +
-          '<div class="qc-slider-row"><div class="qc-slider-top"><span>' + (uc.sliderHint || 'Adjust quantity') + '</span><span><strong>' + qtyFmt + '</strong></span></div>' +
+          '<div class="qc-slider-row"><div class="qc-slider-top"><span>' + esc(uc.sliderHint || 'Adjust quantity') + '</span><span><strong>' + qtyFmt + '</strong></span></div>' +
           '<input type="range" min="' + uc.min + '" max="' + uc.max + '" step="' + (uc.step || 1) + '" value="' + qty + '" data-unit-slider="1"/></div>' +
+          '</div>';
+      }
+
+      // Dumpster Debris Type + Weight Guardrail (prevents overweight surprises)
+      if (cfg.mode === 'dumpster') {
+        var activeDeb = DEBRIS_TYPES.filter(function (d) { return d.id === state.debrisId; })[0] || DEBRIS_TYPES[0];
+        leftHtml += '<div class="qc-step">' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Primary Debris Type</div><span class="qc-hint">Checks heavy-load restrictions</span></div>' +
+          '<div class="qc-seg">' +
+          DEBRIS_TYPES.map(function (d) {
+            return '<button type="button" class="qc-pill' + (d.id === state.debrisId ? ' active' : '') + '" data-debris="' + d.id + '">' + esc(d.label) + '</button>';
+          }).join('') +
+          '</div>' +
+          (activeDeb.warn ? '<div class="qc-warn-box">' + esc(activeDeb.warn) + '</div>' : '') +
           '</div>';
       }
 
@@ -366,7 +506,7 @@
         if (cfg.durations && cfg.durations.length) {
           leftHtml += '<div class="qc-seg" style="margin-bottom:10px;">' +
             cfg.durations.map(function (d, i) {
-              return '<button type="button" class="qc-pill' + (i === state.durationIdx ? ' active' : '') + '" data-dur="' + i + '">' + d.label + '</button>';
+              return '<button type="button" class="qc-pill' + (i === state.durationIdx ? ' active' : '') + '" data-dur="' + i + '">' + esc(d.label) + '</button>';
             }).join('') +
             '</div>';
         }
@@ -387,25 +527,24 @@
 
       if (cfg.addons && cfg.addons.length) {
         leftHtml += '<div class="qc-step">' +
-          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.addonsHeading || 'Special Items &amp; Add-Ons') + '</div><span class="qc-hint">Optional surcharges</span></div>' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + esc(cfg.addonsHeading || 'Special Items & Add-Ons') + '</div><span class="qc-hint">Optional surcharges</span></div>' +
           '<div class="qc-addons">' +
           cfg.addons.map(function (a) {
             var q = state.addons[a.id] || 0;
             if (a.price == null && a.priceLow == null) {
-              return '<div class="qc-addon-row">' +
-                '<div class="qc-addon-info"><strong>' + a.name + '</strong><span>Quoted on-site' + (a.note ? ' · ' + a.note : '') + '</span></div>' +
+              return '<div class="qc-addon-row' + (q ? ' active' : '') + '">' +
+                '<div class="qc-addon-info"><strong>' + esc(a.name) + '</strong><span>Quoted on-site' + (a.note ? ' · ' + esc(a.note) : '') + '</span></div>' +
                 '<button type="button" class="qc-pill' + (q ? ' active' : '') + '" data-addon-toggle="' + a.id + '">' + (q ? 'Added' : '+ Request') + '</button>' +
                 '</div>';
             }
-            var pTxt;
-            if (a.priceLow != null && a.priceHigh != null && a.priceLow !== a.priceHigh) {
-              pTxt = fmt(a.priceLow) + '–' + fmt(a.priceHigh);
-            } else {
-              pTxt = fmt(a.price != null ? a.price : a.priceLow);
-            }
+            var pTxt = (a.priceLow != null && a.priceHigh != null && a.priceLow !== a.priceHigh)
+              ? fmt(a.priceLow) + '–' + fmt(a.priceHigh)
+              : fmt(a.price != null ? a.price : a.priceLow);
             var unitSuffix = a.perHour ? '/hr each' : ' each';
-            return '<div class="qc-addon-row">' +
-              '<div class="qc-addon-info"><strong>' + a.name + '</strong><span>' + pTxt + unitSuffix + (a.note ? ' · ' + a.note : '') + '</span></div>' +
+            var noteStr = a.note || '';
+            var skipNote = noteStr && noteStr.indexOf(pTxt) !== -1 && noteStr.length < pTxt.length + 22;
+            return '<div class="qc-addon-row' + (q > 0 ? ' active' : '') + '">' +
+              '<div class="qc-addon-info"><strong>' + esc(a.name) + '</strong><span>' + (skipNote ? esc(noteStr) : (pTxt + unitSuffix + (noteStr ? ' · ' + esc(noteStr) : ''))) + '</span></div>' +
               '<div class="qc-mini-ctrl"><button type="button" data-addon-dec="' + a.id + '">−</button><span>' + q + '</span><button type="button" data-addon-inc="' + a.id + '">+</button></div>' +
               '</div>';
           }).join('') +
@@ -424,7 +563,7 @@
         if (cfg.paymentOptions && cfg.paymentOptions.length) {
           leftHtml += '<div class="qc-seg">' +
             cfg.paymentOptions.map(function (po, i) {
-              return '<button type="button" class="qc-pill' + (i === state.paymentIdx ? ' active' : '') + '" data-pay="' + i + '">' + po.label + '</button>';
+              return '<button type="button" class="qc-pill' + (i === state.paymentIdx ? ' active' : '') + '" data-pay="' + i + '">' + esc(po.label) + '</button>';
             }).join('') +
             '</div>';
         }
@@ -438,37 +577,78 @@
       var smsHref = 'sms:' + cfg.phoneClean + '?body=' + encodeURIComponent(summaryText);
       var telHref = 'tel:' + cfg.phoneClean;
 
+      var leadDrawerHtml = '';
+      if (state.leadOpen) {
+        leadDrawerHtml =
+          '<div class="qc-lead-box">' +
+          '  <h5>Lock In Estimate &amp; Request Callback</h5>' +
+          '  <p class="qc-lead-sub">Preview of the built-in lead capture — on your live site, this submits straight to your inbox or CRM.</p>' +
+          '  <form id="qc-lead-form">' +
+          '    <div class="qc-field"><label>Your Name</label><input id="qc-f-name" type="text" required placeholder="Alex Morgan" value="' + esc(state.leadName) + '"/></div>' +
+          '    <div class="qc-field-row">' +
+          '      <div class="qc-field"><label>Phone Number</label><input id="qc-f-phone" type="tel" required placeholder="(555) 234-5678" value="' + esc(state.leadPhone) + '"/></div>' +
+          '      <div class="qc-field"><label>ZIP Code</label><input id="qc-f-zip" type="text" placeholder="Optional" value="' + esc(state.leadZip) + '"/></div>' +
+          '    </div>' +
+          '    <div class="qc-field"><label>Preferred Timing</label><select id="qc-f-when">' +
+          ['ASAP / Today', 'Tomorrow', 'This week', 'Next 2 weeks'].map(function (o) {
+            return '<option' + (state.leadWhen === o ? ' selected' : '') + '>' + o + '</option>';
+          }).join('') +
+          '    </select></div>' +
+          '    <button type="submit" class="qc-btn-primary">Preview Lead Notification</button>' +
+          '  </form>' +
+          (state.leadSubmitted ?
+            '<div class="qc-ticket"><strong>What arrives in ' + esc(cfg.companyName) + '\'s inbox/SMS:</strong>' +
+            '<pre>' + esc(state.leadSubmitted) + '</pre>' +
+            '<span>Prototype preview only — no external data was transmitted.</span></div>' : '') +
+          '</div>';
+      }
+
       var rightHtml =
         '<div class="qc-card qc-summary">' +
         '  <div class="qc-sum-kicker">Instant Estimated Total</div>' +
         '  <div class="qc-sum-total">' + totalStr + '</div>' +
-        '  <p class="qc-sum-sub">' + (cfg.estimateSub || 'Calculated from published rates. Final price confirmed on-site / upon booking.') + '</p>' +
+        '  <p class="qc-sum-sub">' + esc(cfg.estimateSub || 'Calculated from published rates. Final price confirmed on-site / upon booking.') + '</p>' +
         '  <div class="qc-lines">' +
         calc.lines.map(function (l) {
-          return '<div class="qc-line"><span>' + l.label + '</span><span>' + l.value + '</span></div>';
+          return '<div class="qc-line"><span>' + esc(l.label) + '</span><span>' + esc(l.value) + '</span></div>';
         }).join('') +
+        (cfg.mode === 'dumpster' ? '<div class="qc-line muted"><span>Material type</span><span>' + esc((DEBRIS_TYPES.filter(function (d) { return d.id === state.debrisId; })[0] || DEBRIS_TYPES[0]).label) + '</span></div>' : '') +
         (cfg.curbsideToggle && state.curbside ? '<div class="qc-line muted"><span>Pickup mode</span><span>Curbside requested</span></div>' : '') +
         '  </div>' +
-        (cfg.disclaimerNote ? '<div class="qc-note-box">' + cfg.disclaimerNote + '</div>' : '') +
+        (cfg.disclaimerNote ? '<div class="qc-note-box">' + esc(cfg.disclaimerNote) + '</div>' : '') +
         '  <div class="qc-cta-stack">' +
-        '    <a class="qc-btn-primary" href="' + telHref + '">Call ' + cfg.phoneDisplay + ' to Book</a>' +
-        (cfg.enableSms ? '    <a class="qc-btn-secondary" href="' + smsHref + '">Text This Estimate to ' + cfg.phoneDisplay + '</a>' : '') +
-        '    <button type="button" class="qc-btn-secondary" id="qc-copy-btn">Copy Quote Breakdown</button>' +
+        '    <button type="button" class="qc-btn-lead" id="qc-lead-toggle">' + (state.leadOpen ? 'Hide Booking Request Form' : 'Request Callback With This Quote') + '</button>' +
+        '    <a class="qc-btn-primary" href="' + telHref + '">Call ' + esc(cfg.phoneDisplay) + ' to Book</a>' +
+        '    <div class="qc-cta-row">' +
+        (cfg.enableSms ? '      <a class="qc-btn-secondary" href="' + smsHref + '">Text Estimate</a>' : '') +
+        '      <button type="button" class="qc-btn-secondary" id="qc-copy-btn">Copy Quote</button>' +
+        (!cfg.enableSms ? '      <button type="button" class="qc-btn-secondary" id="qc-print-btn">Print / PDF</button>' : '') +
+        '    </div>' +
+        (cfg.enableSms ? '    <button type="button" class="qc-btn-secondary" id="qc-print-btn">Save / Print Quote Summary</button>' : '') +
         '  </div>' +
+        leadDrawerHtml +
         '  <div class="qc-copied" id="qc-copied-msg"></div>' +
+        '  <div class="qc-trust-row"><span>✓ No obligation</span><span>✓ Exact posted rates</span><span>✓ Mobile-ready</span></div>' +
         '</div>';
 
       root.innerHTML =
         '<div class="qc-top">' +
-        '  <div><h1 class="qc-brand-title">' + cfg.title + '</h1><p class="qc-brand-sub">' + cfg.subtitle + '</p></div>' +
-        '  <a class="qc-top-phone" href="' + telHref + '">' + cfg.phoneDisplay + '</a>' +
+        '  <div>' +
+        '    <div class="qc-top-kicker"><span class="qc-top-dot"></span>Instant Online Estimate</div>' +
+        '    <h1 class="qc-brand-title">' + esc(cfg.title) + '</h1>' +
+        '    <p class="qc-brand-sub">' + esc(cfg.subtitle) + '</p>' +
+        '  </div>' +
+        '  <div class="qc-top-actions">' +
+        '    <a class="qc-top-phone" href="' + telHref + '">Call ' + esc(cfg.phoneDisplay) + '</a>' +
+        '  </div>' +
         '</div>' +
         '<div class="qc-grid">' +
         '  <div class="qc-card">' + leftHtml + '</div>' +
         '  <div>' + rightHtml + '</div>' +
         '</div>';
 
-      bindEvents(summaryText);
+      bindEvents(summaryText, totalStr);
+      mountOwnerPriceEditor();
     }
 
     function autoSelectTierFromItems() {
@@ -485,7 +665,7 @@
       state.tierIdx = chosen;
     }
 
-    function bindEvents(summaryText) {
+    function bindEvents(summaryText, totalStr) {
       root.querySelectorAll('[data-track]').forEach(function (el) {
         el.onclick = function () {
           state.trackIdx = parseInt(el.getAttribute('data-track'), 10);
@@ -494,53 +674,38 @@
         };
       });
       root.querySelectorAll('[data-proj]').forEach(function (el) {
-        el.onclick = function () {
-          state.tierIdx = parseInt(el.getAttribute('data-proj'), 10);
-          render();
-        };
+        el.onclick = function () { state.tierIdx = parseInt(el.getAttribute('data-proj'), 10); render(); };
       });
       root.querySelectorAll('[data-tier]').forEach(function (el) {
-        el.onclick = function () {
-          state.tierIdx = parseInt(el.getAttribute('data-tier'), 10);
-          render();
-        };
+        el.onclick = function () { state.tierIdx = parseInt(el.getAttribute('data-tier'), 10); render(); };
+      });
+      root.querySelectorAll('[data-debris]').forEach(function (el) {
+        el.onclick = function () { state.debrisId = el.getAttribute('data-debris'); render(); };
       });
       root.querySelectorAll('[data-dur]').forEach(function (el) {
-        el.onclick = function () {
-          state.durationIdx = parseInt(el.getAttribute('data-dur'), 10);
-          render();
-        };
+        el.onclick = function () { state.durationIdx = parseInt(el.getAttribute('data-dur'), 10); render(); };
       });
       root.querySelectorAll('[data-curb]').forEach(function (el) {
-        el.onclick = function () {
-          state.curbside = el.getAttribute('data-curb') === '1';
-          render();
-        };
+        el.onclick = function () { state.curbside = el.getAttribute('data-curb') === '1'; render(); };
       });
       root.querySelectorAll('[data-pay]').forEach(function (el) {
-        el.onclick = function () {
-          state.paymentIdx = parseInt(el.getAttribute('data-pay'), 10);
-          render();
-        };
+        el.onclick = function () { state.paymentIdx = parseInt(el.getAttribute('data-pay'), 10); render(); };
       });
       root.querySelectorAll('[data-addon-inc]').forEach(function (el) {
-        el.onclick = function () {
-          var id = el.getAttribute('data-addon-inc');
-          state.addons[id] = Math.min(20, (state.addons[id] || 0) + 1);
-          render();
-        };
+        el.onclick = function () { var id = el.getAttribute('data-addon-inc'); state.addons[id] = Math.min(20, (state.addons[id] || 0) + 1); render(); };
       });
       root.querySelectorAll('[data-addon-dec]').forEach(function (el) {
-        el.onclick = function () {
-          var id = el.getAttribute('data-addon-dec');
-          state.addons[id] = Math.max(0, (state.addons[id] || 0) - 1);
-          render();
-        };
+        el.onclick = function () { var id = el.getAttribute('data-addon-dec'); state.addons[id] = Math.max(0, (state.addons[id] || 0) - 1); render(); };
       });
       root.querySelectorAll('[data-addon-toggle]').forEach(function (el) {
+        el.onclick = function () { var id = el.getAttribute('data-addon-toggle'); state.addons[id] = state.addons[id] ? 0 : 1; render(); };
+      });
+      root.querySelectorAll('[data-preset]').forEach(function (el) {
         el.onclick = function () {
-          var id = el.getAttribute('data-addon-toggle');
-          state.addons[id] = state.addons[id] ? 0 : 1;
+          var pr = JUNK_PRESETS[parseInt(el.getAttribute('data-preset'), 10)];
+          Object.keys(state.items).forEach(function (k) { state.items[k] = 0; });
+          Object.keys(pr.items).forEach(function (k) { if (state.items[k] !== undefined) state.items[k] = pr.items[k]; });
+          autoSelectTierFromItems();
           render();
         };
       });
@@ -566,17 +731,29 @@
         render();
       };
       root.querySelectorAll('[data-slider]').forEach(function (el) {
-        el.oninput = function () {
-          var k = el.getAttribute('data-slider');
-          state[k] = parseFloat(el.value);
-          render();
-        };
+        el.oninput = function () { state[el.getAttribute('data-slider')] = parseFloat(el.value); render(); };
       });
       var us = root.querySelector('[data-unit-slider]');
       if (us) {
-        us.oninput = function () {
-          var key = state.trackIdx + ':' + state.tierIdx;
-          state.unitQty[key] = parseFloat(us.value);
+        us.oninput = function () { state.unitQty[state.trackIdx + ':' + state.tierIdx] = parseFloat(us.value); render(); };
+      }
+      var leadToggle = document.getElementById('qc-lead-toggle');
+      if (leadToggle) {
+        leadToggle.onclick = function () { state.leadOpen = !state.leadOpen; render(); };
+      }
+      var leadForm = document.getElementById('qc-lead-form');
+      if (leadForm) {
+        leadForm.onsubmit = function (e) {
+          e.preventDefault();
+          state.leadName = (document.getElementById('qc-f-name') || {}).value || '';
+          state.leadPhone = (document.getElementById('qc-f-phone') || {}).value || '';
+          state.leadZip = (document.getElementById('qc-f-zip') || {}).value || '';
+          state.leadWhen = (document.getElementById('qc-f-when') || {}).value || 'This week';
+          state.leadSubmitted =
+            'NEW QUOTE LEAD — ' + totalStr + '\n' +
+            'Customer: ' + state.leadName + ' | Tel: ' + state.leadPhone + (state.leadZip ? ' | ZIP: ' + state.leadZip : '') + '\n' +
+            'Timing: ' + state.leadWhen + '\n' +
+            summaryText;
           render();
         };
       }
@@ -593,6 +770,10 @@
             if (m) m.textContent = summaryText.replace(/\n/g, ' | ');
           }
         };
+      }
+      var printBtn = document.getElementById('qc-print-btn');
+      if (printBtn) {
+        printBtn.onclick = function () { window.print(); };
       }
     }
 

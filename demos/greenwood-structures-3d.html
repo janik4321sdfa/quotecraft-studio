@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Greenwood Structures — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./shed3d-engine.js"></script>
+<script>
+
+const GW_STD_AFRAME = {
+  "8x10":2950,"8x12":3220,"8x14":3580,"10x12":3914,"10x14":4392,"10x16":4511,"12x16":4907,"12x20":5980,"12x24":6890
+};
+const GW_STD_DUTCH = {
+  "8x10":3190,"8x12":3490,"8x14":3850,"10x12":4240,"10x14":4637,"10x16":4890,"12x16":5320,"12x20":6450,"12x24":7420
+};
+const GW_PRO_AFRAME = {
+  "8x10":3450,"8x12":3790,"8x14":4190,"10x12":4590,"10x14":5080,"10x16":5290,"12x16":5790,"12x20":6950,"12x24":7990
+};
+const GW_PRO_DUTCH = {
+  "8x10":3690,"8x12":4020,"8x14":4450,"10x12":4890,"10x14":5380,"10x16":5590,"12x16":6150,"12x20":7350,"12x24":8450
+};
+initShed3D({
+  company: "Greenwood Structures",
+  mark: "GS",
+  domain: "greenwoodstructures.com",
+  email: "ben@greenwoodstructures.com",
+  location: "Petersburg, PA",
+  subtitle: "Petersburg, PA · Amish-Crafted A-Frame & Dutch Barn Sheds · Standard & Pro Series",
+  sourceUrl: "greenwoodstructures.com/in-stock-inventory",
+  sourceNote: "Calibrated to PA stock prices",
+  includedShort: "PT joists + synthetic barrier",
+  financeNote: "Plus PA sales tax · Local delivery available",
+  theme: { brand: "#24472D", brand2: "#386641", accent: "#BC4749" },
+  badges: ["PA Stock-Calibrated Pricing", "Standard & Pro Series", "Metal & Shingle Roofs"],
+  defaults: { style: "aframe", edition: "pro", siding: "smartside", w: 12, l: 16, wallH: 7, sidingColorIdx: 0 },
+  styles: [
+    { id: "aframe", name: "A-Frame", sub: "Classic PA pitched roof w/ gable vents", roofShape: "gable", pitchRatio: 0.50 },
+    { id: "dutch", name: "Dutch Barn", sub: "High gambrel roof for maximum loft room", roofShape: "gambrel", pitchRatio: 0.62 }
+  ],
+  editions: [
+    { id: "std", name: "Standard Series", sub: "18×27\" windows, gable vents, 30-yr shingles, synthetic vapor barrier", tag: "From $2,950" },
+    { id: "pro", name: "Pro Series", sub: "Larger 24×36\" windows, SilverTech interior, aluminum door sill, garden vents", tag: "Best Seller" }
+  ],
+  sidings: [
+    { id: "smartside", name: "Painted LP SmartSide", sub: "Chestnut, Sage, Buckskin, Navajo White & more", tag: "Standard" },
+    { id: "vinyl", name: "Vinyl Lap Siding", sub: "Zero-paint maintenance option", tag: "+12% est." }
+  ],
+  metalRoofPerSqft: 1.9,
+  getSizeMap(st) {
+    const base = st.edition === "pro"
+      ? (st.style === "dutch" ? GW_PRO_DUTCH : GW_PRO_AFRAME)
+      : (st.style === "dutch" ? GW_STD_DUTCH : GW_STD_AFRAME);
+    const mult = st.siding === "vinyl" ? 1.12 : 1.0;
+    const out = {};
+    for (const [k,v] of Object.entries(base)) out[k] = Math.round(v * mult);
+    return out;
+  },
+  sidingColors: [
+    { name: "Navajo White", hex: "#F2EFE8" },
+    { name: "Sage", hex: "#7C8E7A" },
+    { name: "Chestnut", hex: "#6F4E37" },
+    { name: "Buckskin", hex: "#B99A72" },
+    { name: "Barn Red", hex: "#8B2D2B" },
+    { name: "Ronks Gray", hex: "#7F868C" },
+    { name: "Teak", hex: "#8A6642" }
+  ],
+  trimColors: [
+    { name: "White Trim", hex: "#FFFFFF" },
+    { name: "Black Trim", hex: "#23262A" },
+    { name: "Clay Trim", hex: "#B7A99A" },
+    { name: "Dark Brown", hex: "#473528" }
+  ],
+  roofColors: [
+    { name: "Black Shingle", hex: "#272A2E", metal: false },
+    { name: "Weatherwood Shingle", hex: "#63584C", metal: false },
+    { name: "Earthtone Cedar", hex: "#6E523D", metal: false },
+    { name: "Harvard Slate", hex: "#4D5863", metal: false },
+    { name: "Black Metal Roof (+$1.90/sf)", hex: "#1F2328", metal: true },
+    { name: "Charcoal Metal Roof (+$1.90/sf)", hex: "#3D434A", metal: true }
+  ],
+  defaultPrices: { extraWindow: 145, ramp: 195, loftPerFt: 16 },
+  featureAddons: [
+    { id: "dormer", name: "Pro Dormer w/ 6' Transom", desc: "Matches stock #10426 A-Frame Pro Dormer", price: 715 },
+    { id: "extraWindows", name: "Extra Window (24×36\")", desc: "Additional natural light", type: "stepper", max: 4 },
+    { id: "shutters", name: "Window Shutters", desc: "Color-matched exterior shutters", price: 90 },
+    { id: "flowerBoxes", name: "Flower Boxes", desc: "Mounted under windows", price: 95 },
+    { id: "extraDoubleDoor", name: "Second 6' Double Door", desc: "Drive-through tractor access", price: 380 }
+  ],
+  siteAddons: [
+    { id: "loft", name: "4' Overhead Storage Loft", desc: "Full-width interior storage loft", price: 192 },
+    { id: "ramp", name: "Heavy-Duty Equipment Ramp", desc: "Pressure-treated loading ramp", price: 195 },
+    { id: "workbench", name: "24\" Built-In Workbench", desc: "Full-width interior bench ($14/lin ft)", perLinFt: 14 }
+  ]
+});
+
+</script>
+</body>
+</html>

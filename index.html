@@ -147,9 +147,9 @@
     .hl { color: var(--accent-dark); font-weight: 800; }
 
     .pricing-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
     }
-    @media (max-width: 740px) { .pricing-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .pricing-grid { grid-template-columns: 1fr; } }
     .plan {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
       padding: 28px; display: flex; flex-direction: column;
@@ -193,7 +193,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="kicker">For Junk Removal · Dumpster Rental · Window, Wash, Moving &amp; Epoxy</span>
+      <span class="kicker">For Shed &amp; Pergola Builders · Junk Removal · Dumpster Rental · Home Services</span>
       <h1>Turn your static pricing page into an instant quote &amp; lead machine — for one flat fee.</h1>
       <p class="lead">
         Stop losing callers who don't know if they need a 1/4 truck, a 20-yard roll-off, or 40 window panes. We build a fast, branded calculator matched to your exact rates — with built-in callback capture, pre-filled SMS quotes, and $0/month hosting.
@@ -215,11 +215,13 @@
       <p class="section-sub">Click through three real-world service templates below — test the item builder, heavy-debris guardrails, pane-count slider, and built-in callback request form.</p>
       <div class="demo-frame-wrap">
         <div class="demo-tabs">
-          <button class="demo-tab active" type="button" onclick="loadSample('sample-junk.html', this)">Junk Removal Estimator</button>
-          <button class="demo-tab" type="button" onclick="loadSample('sample-dumpster.html', this)">Roll-Off Dumpster Estimator</button>
-          <button class="demo-tab" type="button" onclick="loadSample('sample-window.html', this)">Window &amp; Home Service Estimator</button>
+          <button class="demo-tab active" type="button" onclick="loadSample('sample-shed-3d.html', this)">3D Shed Configurator</button>
+          <button class="demo-tab" type="button" onclick="loadSample('sample-pergola-3d.html', this)">3D Pergola Configurator</button>
+          <button class="demo-tab" type="button" onclick="loadSample('sample-junk.html', this)">Junk Removal Estimator</button>
+          <button class="demo-tab" type="button" onclick="loadSample('sample-dumpster.html', this)">Roll-Off Dumpster</button>
+          <button class="demo-tab" type="button" onclick="loadSample('sample-window.html', this)">Window &amp; Home Service</button>
         </div>
-        <iframe id="sample-iframe" src="./sample-junk.html" title="Interactive sample pricing calculator"></iframe>
+        <iframe id="sample-iframe" src="./sample-shed-3d.html" title="Interactive sample pricing calculator"></iframe>
       </div>
     </section>
 
@@ -322,6 +324,19 @@
             <li>30 days of free rate &amp; copy adjustments</li>
           </ul>
           <a class="btn" href="mailto:jan.valasek01@gmail.com?subject=Calculator%20%2B%20Lead%20Capture%20(%24590)">Get Calculator + Lead Capture</a>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">3D Shed / Pergola Configurator</div>
+          <div class="plan-price">$1,490 <span>one-time</span></div>
+          <ul>
+            <li>Real-time 360° WebGL 3D builder loaded with your exact price matrix</li>
+            <li>Roof styles, siding/stain colors, doors, Inside View &amp; sun-shade slider</li>
+            <li>Itemized quote capture straight to your inbox + printable PDF spec sheet</li>
+            <li>Built-in live price editor so your team can update rates anytime</li>
+            <li>Replaces $5,000 setup + $250/mo SaaS platforms ($0/mo forever)</li>
+            <li>1-line embed on WordPress, Wix, Squarespace, BigCommerce or Shopify</li>
+          </ul>
+          <a class="btn" href="mailto:jan.valasek01@gmail.com?subject=3D%20Configurator%20(%241%2C490)">Get 3D Configurator</a>
         </div>
       </div>
     </section>

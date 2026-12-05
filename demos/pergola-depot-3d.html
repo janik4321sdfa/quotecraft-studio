@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pergola Depot — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./pergola3d-engine.js"></script>
+<script>
+
+initPergola3D({
+  company: "Pergola Depot",
+  mark: "PD",
+  domain: "pergoladepot.com",
+  email: "info@pergoladepot.com",
+  location: "Ships Free Nationwide (Lower 48)",
+  subtitle: "Big Kahuna™ Pergola Kits · Engineer Stamped 175 MPH Wind · Free Lower-48 Shipping",
+  sourceUrl: "pergoladepot.com/shop",
+  sourceNote: "Big Kahuna™ catalog",
+  shippingNote: "FREE shipping in lower 48 states",
+  theme: { brand: "#1B4332", brand2: "#2D6A4F", accent: "#E07A2F" },
+  badges: ["175 MPH Wind Engineered", "FREE Lower-48 Shipping", "Metal Roof & Solar-Ready 3D"],
+  defaults: { model: "bk", mount: "freestanding", w: 12, l: 16 },
+  widths: [10, 12, 14, 16, 18, 20],
+  lengths: [10, 12, 14, 16, 18, 20, 24],
+  models: [
+    { id: "bk", name: "Big Kahuna™", sub: "6×6 notched posts, 2×8 rafters 12\" OC, max sun coverage", tag: "$6,010–$23,460", material: "wood", base100: 6010, perSqft: 34 },
+    { id: "bk-plus", name: "Big Kahuna™ PLUS Roof", sub: "Minimally sloped MasterRib metal roof + snow load", tag: "$6,800–$25,720", material: "wood", base100: 6800, perSqft: 38, forceMetalRoof: true, allowMetalRoof: true },
+    { id: "bk-solar", name: "Big Kahuna™ Solar-Ready", sub: "2×10 double beams engineered for solar panel arrays", tag: "$6,960–$26,750", material: "wood", base100: 6960, perSqft: 39, solarReady: true },
+    { id: "bk-timber", name: "Big Kahuna™ Timber Frame", sub: "Mortise & tenon 6×6 posts/beams, 4×6 rafters", tag: "$13,100–$23,320", material: "wood", base100: 13100, perSqft: 44, timberFrame: true }
+  ],
+  calcBasePrice(m, w, l, mount) {
+    const sf = w * l;
+    let p = m.base100 + Math.max(0, sf - 100) * m.perSqft;
+    if (mount === "attached") p *= 0.92;
+    return Math.round(p);
+  },
+  stainPct: 14,
+  woodFinishes: [
+    { name: "Pressure-Treated Pine", hex: "#BFA074", addPct: false },
+    { name: "Western Red Cedar", hex: "#B56F42", addPct: true },
+    { name: "Cedar Tone Stain", hex: "#9A542F", addPct: true },
+    { name: "Dark Walnut", hex: "#4D3729", addPct: true },
+    { name: "Charcoal Timber", hex: "#3D4043", addPct: true }
+  ],
+  vinylFinishes: [{ name: "White", hex: "#F5F5F5", addPct: false }],
+  postSizes: [
+    { id: "6x6", name: "6×6 Notched Posts", short: "6×6", sub: "Engineer-stamped 175 MPH standard", perPost: 0, sizeUnits: 0.50 },
+    { id: "8x8", name: "8×8 Heavy Posts", short: "8×8", sub: "Extra-heavy architectural presence", perPost: 280, sizeUnits: 0.68 }
+  ],
+  postHeights: [
+    { ft: 8.5, label: "8.5' Standard", perPost: 0, bracketPerPost: 0 },
+    { ft: 9.5, label: "9.5' (+$85/post)", perPost: 85, bracketPerPost: 0 },
+    { ft: 10.5, label: "10.5' (+$165/post)", perPost: 165, bracketPerPost: 0 }
+  ],
+  shadeLevels: [
+    { id: "max", name: "2×2 Slats on 6\" Centers", short: "~80% Max Shade", sub: "Signature Big Kahuna dense shade", priceTag: "Included", perSqft: 0 },
+    { id: "metal", name: "MasterRib Metal Roof", short: "100% Rain + Shade", sub: "Standing-seam weatherproof cover", priceTag: "+$9/sq ft", perSqft: 9 },
+    { id: "solar", name: "Solar Panel Layout Preview", short: "Solar-Ready Array", sub: "Visualize PV array on top (panels by installer)", priceTag: "Included w/ Solar", perSqft: 0 }
+  ],
+  defaultPrices: { privacyWall: 1050, canopy: 1490 },
+  upgrades: [
+    { id: "privacyWall", name: "Louvered Privacy Wall", desc: "Wind & sun block along patio edge", price: 1050 },
+    { id: "canopy", name: "Retractable Canopy", desc: "Slide-wire marine-grade sun canopy", price: 1490 },
+    { id: "electrical", name: "Ceiling Fan & Light Kit Ready", desc: "Pre-routed fan mounting beam + visual preview", price: 295 }
+  ]
+});
+
+</script>
+</body>
+</html>

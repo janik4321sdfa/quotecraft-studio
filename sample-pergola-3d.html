@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Custom Pergola Configurator — QuoteCraft Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./demos/shed3d-engine.css">
+<style>.qc-banner{display:none!important}</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./demos/pergola3d-engine.js"></script>
+<script>
+initPergola3D({
+  company: "CedarCraft Pergolas",
+  mark: "CP",
+  domain: "quotecraft-studio",
+  email: "sales@example.com",
+  location: "Live 3D Interactive Sample",
+  subtitle: "360° WebGL Pergola Builder · Live Sun-Shade Simulator · Freestanding & Attached",
+  sourceNote: "Sample kit pricing",
+  shippingNote: "Standalone HTML/WebGL embed · $0/mo",
+  theme: { brand: "#6B3E26", brand2: "#8E5535", accent: "#EA580C" },
+  badges: ["Real Sun & Shadow Slider", "Freestanding & Attached", "Instant PDF Quote"],
+  defaults: { model: "cedar", mount: "freestanding", w: 12, l: 16 },
+  widths: [10, 12, 14, 16, 18],
+  lengths: [10, 12, 14, 16, 20, 24],
+  models: [
+    { id: "cedar", name: "Classic Western Red Cedar", sub: "Notched beams & rafters", tag: "From $4,890", material: "wood", base: 4890, psf: 26 },
+    { id: "vinyl", name: "Architectural Vinyl", sub: "Zero-maintenance structural vinyl", tag: "From $5,490", material: "vinyl", base: 5490, psf: 28 },
+    { id: "timber", name: "Heavy Timber Frame", sub: "Mortise & tenon 8×8 estate profile", tag: "From $9,800", material: "wood", base: 9800, psf: 40, timberFrame: true }
+  ],
+  calcBasePrice(m, w, l, mount) {
+    let p = m.base + Math.max(0, w*l - 100) * m.psf;
+    if (mount === "attached") p *= 0.90;
+    return Math.round(p);
+  },
+  stainPct: 12,
+  woodFinishes: [
+    { name: "Natural Cedar", hex: "#C89564", addPct: false },
+    { name: "Rustic Cedar Stain", hex: "#9E5934", addPct: true },
+    { name: "Mahogany Stain", hex: "#6A3224", addPct: true },
+    { name: "Dark Walnut", hex: "#4D3627", addPct: true }
+  ],
+  vinylFinishes: [
+    { name: "White Vinyl", hex: "#F7F8F7", addPct: false },
+    { name: "Almond Vinyl", hex: "#E7DFCE", addPct: false }
+  ],
+  postSizes: [
+    { id: "6x6", name: "6×6 Posts", short: "6×6", sub: "Standard structural", perPost: 0, sizeUnits: 0.48 },
+    { id: "8x8", name: "8×8 Heavy Posts", short: "8×8", sub: "Estate-grade columns", perPost: 260, sizeUnits: 0.66 }
+  ],
+  postHeights: [
+    { ft: 8.0, label: "8' Standard", perPost: 0, bracketPerPost: 0 },
+    { ft: 9.0, label: "9' Tall (+$75/post)", perPost: 75, bracketPerPost: 0 },
+    { ft: 10.0, label: "10' Grand (+$140/post)", perPost: 140, bracketPerPost: 0 }
+  ],
+  shadeLevels: [
+    { id: "std", name: "Standard Slats", short: "~65% Open", sub: "Classic dappled shade", priceTag: "Included", perSqft: 0 },
+    { id: "max", name: "Extra-Tight Slats", short: "~85% Dense", sub: "Maximum afternoon shade", priceTag: "+$3/sq ft", perSqft: 3 },
+    { id: "metal", name: "Standing-Seam Metal Roof", short: "100% Rainproof", sub: "Full weather cover", priceTag: "+$9/sq ft", perSqft: 9 }
+  ],
+  defaultPrices: { privacyWall: 980, canopy: 1390 },
+  upgrades: [
+    { id: "canopy", name: "Retractable Shade Canopy", desc: "Slide-wire UV fabric canopy", price: 1390 },
+    { id: "privacyWall", name: "Horizontal Privacy Wall", desc: "Side-wall louver privacy screen", price: 980 },
+    { id: "electrical", name: "Ceiling Fan & Conduit Prep", desc: "Pre-wired fan beam & fixture", price: 250 }
+  ]
+});
+</script>
+</body>
+</html>

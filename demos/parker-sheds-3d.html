@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parker Sheds — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./shed3d-engine.js"></script>
+<script>
+
+const PARKER_PRICES = {"smartside": {"A-Frame": {"8x8": 4319, "8x10": 5329, "8x12": 6059, "8x14": 6649, "8x16": 7739, "10x10": 6119, "10x12": 6979, "10x14": 7679, "10x16": 8819, "10x18": 9569, "10x20": 10279, "12x12": 7879, "12x14": 8629, "12x16": 9959, "12x18": 11199, "12x20": 11509, "12x22": 12609, "12x24": 13369}, "Cape": {"8x8": 4419, "8x10": 5429, "8x12": 6159, "8x14": 6749, "8x16": 7839, "10x10": 6219, "10x12": 7079, "10x14": 7779, "10x16": 8919, "10x18": 9699, "10x20": 10379, "12x12": 7979, "12x14": 8729, "12x16": 10059, "12x18": 11299, "12x20": 11609, "12x22": 12709, "12x24": 13469}, "Colonial": {"8x8": 4809, "8x10": 5969, "8x12": 6759, "8x14": 7499, "8x16": 8629, "10x10": 6869, "10x12": 7879, "10x14": 8599, "10x16": 9819, "10x18": 10629, "10x20": 11379, "12x12": 8709, "12x14": 9629, "12x16": 11069, "12x18": 11959, "12x20": 12859, "12x22": 13859, "12x24": 14779}, "Gambrel": {"8x8": 4809, "8x10": 5969, "8x12": 6759, "8x14": 7499, "8x16": 8629, "10x10": 6869, "10x12": 7879, "10x14": 8599, "10x16": 9819, "10x18": 10629, "10x20": 11379, "12x12": 8709, "12x14": 9629, "12x16": 11069, "12x18": 11959, "12x20": 12859, "12x22": 13859, "12x24": 14779}}, "pine": {"A-Frame": {"8x8": 4519, "8x10": 5529, "8x12": 6259, "8x14": 6879, "8x16": 7939, "10x10": 6319, "10x12": 7179, "10x14": 8119, "10x16": 9019, "10x18": 9759, "10x20": 10579, "10x22": 12179, "10x24": 13379, "12x12": 8799, "12x14": 9129, "12x16": 10379, "12x18": 11399, "12x20": 11709, "12x22": 12709, "12x24": 13699}, "Cape": {"8x8": 4619, "8x10": 5629, "8x12": 6359, "8x14": 6979, "8x16": 8039, "10x10": 6419, "10x12": 7279, "10x14": 8219, "10x16": 9119, "10x18": 9859, "10x20": 10679, "10x22": 12279, "10x24": 13479, "12x12": 8899, "12x14": 9229, "12x16": 10479, "12x18": 11499, "12x20": 11809, "12x22": 12809, "12x24": 13799}, "Colonial": {"8x8": 5009, "8x10": 6169, "8x12": 6959, "8x14": 7699, "8x16": 8829, "10x10": 7069, "10x12": 8079, "10x14": 8799, "10x16": 10019, "10x18": 10829, "10x20": 11579, "10x22": 13189, "10x24": 14029, "12x12": 9599, "12x14": 10149, "12x16": 11369, "12x18": 12159, "12x20": 13059, "12x22": 14059, "12x24": 14979}, "Gambrel": {"8x8": 5009, "8x10": 6169, "8x12": 6959, "8x14": 7699, "8x16": 8829, "10x10": 7069, "10x12": 8079, "10x14": 8799, "10x16": 10019, "10x18": 10829, "10x20": 11579, "10x22": 13189, "10x24": 14029, "12x12": 9599, "12x14": 10149, "12x16": 11369, "12x18": 12159, "12x20": 13059, "12x22": 14059, "12x24": 14979}, "Carriage": {"8x8": 5009, "8x10": 6169, "8x12": 6959, "8x14": 7699, "8x16": 8829, "10x10": 7069, "10x12": 8079, "10x14": 8799, "10x16": 10019, "10x18": 10829, "10x20": 11579, "10x22": 13189, "10x24": 14029, "12x12": 9599, "12x14": 10149, "12x16": 11369, "12x18": 12159, "12x20": 13059, "12x22": 14059, "12x24": 14979}}, "vinyl": {"A-Frame": {"8x8": 4779, "8x10": 5859, "8x12": 6719, "8x14": 7409, "8x16": 8179, "8x18": 8979, "8x20": 9479, "8x22": 10709, "8x24": 11109, "10x10": 6729, "10x12": 7519, "10x14": 8309, "10x16": 9449, "10x18": 10239, "10x20": 11219, "10x22": 11519, "10x24": 11819, "12x12": 8509, "12x14": 9479, "12x16": 10879, "12x18": 11709, "12x20": 12649, "12x22": 13869, "12x24": 15009}, "Cape": {"8x8": 4879, "8x10": 5959, "8x12": 6819, "8x14": 7509, "8x16": 8279, "8x18": 9079, "8x20": 9579, "8x22": 10809, "8x24": 11209, "10x10": 6829, "10x12": 7619, "10x14": 8409, "10x16": 9549, "10x18": 10329, "10x20": 11329, "10x22": 11619, "10x24": 11919, "12x12": 8609, "12x14": 9579, "12x16": 10979, "12x18": 11809, "12x20": 12749, "12x22": 13969, "12x24": 15109}, "Colonial": {"8x8": 5359, "8x10": 6589, "8x12": 7519, "8x14": 8209, "8x16": 9109, "8x18": 9809, "8x20": 10509, "8x22": 11209, "8x24": 11909, "10x10": 7499, "10x12": 8349, "10x14": 9259, "10x16": 10469, "10x18": 11349, "10x20": 12389, "10x22": 13089, "10x24": 13789, "12x12": 9419, "12x14": 10549, "12x16": 12039, "12x18": 12999, "12x20": 14009, "12x22": 15339, "12x24": 16619}, "Gambrel": {"8x8": 5359, "8x10": 6589, "8x12": 7519, "8x14": 8209, "8x16": 9109, "8x18": 9809, "8x20": 10509, "8x22": 11209, "8x24": 11909, "10x10": 7499, "10x12": 8349, "10x14": 9259, "10x16": 10469, "10x18": 11349, "10x20": 12389, "10x22": 13089, "10x24": 13789, "12x12": 9419, "12x14": 10549, "12x16": 12039, "12x18": 12999, "12x20": 14009, "12x22": 15339, "12x24": 16619}, "Carriage": {"8x8": 5359, "8x10": 6589, "8x12": 7519, "8x14": 8209, "8x16": 9109, "8x18": 9809, "8x20": 10509, "8x22": 11209, "8x24": 11909, "10x10": 7499, "10x12": 8349, "10x14": 9259, "10x16": 10469, "10x18": 11349, "10x20": 12389, "10x22": 13089, "10x24": 13789, "12x12": 9419, "12x14": 10549, "12x16": 12039, "12x18": 12999, "12x20": 14009, "12x22": 15339, "12x24": 16619}}, "shakes": {"A-Frame": {"8x8": 7299, "8x10": 8739, "8x12": 9879, "8x14": 10889, "8x16": 12069, "8x18": 12969, "8x20": 13619, "8x22": 14519, "8x24": 15219, "10x10": 9789, "10x12": 10889, "10x14": 11999, "10x16": 13429, "10x18": 14499, "10x20": 15429, "10x22": 16229, "10x24": 17229, "12x12": 11859, "12x14": 13309, "12x16": 15299, "12x18": 16079, "12x20": 17149, "12x22": 18399, "12x24": 20269}, "Cape": {"8x8": 7399, "8x10": 8839, "8x12": 9979, "8x14": 10989, "8x16": 12169, "8x18": 13069, "8x20": 13719, "8x22": 14619, "8x24": 15319, "10x10": 9889, "10x12": 10989, "10x14": 12099, "10x16": 13529, "10x18": 14599, "10x20": 15529, "10x22": 16329, "10x24": 17329, "12x12": 11959, "12x14": 13409, "12x16": 15399, "12x18": 16179, "12x20": 17249, "12x22": 18499, "12x24": 20369}, "Colonial": {"8x8": 8099, "8x10": 9679, "8x12": 10989, "8x14": 12119, "8x16": 13319, "8x18": 15009, "8x20": 16609, "8x22": 17609, "8x24": 18499, "10x10": 10869, "10x12": 12209, "10x14": 13409, "10x16": 15129, "10x18": 16299, "10x20": 17419, "10x22": 18419, "10x24": 19419, "12x12": 13469, "12x14": 14759, "12x16": 16709, "12x18": 17939, "12x20": 19239, "12x22": 20509, "12x24": 22719}, "Gambrel": {"8x8": 8099, "8x10": 9679, "8x12": 10989, "8x14": 12119, "8x16": 13319, "8x18": 15009, "8x20": 16609, "8x22": 17609, "8x24": 18499, "10x10": 10869, "10x12": 12209, "10x14": 13409, "10x16": 15129, "10x18": 16299, "10x20": 17419, "10x22": 18419, "10x24": 19419, "12x12": 13469, "12x14": 14759, "12x16": 16709, "12x18": 17939, "12x20": 19239, "12x22": 20509, "12x24": 22719}, "Carriage": {"8x8": 8099, "8x10": 9679, "8x12": 10989, "8x14": 12119, "8x16": 13319, "8x18": 15009, "8x20": 16609, "8x22": 17609, "8x24": 18499, "10x10": 10869, "10x12": 12209, "10x14": 13409, "10x16": 15129, "10x18": 16299, "10x20": 17419, "10x22": 18419, "10x24": 19419, "12x12": 13469, "12x14": 14759, "12x16": 16709, "12x18": 17939, "12x20": 19239, "12x22": 20509, "12x24": 22719}}};
+initShed3D({
+  company: "Parker Sheds",
+  mark: "PS",
+  domain: "parkersheds.com",
+  email: "info@parkersheds.com",
+  location: "Plainville & Hanson, MA",
+  subtitle: "Plainville & Hanson, MA · 412 Published Shed Prices · 30-Year Structural Warranty",
+  sourceUrl: "parkersheds.com/pricing",
+  sourceNote: "412 published prices",
+  includedShort: "30-yr warranty · 84\" walls",
+  financeNote: "5% off 8x · 7% off 10x & 12x promo",
+  theme: { brand: "#1E3A5F", brand2: "#2C5282", accent: "#C05621" },
+  badges: ["412 Exact Published Prices", "Winter Promo 5–7% Off", "360° 3D Preview"],
+  defaults: { style: "Cape", siding: "vinyl", w: 10, l: 14, wallH: 7, sidingColorIdx: 1 },
+  styles: [
+    { id: "A-Frame", name: "A-Frame", sub: "5-pitch classic roof · 84\" walls", roofShape: "gable", pitchRatio: 0.42 },
+    { id: "Cape", name: "Cape", sub: "7-pitch New England roofline", roofShape: "gable", pitchRatio: 0.58 },
+    { id: "Colonial", name: "Colonial", sub: "9-pitch steep architectural roof", roofShape: "gable", pitchRatio: 0.75 },
+    { id: "Gambrel", name: "Gambrel Barn", sub: "Maximum overhead loft space", roofShape: "gambrel", pitchRatio: 0.62 },
+    { id: "Carriage", name: "Carriage House", sub: "Asymmetric saltbox profile", roofShape: "carriage", pitchRatio: 0.66 }
+  ],
+  sidings: [
+    { id: "smartside", name: "LP SmartSide", sub: "SmartFinish engineered siding", tag: "Value Leader" },
+    { id: "pine", name: "Pine T&G", sub: "Classic tongue & groove wood", tag: "New England Favorite" },
+    { id: "vinyl", name: "Vinyl Clapboard", sub: "Zero-maintenance siding", tag: "Most Popular" },
+    { id: "shakes", name: "Vinyl Shakes", sub: "Cedar-shake look, zero upkeep", tag: "Coastal Premium" }
+  ],
+  wallHeights: [
+    { ft: 7, label: "84\" Standard (Included)", ratePerSqft: 0 },
+    { ft: 8, label: "96\" Tall Walls (+$4/sq ft est.)", ratePerSqft: 4 }
+  ],
+  getSizeMap(st) {
+    const bySiding = PARKER_PRICES[st.siding] || PARKER_PRICES.vinyl;
+    return bySiding[st.style] || bySiding["A-Frame"];
+  },
+  sidingColors: [
+    { name: "New England White", hex: "#F3F4F2" },
+    { name: "Coastal Gray", hex: "#8B959C" },
+    { name: "Cape Cod Blue", hex: "#5C768D" },
+    { name: "Barn Red", hex: "#8C2D2D" },
+    { name: "Sage Green", hex: "#6F8370" },
+    { name: "Warm Clay", hex: "#B5A895" },
+    { name: "Natural Pine", hex: "#C8A474" }
+  ],
+  trimColors: [
+    { name: "Crisp White", hex: "#FFFFFF" },
+    { name: "Charcoal", hex: "#2F3439" },
+    { name: "Almond", hex: "#EAE0CE" }
+  ],
+  roofColors: [
+    { name: "Charcoal Shingle", hex: "#30343A" },
+    { name: "Weathered Wood", hex: "#5E554B" },
+    { name: "Slate Blue", hex: "#465564" },
+    { name: "Forest Green", hex: "#284336" }
+  ],
+  promo: {
+    title: "Parker Sheds Seasonal Special",
+    desc: "Save 5% on all 8' wide sheds and 7% on all 10' and 12' wide sheds.",
+    getPct: st => st.w <= 8 ? 5 : 7
+  },
+  defaultPrices: { extraWindow: 150, ramp: 225, loftPerFt: 18 },
+  featureAddons: [
+    { id: "extraWindows", name: "Additional Window", desc: "Working sash window with screen", type: "stepper", max: 4 },
+    { id: "shutters", name: "Decorative Shutters", desc: "Color-matched pairs on all windows", price: 90 },
+    { id: "flowerBoxes", name: "Window Flower Boxes", desc: "Mounted under each window", price: 110 },
+    { id: "dormer", name: "Roof Dormer", desc: "Adds natural light & curb appeal", price: 890 },
+    { id: "cupola", name: "Cupola with Roof Cap", desc: "Classic New England ridge cupola", price: 450 },
+    { id: "extraDoubleDoor", name: "Second Double Door", desc: "Side-wall entry for tractors/mowers", price: 395 }
+  ],
+  siteAddons: [
+    { id: "ramp", name: "Heavy-Duty Entry Ramp", desc: "Pressure-treated mower ramp", price: 225 },
+    { id: "loft", name: "Overhead Storage Loft", desc: "Full-width interior storage loft", price: 180 },
+    { id: "workbench", name: "24\" Built-In Workbench", desc: "Full-width work surface ($14/lin ft)", perLinFt: 14 }
+  ]
+});
+
+</script>
+</body>
+</html>

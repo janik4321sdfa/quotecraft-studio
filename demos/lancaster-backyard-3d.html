@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lancaster County Backyard — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./pergola3d-engine.js"></script>
+<script>
+
+initPergola3D({
+  company: "Lancaster County Backyard",
+  mark: "LC",
+  domain: "lancastercountybackyard.net",
+  email: "sales@lancastercountybackyard.net",
+  location: "Lancaster County, PA · Ships Nationwide",
+  subtitle: "Amish-Built Vinyl, Wood & Timber Frame Pergolas · Carolina, Cancun, Cherokee & Boulder",
+  sourceUrl: "lancastercountybackyard.net/pergolas",
+  sourceNote: "Exact 10×16 base rates",
+  shippingNote: "Amish crafted in Lancaster County, PA",
+  theme: { brand: "#2B3A42", brand2: "#3F5765", accent: "#C66B3D" },
+  badges: ["Exact 4 Published Models", "Vinyl, Wood & Timber Frame", "Live Sun & Shadow 3D"],
+  defaults: { model: "carolina", mount: "freestanding", w: 10, l: 16 },
+  widths: [8, 10, 12, 14, 16, 18],
+  lengths: [8, 10, 12, 14, 16, 20, 24, 28],
+  models: [
+    { id: "cherokee", name: "Cherokee (Wood)", sub: "Double 2×10 beams, 2×6 rafters · Classic PT/Cedar", tag: "10×16 from $3,981", material: "wood", base160: 3981 },
+    { id: "carolina", name: "Carolina (Vinyl)", sub: "Beams on 2 sides, zero-maintenance vinyl sleeve", tag: "10×16 from $5,434", material: "vinyl", base160: 5434 },
+    { id: "cancun", name: "Cancun (Vinyl)", sub: "Beams on all 4 sides, 8×8 columns standard", tag: "10×16 from $7,227", material: "vinyl", base160: 7227 },
+    { id: "boulder", name: "Boulder (Timber Frame)", sub: "Massive 8×8 posts, 8×10 beams, 4×8 rafters", tag: "10×16 from $12,739", material: "wood", base160: 12739, timberFrame: true }
+  ],
+  calcBasePrice(m, w, l, mount) {
+    const sf = w * l;
+    // Anchored exactly to published 10x16 (160 sq ft) base prices
+    let p = m.base160 * (0.42 + 0.58 * (sf / 160));
+    if (mount === "attached") p *= 0.90;
+    return Math.round(p);
+  },
+  stainPct: 12,
+  woodFinishes: [
+    { name: "Natural Pine / Cedar", hex: "#C79E6B", addPct: false },
+    { name: "Canyon Brown Stain", hex: "#8A5636", addPct: true },
+    { name: "Mahogany Stain", hex: "#643326", addPct: true },
+    { name: "Chestnut Timber", hex: "#543B2C", addPct: true },
+    { name: "Weathered Driftwood", hex: "#8B847B", addPct: true }
+  ],
+  vinylFinishes: [
+    { name: "White Vinyl", hex: "#F7F8F7", addPct: false },
+    { name: "Almond Vinyl", hex: "#E9E0CE", addPct: false },
+    { name: "Clay Vinyl", hex: "#C8BEB0", addPct: false }
+  ],
+  postSizes: [
+    { id: "6x6", name: "6×6 Square Columns", short: "6×6 Sq", sub: "Standard on Carolina & Cherokee", perPost: 0, sizeUnits: 0.48 },
+    { id: "8x8", name: "8×8 Square Columns", short: "8×8 Sq", sub: "Standard on Cancun & Boulder", perPost: 220, sizeUnits: 0.65 },
+    { id: "10rnd", name: "10\" Tapered Round", short: "10\" Round", sub: "Classical fiberglass columns", perPost: 320, sizeUnits: 0.68, round: true }
+  ],
+  postHeights: [
+    { ft: 8.0, label: "8' Standard", perPost: 0, bracketPerPost: 0 },
+    { ft: 9.0, label: "9' Tall (+$75/post)", perPost: 75, bracketPerPost: 0 },
+    { ft: 10.0, label: "10' Grand (+$140/post)", perPost: 140, bracketPerPost: 0 }
+  ],
+  shadeLevels: [
+    { id: "std", name: "Standard 1.75\" Shade Slats", short: "~70% Lattice", sub: "Classic dappled patio light", priceTag: "Included", perSqft: 0 },
+    { id: "max", name: "EZShade Tighter Purlins", short: "~85% Deep Shade", sub: "Reduced glare for western exposure", priceTag: "+$3.50/sq ft", perSqft: 3.5 }
+  ],
+  defaultPrices: { privacyWall: 960, canopy: 1450 },
+  upgrades: [
+    { id: "canopy", name: "EZShade Retractable Canopy", desc: "Slide-on-wire outdoor shade curtain (toggleable in 3D)", price: 1450 },
+    { id: "privacyWall", name: "Side Privacy Lattice Wall", desc: "Matching vinyl or wood privacy screen", price: 960 },
+    { id: "electrical", name: "Electrical Package + Fan Prep", desc: "Concealed wiring & ceiling fan box", price: 275 }
+  ]
+});
+
+</script>
+</body>
+</html>

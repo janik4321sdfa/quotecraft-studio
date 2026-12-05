@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Custom Shed Configurator — QuoteCraft Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./demos/shed3d-engine.css">
+<style>.qc-banner{display:none!important}</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./demos/shed3d-engine.js"></script>
+<script>
+const SAMPLE_SIZES = {
+  "8x10":3490,"8x12":3890,"10x12":4690,"10x14":5190,"10x16":5690,
+  "12x16":6590,"12x20":7690,"12x24":8790
+};
+initShed3D({
+  company: "Summit Backyard Sheds",
+  mark: "SB",
+  domain: "quotecraft-studio",
+  email: "sales@example.com",
+  location: "Live 3D Interactive Sample",
+  subtitle: "360° WebGL Shed Builder · Instant Quote · Doors, Inside View & Sun Shadows",
+  sourceNote: "Sample price matrix",
+  includedShort: "Built on-site · 30-yr shingles",
+  financeNote: "Standalone HTML/WebGL embed · $0/mo",
+  theme: { brand: "#1E3A5F", brand2: "#2C5282", accent: "#EA580C" },
+  badges: ["Interactive 360° 3D", "Inside View & Doors", "Instant PDF Quote"],
+  defaults: { style: "cape", siding: "smartside", w: 10, l: 16, wallH: 7, sidingColorIdx: 1 },
+  styles: [
+    { id: "gable", name: "Classic A-Frame", sub: "5-pitch roofline", roofShape: "gable", pitchRatio: 0.45 },
+    { id: "cape", name: "New England Cape", sub: "7-pitch architectural roof", roofShape: "gable", pitchRatio: 0.60 },
+    { id: "gambrel", name: "Gambrel Barn", sub: "Maximum overhead loft space", roofShape: "gambrel", pitchRatio: 0.62 }
+  ],
+  sidings: [
+    { id: "smartside", name: "LP SmartSide", sub: "Engineered wood siding", tag: "Standard" },
+    { id: "vinyl", name: "Vinyl Clapboard", sub: "Maintenance-free siding", tag: "+14%" },
+    { id: "shakes", name: "Vinyl Shakes", sub: "Cedar-shake look", tag: "+22%" }
+  ],
+  wallHeights: [
+    { ft: 7, label: "7' Standard", ratePerSqft: 0 },
+    { ft: 8, label: "8' Tall (+$4/sq ft)", ratePerSqft: 4 }
+  ],
+  getSizeMap(st) {
+    const m = st.siding === "shakes" ? 1.22 : (st.siding === "vinyl" ? 1.14 : 1.0);
+    const s = st.style === "gambrel" ? 1.08 : (st.style === "cape" ? 1.05 : 1.0);
+    const out = {};
+    for (const [k,v] of Object.entries(SAMPLE_SIZES)) out[k] = Math.round(v * m * s);
+    return out;
+  },
+  sidingColors: [
+    { name: "Classic White", hex: "#F3F4F2" },
+    { name: "Coastal Gray", hex: "#859099" },
+    { name: "Cape Blue", hex: "#54718A" },
+    { name: "Barn Red", hex: "#8C2D2D" },
+    { name: "Sage Green", hex: "#6F8370" }
+  ],
+  trimColors: [
+    { name: "Crisp White", hex: "#FFFFFF" },
+    { name: "Charcoal", hex: "#2B3036" }
+  ],
+  roofColors: [
+    { name: "Charcoal Shingle", hex: "#2E3238" },
+    { name: "Weathered Wood", hex: "#63574B" },
+    { name: "Black Metal (+$2/sf)", hex: "#1F2328", metal: true }
+  ],
+  metalRoofPerSqft: 2,
+  defaultPrices: { extraWindow: 150, ramp: 215, loftPerFt: 18 },
+  featureAddons: [
+    { id: "extraWindows", name: "Additional Window", desc: "Working sash window w/ screen", type: "stepper", max: 4 },
+    { id: "shutters", name: "Decorative Shutters", desc: "Color-matched pairs", price: 90 },
+    { id: "flowerBoxes", name: "Window Flower Boxes", desc: "Mounted under windows", price: 110 },
+    { id: "dormer", name: "Roof Dormer", desc: "Adds light & curb appeal", price: 850 },
+    { id: "cupola", name: "Ridge Cupola", desc: "Classic roofline cupola", price: 420 }
+  ],
+  siteAddons: [
+    { id: "ramp", name: "Heavy-Duty Entry Ramp", desc: "Mower & tractor ramp", price: 215 },
+    { id: "loft", name: "Overhead Storage Loft", desc: "Full-width interior loft", price: 180 },
+    { id: "workbench", name: "24\" Built-In Workbench", desc: "Full-width bench ($14/ft)", perLinFt: 14 }
+  ]
+});
+</script>
+</body>
+</html>

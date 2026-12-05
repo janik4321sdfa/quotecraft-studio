@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SquareShed — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./shed3d-engine.js"></script>
+<script>
+
+const SS_STANDARD = {
+  "8x8":3690,"8x10":4090,"8x12":4590,"10x10":4690,
+  "10x12":5190,"10x16":6090,"12x12":5790,"12x16":6690,
+  "12x20":7390,"12x24":7990,"14x20":8790,"14x24":9290,"16x20":9090,"16x24":9990
+};
+const SS_SIGNATURE = {
+  "8x8":6290,"8x10":6790,"8x12":7190,"10x10":7390,
+  "10x12":8290,"10x16":9790,"12x12":8990,"12x16":10790,
+  "12x20":12290,"12x24":13790,"14x20":14490,"14x24":15890,"16x20":15790,"16x24":17790
+};
+initShed3D({
+  company: "SquareShed",
+  mark: "SS",
+  domain: "squareshed.com",
+  email: "info@squareshed.com",
+  location: "Charlotte, NC · Fargo / Moorhead",
+  subtitle: "Charlotte NC & Fargo/Moorhead · Hand-Built On-Site in 1 Day · 70+ 5-Star Reviews",
+  sourceUrl: "squareshed.com/prices",
+  sourceNote: "Standard & Signature Series",
+  includedShort: "Built on-site + leveling",
+  financeRate: 0.0121,
+  theme: { brand: "#1D3557", brand2: "#2B4C7E", accent: "#E07A2F" },
+  badges: ["28 Exact Published Prices", "Standard vs. Signature Series", "Built On-Site in 1 Day"],
+  defaults: { style: "gable", edition: "std", siding: "smartside", w: 10, l: 16, wallH: 7, sidingColorIdx: 1 },
+  styles: [
+    { id: "gable", name: "Classic Gable", sub: "Owens Corning Oakridge shingles", roofShape: "gable", pitchRatio: 0.50 },
+    { id: "gambrel", name: "High-Barn Gambrel", sub: "Loft-friendly overhead profile", roofShape: "gambrel", pitchRatio: 0.62 }
+  ],
+  editions: [
+    { id: "std", name: "Standard Edition", sub: "Mix-&-match upgrades · 6.5', 7' or 8' sidewalls · Built on-site", tag: "From $3,690 ($45/mo)" },
+    { id: "sig", name: "Signature Series", sub: "Premium bundle · 8' tall sidewalls included · Workshop/Studio ready", tag: "From $6,290 ($76/mo)", forceWallH: 8 }
+  ],
+  sidings: [
+    { id: "smartside", name: "Painted LP SmartSide", sub: "Clean modern finish", tag: "Standard" },
+    { id: "vinyl", name: "Vinyl Lap Siding", sub: "Match your home exterior", tag: "Upgrade option" }
+  ],
+  wallHeights: [
+    { ft: 6.5, label: "6.5' Walls", ratePerSqft: 0 },
+    { ft: 7, label: "7' Walls (Standard)", ratePerSqft: 0 },
+    { ft: 8, label: "8' Tall Sidewalls", ratePerSqft: 0 }
+  ],
+  getSizeMap: st => st.edition === "sig" ? SS_SIGNATURE : SS_STANDARD,
+  sidingColors: [
+    { name: "Studio White", hex: "#F4F5F2" },
+    { name: "Charlotte Gray", hex: "#838D94" },
+    { name: "Modern Charcoal", hex: "#434A52" },
+    { name: "Navy Blue", hex: "#324963" },
+    { name: "Sage Green", hex: "#6A7E6E" },
+    { name: "Warm Clay", hex: "#B9AC98" }
+  ],
+  trimColors: [
+    { name: "Crisp White", hex: "#FFFFFF" },
+    { name: "Matte Black", hex: "#26292E" },
+    { name: "Sandstone", hex: "#DCD3C4" }
+  ],
+  roofColors: [
+    { name: "Onyx Black", hex: "#292D32" },
+    { name: "Estate Gray", hex: "#686E74" },
+    { name: "Driftwood", hex: "#695C4F" },
+    { name: "Brownwood", hex: "#594435" }
+  ],
+  defaultPrices: { extraWindow: 165, ramp: 225, loftPerFt: 18 },
+  featureAddons: [
+    { id: "extraWindows", name: "Extra 18×27\" Window", desc: "Matching trim & screen", type: "stepper", max: 4 },
+    { id: "frenchDoor", name: "French Patio Doors", desc: "Glass-panel studio entry doors", price: 950 },
+    { id: "garageDoor", name: "Overhead Garage / Roll-Up Door", desc: "Wide vehicle/equipment door w/ lites", price: 1150 },
+    { id: "extraSingleDoor", name: "Residential Entry Door", desc: "Pre-hung side walk-in door", price: 480 }
+  ],
+  siteAddons: [
+    { id: "ramp", name: "Heavy-Duty Ramp", desc: "Flush-mounted equipment ramp", price: 225 },
+    { id: "loft", name: "Loft Storage", desc: "Full-width overhead storage loft", price: 180 },
+    { id: "workbench", name: "Built-In Workbench", desc: "Full-width workshop bench ($14/lin ft)", perLinFt: 14 }
+  ],
+  demoService: {
+    label: "Existing Shed Demo & Removal",
+    perSqft: 8,
+    min: 550,
+    note: "Need an old shed removed before your 1-day SquareShed build? Estimate by old shed sq ft."
+  },
+  getPermitNote: st => {
+    const sf = st.w * st.l;
+    const notes = [];
+    if (st.w > 12 || st.l > 12) notes.push("NC: sheds over 12' in any dimension require a permit");
+    if (sf > 120) notes.push("Fargo/West Fargo: permit required over 120 sq ft");
+    if (sf > 200) notes.push("Moorhead: permit required over 200 sq ft");
+    return notes.length ? `<b>Local Permit Heads-Up:</b> ${notes.join(" · ")}.` : `<b>Permit-Friendly Footprint:</b> ${st.w}'×${st.l}' (${sf} sq ft) fits under standard NC 12' & Fargo 120 sq ft thresholds.`;
+  }
+});
+
+</script>
+</body>
+</html>

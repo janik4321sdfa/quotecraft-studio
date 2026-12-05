@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sheds By Taylor — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./shed3d-engine.js"></script>
+<script>
+
+const TAYLOR_SIZES = {
+  "4x8":2560,"4x10":2870,"4x12":3080,
+  "6x8":3180,"6x10":3900,"6x12":4420,
+  "8x8":3700,"8x10":4210,"8x12":4830,"8x16":5650,
+  "10x10":4620,"10x12":5340,"10x14":6060,"10x16":6270,"10x20":7690,
+  "12x12":5960,"12x16":6890
+};
+initShed3D({
+  company: "Sheds By Taylor",
+  mark: "ST",
+  domain: "shedsbytaylor.com",
+  email: "sales@shedsbytaylor.com",
+  location: "Blackstone, MA",
+  subtitle: "Blackstone, MA · Quality Sheds Built On-Site · 2026 Price List (Includes Installation)",
+  sourceUrl: "shedsbytaylor.com/shedprices",
+  sourceNote: "2026 Price List",
+  includedShort: "Free on-site build",
+  financeNote: "Free Shed Light when booked online",
+  theme: { brand: "#2C4A34", brand2: "#3F6A4A", accent: "#D97706" },
+  badges: ["Exact 2026 Pricing", "Built On-Site · Free Install", "Free Shed Light Online"],
+  defaults: { style: "gable", siding: "smartside", w: 10, l: 12, wallH: 6.5, sidingColorIdx: 0 },
+  styles: [
+    { id: "gable", name: "Standard Gable", sub: "Classic backyard profile · Built on-site", roofShape: "gable", pitchRatio: 0.48 },
+    { id: "gambrel", name: "Barn / Gambrel", sub: "Extra loft clearance overhead", roofShape: "gambrel", pitchRatio: 0.58 }
+  ],
+  sidings: [
+    { id: "smartside", name: "LP SmartSide + PVC Trim", sub: "Standard tan primed (custom paint option)", tag: "Included" }
+  ],
+  wallHeights: [
+    { ft: 6.5, label: "6.5' Standard (Included)", ratePerSqft: 0 },
+    { ft: 7, label: "7' Tall Sidewall (+$3/sq ft)", ratePerSqft: 3 },
+    { ft: 8, label: "8' Tall Sidewall (+$4/sq ft)", ratePerSqft: 4 }
+  ],
+  customPaintRule: { perSqft: 3, min: 250 },
+  includedWindowsFn: st => (st.w * st.l) > 80 ? 2 : ((st.w * st.l) >= 60 ? 1 : 0),
+  getSizeMap: () => TAYLOR_SIZES,
+  sidingColors: [
+    { name: "Standard Tan", hex: "#C8B89A", customPaint: false },
+    { name: "Benjamin Moore White", hex: "#F5F5F0", customPaint: true },
+    { name: "Slate Gray", hex: "#76828C", customPaint: true },
+    { name: "Colonial Blue", hex: "#4D6982", customPaint: true },
+    { name: "Forest Green", hex: "#355442", customPaint: true },
+    { name: "Barn Red", hex: "#8B2F2F", customPaint: true }
+  ],
+  trimColors: [
+    { name: "White PVC Trim", hex: "#FFFFFF" },
+    { name: "Brown Trim", hex: "#4E3A2B" },
+    { name: "Charcoal Trim", hex: "#2D3136" }
+  ],
+  roofColors: [
+    { name: "Charcoal", hex: "#2F3338" },
+    { name: "Hickory", hex: "#6B513E" },
+    { name: "Slate", hex: "#54626F" },
+    { name: "Shakewood", hex: "#7A634C" },
+    { name: "Pewter Gray", hex: "#7F858A" }
+  ],
+  defaultPrices: { extraWindow: 140, ramp: 180, loftPerFt: 15 },
+  featureAddons: [
+    { id: "extraWindows", name: "Additional 18×27\" Window", desc: "White or brown slider w/ screen (1–2 already incl.)", type: "stepper", max: 4 },
+    { id: "flowerBoxes", name: "18\" Vinyl Flower Boxes", desc: "Mounted under windows ($50 ea — 2 included in toggle)", price: 100 },
+    { id: "shutters", name: "9×27\" Vinyl Shutters", desc: "Color-matched pairs ($50/pair — 2 pairs)", price: 100 },
+    { id: "extraDoubleDoor", name: "Extra Set of Double Doors", desc: "Second wide opening for easy access", price: 350 },
+    { id: "extraSingleDoor", name: "Extra Single Door", desc: "Convenient side-wall walk-in door", price: 250 }
+  ],
+  siteAddons: [
+    { id: "ramp", name: "Heavy-Duty Ramp", desc: "Built for ride-on mowers & snow blowers", price: 180 },
+    { id: "workbench", name: "24\" Deep Workbench", desc: "Full-width tool/potting bench ($12/lin ft)", perLinFt: 12 },
+    { id: "loft", name: "32\" Deep Storage Loft", desc: "Full-width overhead loft ($15/lin ft)", price: 150 }
+  ],
+  demoService: {
+    label: "Old Shed Demo & Dump (BEK Hauling)",
+    perSqft: 9,
+    min: 600,
+    note: "$9/sq ft ($600 minimum). Slide to enter approximate sq ft of old shed to remove."
+  },
+  getPermitNote: st => {
+    const sf = st.w * st.l;
+    const wins = sf > 80 ? "2 windows" : (sf >= 60 ? "1 window" : "0 windows");
+    return `<b>Included in this ${st.w}'×${st.l}' (${sf} sq ft) build:</b> On-site installation, ${wins}, PVC trim & free Shed Light with online booking.`;
+  }
+});
+
+</script>
+</body>
+</html>

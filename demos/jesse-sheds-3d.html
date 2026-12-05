@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jesse Sheds — Interactive 3D Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shed3d-engine.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="./shed3d-engine.js"></script>
+<script>
+
+const JESSE_SIZES = {
+  "4x8":3300,"4x10":3600,"4x12":3900,
+  "6x8":4100,"6x10":4700,"6x12":5100,
+  "8x8":4400,"8x10":5000,"8x12":5500,
+  "10x10":6000,"10x12":6200,"10x16":7200,
+  "12x12":7000,"12x16":8200,"12x20":9500
+};
+initShed3D({
+  company: "Jesse Sheds",
+  mark: "JS",
+  domain: "jessesheds.com",
+  email: "jesse@jessesheds.com",
+  location: "Damariscotta, ME",
+  subtitle: "Damariscotta, ME · Built On-Site in One Day · 2×6 Floor Joists & Lifetime PVC Trim",
+  sourceUrl: "jessesheds.com/pricing",
+  sourceNote: "Published Maine prices",
+  includedShort: "Free 1-day on-site build",
+  financeNote: "Concrete block footings & 2×6 floor joists included",
+  theme: { brand: "#1F4E5F", brand2: "#2E6F82", accent: "#C96A2B" },
+  badges: ["15 Exact Published Sizes", "Built On-Site in 1 Day", "LP SmartSide & Native Pine"],
+  defaults: { style: "gable", siding: "smartside", w: 10, l: 12, wallH: 6.5, sidingColorIdx: 0 },
+  styles: [
+    { id: "gable", name: "Maine Classic Gable", sub: "4\" overhangs, screened gable vents, 30-yr shingles", roofShape: "gable", pitchRatio: 0.50 },
+    { id: "gambrel", name: "Barn / Gambrel", sub: "Extra headroom for overhead storage loft", roofShape: "gambrel", pitchRatio: 0.60 }
+  ],
+  sidings: [
+    { id: "smartside", name: "LP® SmartSide®", sub: "Primed natural khaki/gray · 20+ yr warranty", tag: "Included Standard" },
+    { id: "pine", name: "Native Shiplap Pine", sub: "Authentic Maine shiplap pine boards", tag: "NEW · Ask for quote" }
+  ],
+  wallHeights: [
+    { ft: 6.5, label: "6.5' Standard (Included)", ratePerSqft: 0 },
+    { ft: 7, label: "7' Tall Sidewall (+$3/sq ft est.)", ratePerSqft: 3 },
+    { ft: 8, label: "8' Tall Sidewall (+$4/sq ft est.)", ratePerSqft: 4 }
+  ],
+  getSizeMap(st) {
+    const mult = st.siding === "pine" ? 1.08 : 1.0;
+    const out = {};
+    for (const [k,v] of Object.entries(JESSE_SIZES)) out[k] = Math.round(v * mult);
+    return out;
+  },
+  sidingColors: [
+    { name: "SmartSide Khaki", hex: "#B9AE96" },
+    { name: "Native Pine", hex: "#CFA874" },
+    { name: "Coastal White", hex: "#F2F3EE" },
+    { name: "Maine Harbor Gray", hex: "#7F8B91" },
+    { name: "Deep Forest", hex: "#324E3E" },
+    { name: "Barn Red", hex: "#8B302C" }
+  ],
+  trimColors: [
+    { name: "Lifetime White PVC", hex: "#FFFFFF" },
+    { name: "Dark Bronze", hex: "#3A3632" }
+  ],
+  roofColors: [
+    { name: "Charcoal 30-Yr", hex: "#30343A" },
+    { name: "Weathered Wood", hex: "#62574C" },
+    { name: "Slate Gray", hex: "#5A6670" },
+    { name: "Cedar Brown", hex: "#6D4F3B" }
+  ],
+  defaultPrices: { extraWindow: 150, ramp: 195, loftPerFt: 16 },
+  featureAddons: [
+    { id: "extraWindows", name: "Extra Window (White/Brown)", desc: "Bottom-sliding sash with screen", type: "stepper", max: 4 },
+    { id: "extraDoubleDoor", name: "Extra Double Door", desc: "Second wide double door w/ locking T-handle", price: 375 },
+    { id: "extraSingleDoor", name: "Additional Single Door", desc: "Side-wall entry door", price: 260 },
+    { id: "shutters", name: "Window Shutters", desc: "Decorative accent shutters", price: 95 }
+  ],
+  siteAddons: [
+    { id: "ramp", name: "Heavy-Duty PT Ramp", desc: "Pressure-treated lumber for mowers/snowblowers", price: 195 },
+    { id: "loft", name: "32\" Deep Storage Loft", desc: "Full-width interior storage loft", price: 160 },
+    { id: "workbench", name: "24\" Deep Workbench", desc: "Full-width tool/potting bench ($13/lin ft)", perLinFt: 13 }
+  ],
+  getPermitNote: st => `<b>Standard in every Jesse Shed:</b> Solid concrete block footings, 2×6 PT floor joists 16\" OC, 3/4\" plywood floor, lifetime PVC trim, locking T-handle double door & free on-site installation.`
+});
+
+</script>
+</body>
+</html>

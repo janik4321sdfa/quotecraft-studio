@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Statewide Shed — 3D Custom Shed Configurator (Interactive Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1B4332;
+  --brand-2:#2D6A4F;
+  --accent:#D97706;
+  --accent-soft:#FEF3C7;
+  --bg:#F4F6F5;
+  --card:#FFFFFF;
+  --ink:#111827;
+  --muted:#6B7280;
+  --border:#E5E7EB;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.proto-bar{background:#111827;color:#E5E7EB;font-size:12px;padding:7px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.proto-bar b{color:#FBBF24}
+.proto-bar a{color:#93C5FD;text-decoration:none}
+.proto-bar a:hover{text-decoration:underline}
+
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px}
+.brand-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.02em}
+.brand-sub{font-size:12px;color:var(--muted)}
+.top-badges{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.pill.amber{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+
+.app{max-width:1440px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.35fr) 410px;gap:16px;align-items:start}
+@media(max-width:1040px){.app{grid-template-columns:1fr}}
+
+/* Left column: 3D Stage + Controls */
+.stage-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(17,24,39,.05)}
+.viewport-wrap{position:relative;width:100%;height:490px;background:linear-gradient(180deg,#BFD9F2 0%,#E8F1FA 58%,#D7E5CE 100%);overflow:hidden;user-select:none}
+@media(max-width:640px){.viewport-wrap{height:360px}}
+#canvas3d{width:100%;height:100%;display:block;cursor:grab}
+#canvas3d:active{cursor:grabbing}
+
+.vp-hud-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px;flex-wrap:wrap}
+.vp-badge{pointer-events:auto;background:rgba(17,24,39,.78);backdrop-filter:blur(8px);color:#fff;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:10px}
+.vp-badge span.dim{color:#FCD34D;font-weight:700}
+.cam-btns{pointer-events:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cam-btn{background:rgba(255,255,255,.92);border:1px solid rgba(17,24,39,.12);color:#111827;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s;backdrop-filter:blur(6px)}
+.cam-btn:hover{background:#fff;border-color:var(--brand);color:var(--brand)}
+.cam-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.vp-hud-bottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px;flex-wrap:wrap}
+.vp-hint{background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:#374151;font-size:11.5px;padding:5px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+
+/* Step tabs below viewport */
+.config-tabs{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#FAFAFA;overflow-x:auto}
+.tab-btn{flex:1;min-width:110px;padding:12px 10px;border:none;background:transparent;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:.15s;white-space:nowrap}
+.tab-btn:hover{color:var(--ink);background:#F3F4F6}
+.tab-btn.active{color:var(--brand);border-bottom-color:var(--brand);background:#fff}
+
+.tab-panel{padding:18px 20px;display:none}
+.tab-panel.active{display:block}
+.sec-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sec-block{margin-bottom:20px}
+.sec-block:last-child{margin-bottom:0}
+
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+.card-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:640px){.card-grid,.card-grid.cols-4{grid-template-columns:repeat(2,1fr)}}
+
+.opt-card{border:1.5px solid var(--border);border-radius:11px;padding:11px 12px;background:#fff;cursor:pointer;transition:.15s;text-align:left;position:relative}
+.opt-card:hover{border-color:#9CA3AF;transform:translateY(-1px)}
+.opt-card.selected{border-color:var(--brand);background:#F0FDF4;box-shadow:0 0 0 1px var(--brand)}
+.opt-card .t{font-size:13.5px;font-weight:700;color:var(--ink)}
+.opt-card .s{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.opt-card .p{font-size:12px;font-weight:700;color:var(--brand);margin-top:6px}
+
+.dim-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.dim-row{grid-template-columns:1fr}}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--border);background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#9CA3AF}
+.chip.selected{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.swatch{border:1.5px solid var(--border);border-radius:10px;padding:7px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s}
+.swatch:hover{border-color:#9CA3AF}
+.swatch.selected{border-color:var(--brand);box-shadow:0 0 0 1.5px var(--brand);background:#F0FDF4}
+.swatch-dot{width:100%;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+.swatch-name{font-size:11px;font-weight:600;color:#374151;text-align:center;line-height:1.15}
+
+.addon-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.addon-list{grid-template-columns:1fr}}
+.addon-item{border:1.5px solid var(--border);border-radius:11px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff}
+.addon-item.active{border-color:var(--brand);background:#F0FDF4}
+.addon-info .t{font-size:13px;font-weight:700}
+.addon-info .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.addon-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.qty-btn{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:#fff;font-size:15px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.qty-btn:hover{border-color:var(--brand);color:var(--brand)}
+.qty-val{min-width:20px;text-align:center;font-size:13px;font-weight:700}
+
+.slider-box{background:#F9FAFB;border:1px solid var(--border);border-radius:11px;padding:12px 14px}
+.slider-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--brand)}
+
+/* Right column: Summary & Quote */
+.summary-col{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 4px 20px rgba(17,24,39,.05)}
+.price-hero{background:linear-gradient(135deg,#1B4332 0%,#2D6A4F 100%);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.price-kicker{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.82;font-weight:600}
+.price-main{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;letter-spacing:-0.03em;margin:4px 0}
+.price-sub{font-size:12.5px;opacity:.92;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.free-tag{background:rgba(255,255,255,.16);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600}
+
+.breakdown{border-top:1px solid var(--border);padding-top:10px;margin-top:6px}
+.b-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed #F3F4F6}
+.b-row:last-child{border-bottom:none}
+.b-row .k{color:#374151}
+.b-row .v{font-weight:700;color:var(--ink);white-space:nowrap}
+.b-row.free .v{color:#059669}
+
+.specs-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:#F9FAFB;border:1px solid var(--border);border-radius:10px;padding:10px}
+.specs-mini div{text-align:center}
+.specs-mini .n{font-size:14px;font-weight:800;color:var(--brand)}
+.specs-mini .l{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+.btn-primary{width:100%;padding:13px 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s;box-shadow:0 2px 10px rgba(217,119,6,.25)}
+.btn-primary:hover{background:#B45309}
+.btn-secondary{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;transition:.15s}
+.btn-secondary:hover{border-color:var(--brand);color:var(--brand)}
+
+.lead-form{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.lead-form.open{display:block}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.f-input{width:100%;padding:9px 11px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;font-family:inherit}
+.f-input:focus{outline:none;border-color:var(--brand)}
+.payload-preview{margin-top:10px;background:#111827;color:#D1FAE5;border-radius:9px;padding:11px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;white-space:pre-wrap;display:none;line-height:1.45}
+.payload-preview.show{display:block}
+
+.owner-box{border:1.5px dashed #9CA3AF;background:#FFFBEB;border-radius:var(--radius);padding:14px 16px}
+.owner-box summary{cursor:pointer;font-size:13px;font-weight:700;color:#92400E;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.owner-box summary::-webkit-details-marker{display:none}
+.owner-body{margin-top:11px;font-size:12.5px;color:#374151;line-height:1.5}
+.compare-tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px;background:#fff;border-radius:8px;overflow:hidden}
+.compare-tbl th,.compare-tbl td{padding:7px 8px;border:1px solid #E5E7EB;text-align:left}
+.compare-tbl th{background:#F3F4F6;font-weight:700}
+.compare-tbl tr.hl td{background:#ECFDF5;font-weight:700;color:#065F46}
+
+.disclaimer{font-size:11px;color:var(--muted);line-height:1.45;margin-top:10px}
+
+/* Print / PDF Spec Sheet */
+#printSheet{display:none}
+@media print{
+  body{background:#fff}
+  .proto-bar,.topbar,.app{display:none!important}
+  #printSheet{display:block!important;padding:20px;font-family:'Inter',sans-serif;color:#111827}
+  #printSheet img{width:100%;max-height:340px;object-fit:contain;border:1px solid #E5E7EB;border-radius:10px;margin:12px 0}
+  .ps-head{display:flex;justify-content:space-between;border-bottom:2px solid #1B4332;padding-bottom:10px}
+  .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+  .ps-box{border:1px solid #D1D5DB;border-radius:8px;padding:12px}
+  .ps-total{font-size:24px;font-weight:800;color:#1B4332;margin-top:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div><b>Unofficial 3D Concept Prototype</b> built for Statewide Shed (Raynham, MA) using public price tables — not affiliated with Statewide Shed.</div>
+  <div>Built by <a href="https://janik4321sdfa.github.io/quotecraft-studio/" target="_blank" rel="noopener">QuoteCraft Studio</a></div>
+</div>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-mark">SS</div>
+    <div>
+      <div class="brand-title">Statewide Shed · 3D Shed Builder</div>
+      <div class="brand-sub">Serving All of Massachusetts · 120 Broadway, Raynham, MA · (508) 558-3636</div>
+    </div>
+  </div>
+  <div class="top-badges">
+    <span class="pill">FREE MA Delivery &amp; On-Site Install</span>
+    <span class="pill">No OSB / Particleboard</span>
+    <span class="pill amber">10-Year Warranty</span>
+  </div>
+</header>
+
+<main class="app">
+  <!-- LEFT: 3D VIEWPORT + CONFIGURATOR TABS -->
+  <section class="stage-card">
+    <div class="viewport-wrap">
+      <canvas id="canvas3d"></canvas>
+      <div class="vp-hud-top">
+        <div class="vp-badge">
+          <span class="dim" id="hudDim">10' × 12'</span>
+          <span id="hudStyle">6-Pitch · DuraTemp</span>
+        </div>
+        <div class="cam-btns">
+          <button class="cam-btn active" data-cam="front34">Front 3/4</button>
+          <button class="cam-btn" data-cam="back34">Rear 3/4</button>
+          <button class="cam-btn" data-cam="side">Side</button>
+          <button class="cam-btn" data-cam="top">Top</button>
+          <button class="cam-btn" id="btnDoors">Open Doors</button>
+          <button class="cam-btn" id="btnHuman">Scale Figure: On</button>
+          <button class="cam-btn" id="btnSun">Sunset</button>
+        </div>
+      </div>
+      <div class="vp-hud-bottom">
+        <div class="vp-hint">Drag to rotate 360° · Scroll to zoom · Live 3D updates with every option</div>
+        <div class="vp-hint" id="hudHeight">Wall height: 72" (6 ft) · Peak: ~10.2 ft</div>
+      </div>
+    </div>
+
+    <div class="config-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="style">1. Style &amp; Size</button>
+      <button class="tab-btn" data-tab="siding">2. Siding &amp; Colors</button>
+      <button class="tab-btn" data-tab="doors">3. Doors &amp; Windows</button>
+      <button class="tab-btn" data-tab="upgrades">4. Dormers, Porch &amp; Site</button>
+    </div>
+
+    <!-- TAB 1: STYLE & SIZE -->
+    <div class="tab-panel active" id="tab-style">
+      <div class="sec-block">
+        <div class="sec-label">Roof Style (All 468 Statewide Shed Price Points)</div>
+        <div class="card-grid" id="styleCards"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="dim-row">
+          <div>
+            <div class="sec-label">Width (Feet)</div>
+            <div class="chip-row" id="widthChips"></div>
+          </div>
+          <div>
+            <div class="sec-label">Length (Feet)</div>
+            <div class="chip-row" id="lengthChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Wall Height Upgrade</div>
+        <div class="card-grid" id="wallHeightCards"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SIDING & COLORS -->
+    <div class="tab-panel" id="tab-siding">
+      <div class="sec-block">
+        <div class="sec-label">Exterior Siding Material</div>
+        <div class="card-grid cols-4" id="sidingCards"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Siding / Paint Color</div>
+        <div class="swatch-grid" id="sidingSwatches"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">30-Year Architectural Roof Shingles</div>
+        <div class="swatch-grid" id="shingleSwatches"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Trim &amp; Corner Boards</div>
+        <div class="chip-row" id="trimChips"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DOORS & WINDOWS -->
+    <div class="tab-panel" id="tab-doors">
+      <div class="sec-block">
+        <div class="sec-label">Main Front Entry Door</div>
+        <div class="card-grid" id="doorCards"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Windows &amp; Trim Accents</div>
+        <div class="addon-list" id="windowAddons"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: DORMERS, PORCH, LOFT & SITE -->
+    <div class="tab-panel" id="tab-upgrades">
+      <div class="sec-block">
+        <div class="sec-label">Architectural Roof &amp; Porch Upgrades</div>
+        <div class="addon-list" id="archAddons"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Interior Storage &amp; Site Foundation</div>
+        <div class="addon-list" id="interiorAddons"></div>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-label">Delivery Carry Distance from Truck Access</div>
+        <div class="slider-box">
+          <div class="slider-top">
+            <span>Distance from truck pull-up to shed pad: <strong id="carryFtVal">50 ft</strong></span>
+            <span id="carryFeeVal" style="color:#059669">FREE (first 100 ft included)</span>
+          </div>
+          <input type="range" id="carrySlider" min="0" max="250" step="10" value="50">
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px">Per Statewide Shed delivery terms: first 100 ft free; $1/ft carrying charge beyond 100 ft. Site must be level within 6".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: LIVE QUOTE SUMMARY -->
+  <aside class="summary-col">
+    <div class="card">
+      <div class="price-hero">
+        <div class="price-kicker">Estimated Installed Total</div>
+        <div class="price-main" id="totalPrice">$5,980</div>
+        <div class="price-sub">
+          <span id="monthlyEst">Est. ~$129/mo (60-mo financing)</span>
+          <span class="free-tag">FREE MA Delivery</span>
+        </div>
+      </div>
+
+      <div class="specs-mini">
+        <div><div class="n" id="statSqft">120 sq ft</div><div class="l">Floor Area</div></div>
+        <div><div class="n" id="statWall">72"</div><div class="l">Wall Height</div></div>
+        <div><div class="n" id="statRoof">6/12</div><div class="l">Roof Style</div></div>
+      </div>
+
+      <div class="breakdown" id="breakdownList"></div>
+
+      <button class="btn-primary" id="btnToggleLead">Request Official Quote With This 3D Build</button>
+      <button class="btn-secondary" id="btnPrintPdf">Download / Print 3D Spec Sheet (PDF)</button>
+
+      <form class="lead-form" id="leadForm">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px">Send this exact 3D specification to Statewide Shed:</div>
+        <div class="f-grid">
+          <input class="f-input" id="fName" placeholder="Full Name" required>
+          <input class="f-input" id="fPhone" placeholder="Phone (e.g. 508-555-0192)" required>
+        </div>
+        <div class="f-grid">
+          <input class="f-input" id="fEmail" type="email" placeholder="Email Address" required>
+          <input class="f-input" id="fZip" placeholder="MA Town / ZIP (e.g. 02767)" required>
+        </div>
+        <button type="submit" class="btn-primary" style="background:var(--brand)">Preview Quote Email Sent to Sales Team</button>
+        <div class="payload-preview" id="payloadPreview"></div>
+      </form>
+
+      <div class="disclaimer">
+        Estimate only based on Statewide Shed's published Massachusetts price list. Final price confirmed after site check. Built on level patio block foundation with 2×6 PT floor joists &amp; 3/4" plywood (no OSB).
+      </div>
+    </div>
+
+    <details class="owner-box">
+      <summary>
+        <span>For the Owner (Statewide Shed) — Embed &amp; Pricing</span>
+        <span>▼</span>
+      </summary>
+      <div class="owner-body">
+        <p style="margin:0 0 8px">Turn your 3 static HTML price tables (468 prices) into an interactive 3D shed builder that embeds on <strong>statewideshed.net</strong> with 1 line of code — zero monthly fees.</p>
+        <table class="compare-tbl">
+          <thead><tr><th>Solution</th><th>Year 1 Cost</th><th>Monthly Fee</th></tr></thead>
+          <tbody>
+            <tr><td>ShedPro 3D</td><td>$8,000+</td><td>$250+/mo</td></tr>
+            <tr><td>IdeaRoom</td><td>Setup + annual</td><td>Recurring</td></tr>
+            <tr><td>Custom Agency</td><td>$5,000–$10,000</td><td>Hosting</td></tr>
+            <tr class="hl"><td>QuoteCraft 3D</td><td>$1,490 one-time</td><td>$0 / month</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:6px 0 0">Includes: full source files, your exact pricing &amp; options JSON (editable anytime), branded PDF export, and direct email/CRM lead forwarding to <code>info@statewideshed.net</code>. Ready to go live in 48 hours.</p>
+      </div>
+    </details>
+  </aside>
+</main>
+
+<!-- PRINTABLE PDF SPEC SHEET -->
+<section id="printSheet">
+  <div class="ps-head">
+    <div>
+      <h1 style="margin:0;font-size:22px;color:#1B4332">Statewide Shed — Custom 3D Build Estimate</h1>
+      <div style="font-size:12px;color:#4B5563">120 Broadway, Raynham, MA 02767 · (508) 558-3636 · info@statewideshed.net</div>
+    </div>
+    <div style="text-align:right;font-size:12px;color:#4B5563">
+      <div id="psDate"></div>
+      <div>Unofficial Estimate Prototype</div>
+    </div>
+  </div>
+  <img id="psImg" alt="3D Shed Preview">
+  <div class="ps-grid">
+    <div class="ps-box">
+      <h3 style="margin:0 0 8px;font-size:14px">Build Specifications</h3>
+      <div id="psSpecs" style="font-size:12.5px;line-height:1.6"></div>
+    </div>
+    <div class="ps-box">
+      <h3 style="margin:0 0 8px;font-size:14px">Itemized Estimate</h3>
+      <div id="psBreakdown" style="font-size:12.5px;line-height:1.6"></div>
+      <div class="ps-total" id="psTotal"></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:#6B7280;margin-top:16px">Estimate only. Free delivery &amp; on-site installation across Massachusetts (up to 100 ft carry from truck access; $1/ft beyond). 10-year warranty. Framed with 2×4 walls 16" OC, 2×6 PT floor joists, 3/4" plywood floor, no OSB.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const PRICE_MATRIX = {"pitch6":{"6x6":[3100,3280,3700,5700],"6x8":[3200,3380,4600,5790],"6x10":[3850,4100,4700,6900],"6x12":[4400,4750,5050,7400],"6x14":[5400,5600,5750,8300],"6x16":[5500,5700,6400,9300],"8x8":[3700,4000,4500,6599],"8x10":[4500,4800,5350,7900],"8x12":[5550,5700,6150,8900],"8x14":[5700,6000,6750,9850],"8x16":[6700,7000,7450,10800],"8x18":[7200,7500,8500,11600],"8x20":[7900,8200,8950,12600],"8x22":[8600,8950,9800,13650],"8x24":[9300,9700,10750,14900],"10x10":[5200,5500,6100,8800],"10x12":[5980,6380,6850,9900],"10x14":[6600,6900,7650,10900],"10x16":[7600,7900,8670,12275],"10x18":[8200,8500,9300,13300],"10x20":[8800,9200,10200,14000],"10x22":[9800,10100,11200,15400],"10x24":[10600,10900,12200,16750],"12x12":[6800,7150,7850,10900],"12x14":[7500,7750,8700,12100],"12x16":[8600,8900,9900,13600],"12x18":[9200,9550,10700,14600],"12x20":[10100,10400,11400,15600],"12x22":[10700,11100,12500,16600],"12x24":[11500,11850,13650,18400],"14x14":[8400,8790,9700,13500],"14x16":[9600,9900,11000,15000],"14x18":[10200,10700,12080,16100],"14x20":[11200,11500,13100,17470],"14x22":[12200,12500,14100,18400],"14x24":[13100,13450,15100,19680],"16x16":[12300,12900,13800,18200],"16x18":[13300,13700,15300,19800],"16x20":[14900,15300,17000,21700],"16x22":[16500,17100,18700,25500],"16x24":[18400,18800,20000,25600]},"gambrel":{"6x6":[3300,3500,4000,5900],"6x8":[3450,3650,4150,6300],"6x10":[4150,4350,5200,7500],"6x12":[4800,4950,5450,8100],"6x14":[5480,5680,6200,9100],"6x16":[6000,6200,6930,9950],"8x8":[3900,4100,4800,7200],"8x10":[4900,5100,5900,8700],"8x12":[5750,6000,6800,9900],"8x14":[6300,6700,7500,10800],"8x16":[7200,7600,8250,11900],"8x18":[7900,8200,8900,12800],"8x20":[8700,8880,9850,13900],"8x22":[9280,9600,10770,15350],"8x24":[10300,10500,11600,16400],"10x10":[5800,6100,6870,9700],"10x12":[6650,6900,7600,10900],"10x14":[7300,7600,8400,12000],"10x16":[8300,8650,9600,13650],"10x18":[9000,9300,10300,14600],"10x20":[9600,10100,11200,15600],"10x22":[10800,11300,12300,17000],"10x24":[11500,11900,13400,18400],"12x12":[7400,7700,8600,12100],"12x14":[8100,8600,9640,13300],"12x16":[9300,9780,10900,15000],"12x18":[10000,10570,11800,16290],"12x20":[11100,11300,12650,17500],"12x22":[11700,12200,13800,18450],"12x24":[12500,12900,15000,20450],"14x14":[9200,9580,10790,14900],"14x16":[10300,10800,12200,16699],"14x18":[11400,11700,13400,17850],"14x20":[12300,12600,14400,19100],"14x22":[13200,13600,15600,20400],"14x24":[14200,14600,16700,21600],"16x16":[12900,13300,14900,19000],"16x18":[13800,14300,16500,20900],"16x20":[15600,16000,18100,22900],"16x22":[17000,17590,19900,25000],"16x24":[18700,19300,21700,27000]},"deluxe12":{"8x8":[4700,4900,5150,7500],"8x10":[5200,5500,6200,8900],"8x12":[6000,6200,6950,9999],"8x14":[6650,6950,7750,10750],"8x16":[7600,7800,8300,11900],"8x18":[8300,8750,8900,12900],"8x20":[8900,9200,9850,13900],"8x22":[9850,10250,10800,15350],"8x24":[10500,10700,11700,16500],"10x10":[6150,6550,6970,9880],"10x12":[6900,7100,7700,10900],"10x14":[7600,7990,8500,12000],"10x16":[8700,8900,9600,13600],"10x18":[9500,9700,10300,14600],"10x20":[10200,10500,11350,15600],"10x22":[11200,11400,12400,17000],"10x24":[11800,12100,13500,18700],"12x12":[7900,8100,8700,12100],"12x14":[8500,8750,9700,13300],"12x16":[9700,9900,10900,15000],"12x18":[10500,10700,11800,16200],"12x20":[11200,11600,12650,17600],"12x22":[12100,12300,13800,18500],"12x24":[13100,13300,15000,20400],"14x14":[9500,9900,10790,14900],"14x16":[10700,11000,12200,16699],"14x18":[11600,11900,13400,17850],"14x20":[12600,13100,14400,19100],"14x22":[13500,13800,15600,20400],"14x24":[14500,14800,16700,21600],"16x16":[13600,13900,15900,19300],"16x18":[14200,14600,16775,21000],"16x20":[15800,16200,18300,23500],"16x22":[17400,17700,21100,25500],"16x24":[19100,19500,22000,28200]}};
+
+const STYLES = [
+  { id:'pitch6', name:'6-Pitch Shed', pitch:'6/12', desc:'Classic gable roof with 4\' ridge vent & 1/2" CDX plywood.' },
+  { id:'gambrel', name:'Gambrel Barn', pitch:'Barn', desc:'Classic barn-style dual-slope roof with maximum overhead loft room.' },
+  { id:'deluxe12', name:'12-Pitch Deluxe', pitch:'12/12', desc:'Steep house-match roof pitch (8\'+ widths) with 2×6 rafters.' }
+];
+
+const SIDINGS = [
+  { id:0, key:'duratemp', name:'DuraTemp T1-11', desc:'Real wood plywood core, vertical groove face.', isVinyl:false },
+  { id:1, key:'pine', name:'Pine T&G', desc:'1"×8" tongue-and-groove natural pine siding.', isVinyl:false },
+  { id:2, key:'vinyl_clap', name:'Vinyl Clapboard', desc:'1/2" plywood sheathing + maintenance-free vinyl.', isVinyl:true },
+  { id:3, key:'vinyl_shakes', name:'Vinyl Shakes', desc:'Cape Cod shingle-look vinyl over 1/2" plywood.', isVinyl:true }
+];
+
+const SIDING_COLORS = [
+  { name:'Frost', hex:'#F3F4F6' },
+  { name:'Ivory', hex:'#EDE6D6' },
+  { name:'Sandcastle', hex:'#CBB89D' },
+  { name:'Natural Pine', hex:'#C69A63' },
+  { name:'Sage', hex:'#7C8F7B' },
+  { name:'Grenadier Green', hex:'#2F4F3E' },
+  { name:'Annapolis Blue', hex:'#3B556E' },
+  { name:'Regatta Blue', hex:'#4E7496' },
+  { name:'Gunmetal Grey', hex:'#5B6168' },
+  { name:'Rockaway Grey', hex:'#8C9399' },
+  { name:'Timber Bark', hex:'#5C4D42' },
+  { name:'Richmond Red', hex:'#7A2E2B' }
+];
+
+const SHINGLE_COLORS = [
+  { name:'Black', hex:'#22252A' },
+  { name:'Slate', hex:'#3E464F' },
+  { name:'Gray', hex:'#697077' },
+  { name:'Weather Wood', hex:'#5B534A' },
+  { name:'Barkwood', hex:'#4B3C32' },
+  { name:'Shake Wood', hex:'#7A5E46' },
+  { name:'Hickory', hex:'#684836' }
+];
+
+const TRIM_COLORS = [
+  { name:'Classic White', hex:'#F8FAFC' },
+  { name:'Almond', hex:'#EFE8D8' },
+  { name:'Charcoal', hex:'#2B3036' },
+  { name:'Forest Green', hex:'#1F3B2E' },
+  { name:'Natural Cedar', hex:'#B48454' }
+];
+
+const DOORS = [
+  { id:'std_double', name:'5\' Double Door', desc:'Standard lockable fiberglass or wood double door.', price:0 },
+  { id:'rollup5', name:'5\' Roll-Up Door', desc:'Space-saving corrugated steel roll-up door.', price:700 },
+  { id:'garage8', name:'8\'×7\' Garage Door', desc:'Sectional overhead garage door (min 10\' width).', price:1200, minW:10 },
+  { id:'garage8_sun', name:'8\'×7\' Sunburst Garage', desc:'Overhead garage door with top sunburst windows.', price:1750, minW:10 },
+  { id:'garage9', name:'9\'×7\' Garage Door', desc:'Wide sectional garage door (min 12\' width).', price:1400, minW:12 }
+];
+
+const state = {
+  style: 'pitch6',
+  width: 10,
+  length: 12,
+  sidingIdx: 0,
+  wallHeight: 72, // 72, 84, 96
+  sidingColor: SIDING_COLORS[4], // Sage
+  shingleColor: SHINGLE_COLORS[0], // Black
+  trimColor: TRIM_COLORS[0], // White
+  doorId: 'std_double',
+  windowCount: 2,
+  windowType: '24x36', // 18x27 ($125), 24x36 ($150), 30x36 ($175)
+  shutters: true,
+  flowerBoxes: true,
+  extraSideDoor: false,
+  dormer: 'none', // none, 6ft ($1600), 8ft ($1900)
+  cupola: 'none', // none, small ($800), big ($1200)
+  porch: 'none', // none, 4x6 ($799), 4x8 ($899), 4x10 ($1999)
+  loft: 'none', // none, auto ($175-$400 by width)
+  sonoTubes: 0,
+  carryFt: 50,
+  doorsOpen: false,
+  showHuman: true,
+  sunset: false
+};
+
+// ---------------- PRICE ENGINE ----------------
+function getValidWidths(style){
+  const set = new Set();
+  Object.keys(PRICE_MATRIX[style]).forEach(k => set.add(parseInt(k.split('x')[0],10)));
+  return Array.from(set).sort((a,b)=>a-b);
+}
+function getValidLengths(style, w){
+  const arr = [];
+  Object.keys(PRICE_MATRIX[style]).forEach(k => {
+    const [kw, kl] = k.split('x').map(Number);
+    if(kw === w) arr.push(kl);
+  });
+  return arr.sort((a,b)=>a-b);
+}
+function ensureValidDims(){
+  const ws = getValidWidths(state.style);
+  if(!ws.includes(state.width)) state.width = ws[0];
+  const ls = getValidLengths(state.style, state.width);
+  if(!ls.includes(state.length)) state.length = ls[Math.min(2, ls.length-1)];
+  // door min width check
+  const d = DOORS.find(x=>x.id===state.doorId);
+  if(d && d.minW && state.width < d.minW) state.doorId = 'std_double';
+  if(state.dormer === '8ft' && state.length < 12) state.dormer = '6ft';
+  if(state.dormer !== 'none' && state.length < 10) state.dormer = 'none';
+  if(state.porch === '4x10' && state.length < 12) state.porch = '4x8';
+  if(state.porch === '4x8' && state.length < 10) state.porch = '4x6';
+}
+
+function getWallUpgradePrice(h){
+  if(h === 72) return 0;
+  const isVinyl = SIDINGS[state.sidingIdx].isVinyl;
+  const isLarge = state.length >= 16 || state.width >= 16;
+  if(!isLarge){
+    if(h === 84) return isVinyl ? 900 : 500;
+    if(h === 96) return isVinyl ? 1300 : 800;
+  } else {
+    if(h === 84) return isVinyl ? 1400 : 800;
+    if(h === 96) return isVinyl ? 1800 : 1100;
+  }
+  return 0;
+}
+
+function getLoftPrice(){
+  const map = {6:175, 8:175, 10:225, 12:275, 14:350, 16:400};
+  return map[state.width] || 225;
+}
+
+function calcQuote(){
+  ensureValidDims();
+  const key = `${state.width}x${state.length}`;
+  const base = PRICE_MATRIX[state.style][key][state.sidingIdx];
+  const items = [];
+  const styleObj = STYLES.find(s=>s.id===state.style);
+  const sidingObj = SIDINGS[state.sidingIdx];
+  items.push({ k:`${state.width}'×${state.length}' ${styleObj.name} (${sidingObj.name})`, v:base });
+
+  const wallCost = getWallUpgradePrice(state.wallHeight);
+  if(wallCost > 0) items.push({ k:`${state.wallHeight}" Tall Wall Upgrade`, v:wallCost });
+
+  const doorObj = DOORS.find(d=>d.id===state.doorId);
+  if(doorObj && doorObj.price > 0) items.push({ k:doorObj.name, v:doorObj.price });
+
+  if(state.extraSideDoor) items.push({ k:'Additional 30"×72" Side Door', v:350 });
+
+  const winPrices = {'18x27':125, '24x36':150, '30x36':175};
+  if(state.windowCount > 0){
+    items.push({ k:`${state.windowCount}× Window (${state.windowType}")`, v: state.windowCount * winPrices[state.windowType] });
+    if(state.shutters){
+      const sp = sidingObj.isVinyl ? 60 : 45;
+      items.push({ k:`${state.windowCount}× ${sidingObj.isVinyl?'Vinyl':'Wood'} Shutters`, v: state.windowCount * sp });
+    }
+    if(state.flowerBoxes){
+      items.push({ k:`${state.windowCount}× Pine Flower Boxes`, v: state.windowCount * 39 });
+    }
+  }
+
+  if(state.dormer === '6ft') items.push({ k:'6\' Transom Roof Dormer', v:1600 });
+  if(state.dormer === '8ft') items.push({ k:'8\' Transom Roof Dormer', v:1900 });
+
+  if(state.cupola === 'small') items.push({ k:'Small Roof Cupola', v:800 });
+  if(state.cupola === 'big') items.push({ k:'Large Roof Cupola', v:1200 });
+
+  if(state.porch === '4x6') items.push({ k:'4\'×6\' Pressure-Treated Porch', v:799 });
+  if(state.porch === '4x8') items.push({ k:'4\'×8\' Pressure-Treated Porch', v:899 });
+  if(state.porch === '4x10') items.push({ k:'4\'×10\' Trex Composite Porch', v:1999 });
+
+  if(state.loft === 'standard') items.push({ k:`4'×${Math.max(8,state.width)}' Overhead Storage Loft`, v:getLoftPrice() });
+
+  if(state.sonoTubes > 0) items.push({ k:`${state.sonoTubes}× Concrete SonoTube Piers`, v: state.sonoTubes * 300 });
+
+  const carryFee = state.carryFt > 100 ? (state.carryFt - 100) : 0;
+  if(carryFee > 0){
+    items.push({ k:`Carry Distance (${state.carryFt} ft, +${carryFee} ft over 100')`, v:carryFee });
+  } else {
+    items.push({ k:'MA Delivery & On-Site Installation', v:0, free:true });
+  }
+
+  const total = items.reduce((s,x)=>s+x.v, 0);
+  return { total, items, styleObj, sidingObj };
+}
+
+// ---------------- THREE.JS 3D ENGINE ----------------
+const canvas = document.getElementById('canvas3d');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#D5E6F5');
+scene.fog = new THREE.Fog('#D5E6F5', 45, 110);
+
+const camera = new THREE.PerspectiveCamera(38, 1.5, 0.2, 200);
+camera.position.set(17, 11.5, 19);
+
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI / 2 - 0.03;
+controls.minDistance = 9;
+controls.maxDistance = 46;
+controls.target.set(0, 4.2, 0);
+
+// Lights
+const hemiLight = new THREE.HemisphereLight('#F0F7FF', '#58724C', 0.72);
+scene.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight('#FFF8EC', 1.15);
+sunLight.position.set(18, 26, 16);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.width = 2048;
+sunLight.shadow.mapSize.height = 2048;
+sunLight.shadow.camera.near = 2;
+sunLight.shadow.camera.far = 80;
+const sc = 22;
+sunLight.shadow.camera.left = -sc; sunLight.shadow.camera.right = sc;
+sunLight.shadow.camera.top = sc; sunLight.shadow.camera.bottom = -sc;
+sunLight.shadow.bias = -0.0005;
+scene.add(sunLight);
+
+const fillLight = new THREE.DirectionalLight('#CFE4FF', 0.35);
+fillLight.position.set(-16, 10, -14);
+scene.add(fillLight);
+
+// Ground & yard environment
+function makeGrassTexture(){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#6D9353'; ctx.fillRect(0,0,256,256);
+  for(let i=0;i<3500;i++){
+    ctx.fillStyle = Math.random()>0.5 ? 'rgba(92,126,68,0.45)' : 'rgba(130,165,98,0.35)';
+    ctx.fillRect(Math.random()*256, Math.random()*256, 2, 4);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(22,22);
+  t.encoding = THREE.sRGBEncoding;
+  return t;
+}
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(65, 64),
+  new THREE.MeshStandardMaterial({ map:makeGrassTexture(), roughness:0.95 })
+);
+ground.rotation.x = -Math.PI/2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Subtle gravel pad & low-poly backyard trees in distance for depth
+const envGroup = new THREE.Group();
+scene.add(envGroup);
+function addTree(x,z,s){
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32*s,0.45*s,3.5*s,7), new THREE.MeshStandardMaterial({color:'#5C4332',roughness:0.95}));
+  trunk.position.y = 1.75*s; trunk.castShadow = true; g.add(trunk);
+  const fMat = new THREE.MeshStandardMaterial({color:'#3E6636',roughness:0.9});
+  const c1 = new THREE.Mesh(new THREE.ConeGeometry(2.6*s,5.5*s,7), fMat); c1.position.y=5.2*s; c1.castShadow=true; g.add(c1);
+  const c2 = new THREE.Mesh(new THREE.ConeGeometry(2.0*s,4.5*s,7), fMat); c2.position.y=7.6*s; c2.castShadow=true; g.add(c2);
+  g.position.set(x,0,z);
+  envGroup.add(g);
+}
+addTree(-22,-20,1.25); addTree(-14,-25,1.0); addTree(19,-22,1.3); addTree(25,-14,0.95); addTree(-26,6,1.1);
+
+// Procedural Siding & Shingle Texture Generators
+function makeSidingTexture(sidingKey, hexColor){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = hexColor; ctx.fillRect(0,0,256,256);
+
+  if(sidingKey === 'duratemp'){
+    // Vertical T1-11 grooves every 32px + subtle wood grain
+    for(let x=0;x<256;x+=32){
+      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(x,0,3,256);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x+3,0,2,256);
+    }
+    for(let i=0;i<600;i++){
+      ctx.fillStyle = 'rgba(0,0,0,0.04)';
+      ctx.fillRect(Math.random()*256, Math.random()*256, 1, 24);
+    }
+  } else if(sidingKey === 'pine'){
+    // Horizontal tongue & groove boards with warm grain
+    for(let y=0;y<256;y+=32){
+      ctx.fillStyle = 'rgba(70,40,10,0.22)'; ctx.fillRect(0,y,256,2);
+      ctx.fillStyle = 'rgba(255,240,210,0.12)'; ctx.fillRect(0,y+2,256,2);
+    }
+    for(let i=0;i<500;i++){
+      ctx.fillStyle = 'rgba(80,45,15,0.06)';
+      ctx.fillRect(Math.random()*256, Math.random()*256, 35, 1.5);
+    }
+  } else if(sidingKey === 'vinyl_clap'){
+    // Crisp horizontal clapboard shadow lines
+    for(let y=0;y<256;y+=24){
+      const grd = ctx.createLinearGradient(0,y,0,y+24);
+      grd.addColorStop(0,'rgba(255,255,255,0.10)');
+      grd.addColorStop(0.82,'rgba(0,0,0,0.02)');
+      grd.addColorStop(1,'rgba(0,0,0,0.25)');
+      ctx.fillStyle = grd; ctx.fillRect(0,y,256,24);
+    }
+  } else {
+    // Vinyl Shakes (staggered cedar-shake grid)
+    const rowH = 32;
+    for(let row=0;row<8;row++){
+      const y = row*rowH;
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(0,y+rowH-3,256,3);
+      const offset = (row % 2) * 18;
+      for(let x=-18;x<256;x+=36){
+        ctx.fillStyle = ((x+row)%3===0)?'rgba(0,0,0,0.06)':'rgba(255,255,255,0.05)';
+        ctx.fillRect(x+offset,y,34,rowH-3);
+        ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.fillRect(x+offset,y,2,rowH);
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.encoding = THREE.sRGBEncoding;
+  return tex;
+}
+
+function makeShingleTexture(hexColor){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = hexColor; ctx.fillRect(0,0,256,256);
+  const rh = 22;
+  for(let r=0;r<12;r++){
+    const y = r*rh;
+    ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillRect(0,y+rh-3,256,3);
+    const off = (r%2)*24;
+    for(let x=-24;x<256;x+=48){
+      ctx.fillStyle = (Math.abs(x+r*17)%3===0)?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.09)';
+      ctx.fillRect(x+off,y,45,rh-3);
+      ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x+off,y,2,rh);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.encoding = THREE.sRGBEncoding;
+  return tex;
+}
+
+let shedGroup = new THREE.Group();
+scene.add(shedGroup);
+
+// Compute 2D roof profile (in XY plane, X = -W/2..W/2, Y = height above wall top)
+function getRoofProfile(style, W){
+  const hw = W / 2;
+  if(style === 'pitch6'){
+    const rise = hw * 0.5; // 6/12 pitch
+    return { pts:[[-hw,0],[0,rise],[hw,0]], peak:rise };
+  }
+  if(style === 'deluxe12'){
+    const rise = hw * 0.92; // steep 12/12 deluxe pitch
+    return { pts:[[-hw,0],[0,rise],[hw,0]], peak:rise };
+  }
+  // Gambrel barn roof
+  const h1 = hw * 0.52;
+  const h2 = hw * 0.78;
+  const x1 = hw * 0.56;
+  return { pts:[[-hw,0],[-x1,h1],[0,h2],[x1,h1],[hw,0]], peak:h2 };
+}
+
+function buildShed(){
+  // Dispose old meshes cleanly
+  while(shedGroup.children.length){
+    const obj = shedGroup.children[0];
+    shedGroup.remove(obj);
+  }
+
+  const W = state.width;  // along X
+  const L = state.length; // along Z
+  const H = state.wallHeight / 12; // 6, 7, 8 ft
+  const baseElevation = 0.55; // patio blocks + 2x6 PT joists + 3/4 plywood
+  const sidingObj = SIDINGS[state.sidingIdx];
+
+  const wallHex = (sidingObj.key === 'pine' && state.sidingColor.name === 'Natural Pine')
+    ? '#C69A63' : state.sidingColor.hex;
+
+  const sidingTex = makeSidingTexture(sidingObj.key, wallHex);
+  sidingTex.repeat.set(Math.max(2, L/4), Math.max(1.5, H/3.5));
+  const wallMat = new THREE.MeshStandardMaterial({ map:sidingTex, roughness: sidingObj.isVinyl ? 0.55 : 0.82 });
+
+  const sidingTexFront = makeSidingTexture(sidingObj.key, wallHex);
+  sidingTexFront.repeat.set(Math.max(2, W/4), Math.max(1.5, H/3.5));
+  const wallMatFront = new THREE.MeshStandardMaterial({ map:sidingTexFront, roughness: sidingObj.isVinyl ? 0.55 : 0.82 });
+
+  const trimMat = new THREE.MeshStandardMaterial({ color:state.trimColor.hex, roughness:0.55 });
+  const darkInteriorMat = new THREE.MeshStandardMaterial({ color:'#2C241E', roughness:0.95 });
+  const floorWoodMat = new THREE.MeshStandardMaterial({ color:'#B99464', roughness:0.88 });
+  const shingleTex = makeShingleTexture(state.shingleColor.hex);
+  shingleTex.repeat.set(Math.max(3, L/3.2), Math.max(2, W/4));
+  const roofMat = new THREE.MeshStandardMaterial({ map:shingleTex, roughness:0.88 });
+
+  // Gravel pad
+  const pad = new THREE.Mesh(
+    new THREE.BoxGeometry(W + 2.4, 0.12, L + (state.porch!=='none'?6.4:2.4)),
+    new THREE.MeshStandardMaterial({ color:'#B8B3A8', roughness:0.98 })
+  );
+  pad.position.set(0, 0.06, state.porch!=='none' ? 2.0 : 0);
+  pad.receiveShadow = true;
+  shedGroup.add(pad);
+
+  // Patio blocks / SonoTubes
+  const blockMat = new THREE.MeshStandardMaterial({ color:'#8C9094', roughness:0.92 });
+  const bxList = [-W/2+0.6, 0, W/2-0.6];
+  const bzCount = Math.max(3, Math.round(L/4)+1);
+  for(const bx of bxList){
+    for(let i=0;i<bzCount;i++){
+      const bz = -L/2 + 0.6 + (i/(bzCount-1))*(L-1.2);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.28, 0.9), blockMat);
+      b.position.set(bx, 0.22, bz); b.castShadow = true; b.receiveShadow = true;
+      shedGroup.add(b);
+    }
+  }
+
+  // Floor rim (2x6 PT joists + 3/4" plywood)
+  const floorBox = new THREE.Mesh(new THREE.BoxGeometry(W, 0.34, L), new THREE.MeshStandardMaterial({color:'#8B7355',roughness:0.9}));
+  floorBox.position.set(0, baseElevation - 0.17, 0);
+  floorBox.castShadow = true; floorBox.receiveShadow = true;
+  shedGroup.add(floorBox);
+
+  // Main shed body (4 walls + interior dark cavity visible when doors open)
+  const wallT = 0.28;
+  // Back wall (-Z)
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(W, H, wallT), wallMatFront);
+  backW.position.set(0, baseElevation + H/2, -L/2 + wallT/2);
+  backW.castShadow = true; backW.receiveShadow = true;
+  shedGroup.add(backW);
+
+  // Left (-X) & Right (+X) walls
+  const leftW = new THREE.Mesh(new THREE.BoxGeometry(wallT, H, L), wallMat);
+  leftW.position.set(-W/2 + wallT/2, baseElevation + H/2, 0);
+  leftW.castShadow = true; leftW.receiveShadow = true;
+  shedGroup.add(leftW);
+
+  const rightW = new THREE.Mesh(new THREE.BoxGeometry(wallT, H, L), wallMat);
+  rightW.position.set(W/2 - wallT/2, baseElevation + H/2, 0);
+  rightW.castShadow = true; rightW.receiveShadow = true;
+  shedGroup.add(rightW);
+
+  // Front wall (+Z)
+  const frontW = new THREE.Mesh(new THREE.BoxGeometry(W, H, wallT), wallMatFront);
+  frontW.position.set(0, baseElevation + H/2, L/2 - wallT/2);
+  frontW.castShadow = true; frontW.receiveShadow = true;
+  shedGroup.add(frontW);
+
+  // Interior plywood floor & dark interior box
+  const intFloor = new THREE.Mesh(new THREE.BoxGeometry(W-0.6, 0.06, L-0.6), floorWoodMat);
+  intFloor.position.set(0, baseElevation + 0.03, 0);
+  shedGroup.add(intFloor);
+
+  // Corner trim boards (1x4)
+  const ct = 0.36;
+  [[-W/2, -L/2],[W/2, -L/2],[-W/2, L/2],[W/2, L/2]].forEach(([cx,cz])=>{
+    const post = new THREE.Mesh(new THREE.BoxGeometry(ct, H+0.04, ct), trimMat);
+    post.position.set(cx + (cx>0?-0.08:0.08), baseElevation + H/2, cz + (cz>0?-0.08:0.08));
+    post.castShadow = true;
+    shedGroup.add(post);
+  });
+
+  // Gable ends + Roof planes
+  const prof = getRoofProfile(state.style, W);
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(prof.pts[0][0], prof.pts[0][1]);
+  for(let i=1;i<prof.pts.length;i++) gableShape.lineTo(prof.pts[i][0], prof.pts[i][1]);
+  gableShape.closePath();
+
+  const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: L, bevelEnabled:false });
+  // Center extrusion along Z
+  gableGeo.translate(0, 0, -L/2);
+  const gableMesh = new THREE.Mesh(gableGeo, wallMatFront);
+  gableMesh.position.set(0, baseElevation + H, 0);
+  gableMesh.castShadow = true; gableMesh.receiveShadow = true;
+  shedGroup.add(gableMesh);
+
+  // Roof slopes with overhang
+  const overhangZ = 0.65;
+  const overhangEave = 0.55;
+  const roofThick = 0.28;
+  const pts = prof.pts;
+  for(let i=0;i<pts.length-1;i++){
+    const [x1,y1] = pts[i];
+    const [x2,y2] = pts[i+1];
+    const dx = x2 - x1, dy = y2 - y1;
+    let segLen = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+    let cx = (x1+x2)/2, cy = (y1+y2)/2;
+
+    // Extend outer eave edges
+    if(i === 0){
+      segLen += overhangEave;
+      cx -= Math.cos(angle) * (overhangEave/2);
+      cy -= Math.sin(angle) * (overhangEave/2);
+    }
+    if(i === pts.length - 2){
+      segLen += overhangEave;
+      cx += Math.cos(angle) * (overhangEave/2);
+      cy += Math.sin(angle) * (overhangEave/2);
+    }
+    // Slight ridge overlap
+    segLen += 0.14;
+
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(segLen, roofThick, L + overhangZ*2), roofMat);
+    slab.position.set(cx, baseElevation + H + cy + 0.14, 0);
+    slab.rotation.z = angle;
+    slab.castShadow = true; slab.receiveShadow = true;
+    shedGroup.add(slab);
+
+    // Front & back rake trim boards
+    [-L/2 - overhangZ + 0.08, L/2 + overhangZ - 0.08].forEach(tz=>{
+      const rake = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.38, 0.18), trimMat);
+      rake.position.set(cx, baseElevation + H + cy + 0.06, tz);
+      rake.rotation.z = angle;
+      shedGroup.add(rake);
+    });
+  }
+
+  // Fascia boards on left & right eaves
+  [-1,1].forEach(side=>{
+    const [x1,y1] = side<0 ? pts[0] : pts[pts.length-1];
+    const [x2,y2] = side<0 ? pts[1] : pts[pts.length-2];
+    const ang = Math.atan2(y2-y1, x2-x1);
+    const ex = x1 - Math.cos(ang)*overhangEave;
+    const ey = y1 - Math.sin(ang)*overhangEave;
+    const fascia = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, L + overhangZ*2), trimMat);
+    fascia.position.set(ex, baseElevation + H + ey - 0.02, 0);
+    shedGroup.add(fascia);
+  });
+
+  // 4-foot Ridge Vent (per specs!)
+  const ridgeVent = new THREE.Mesh(
+    new THREE.BoxGeometry(0.65, 0.16, Math.min(L - 1, Math.max(4, L*0.55))),
+    new THREE.MeshStandardMaterial({ color:'#1F2937', roughness:0.7 })
+  );
+  ridgeVent.position.set(0, baseElevation + H + prof.peak + 0.30, 0);
+  shedGroup.add(ridgeVent);
+
+  // ---------------- FRONT MAIN DOOR ----------------
+  const doorZ = L/2 + 0.04;
+  const doorFrameMat = trimMat;
+  const doorLeafMat = new THREE.MeshStandardMaterial({ color:'#F8FAFC', roughness:0.5 });
+  const hingeMat = new THREE.MeshStandardMaterial({ color:'#1F2937', metalness:0.6, roughness:0.35 });
+
+  if(state.doorId === 'std_double'){
+    const dw = Math.min(5.0, W - 1.2), dh = Math.min(6.0, H - 0.25);
+    // Dark opening behind door
+    const cavity = new THREE.Mesh(new THREE.BoxGeometry(dw-0.1, dh-0.05, 0.12), darkInteriorMat);
+    cavity.position.set(0, baseElevation + dh/2, L/2 - 0.02);
+    shedGroup.add(cavity);
+
+    // Outer trim frame
+    const topTrim = new THREE.Mesh(new THREE.BoxGeometry(dw+0.44, 0.24, 0.16), doorFrameMat);
+    topTrim.position.set(0, baseElevation + dh + 0.1, doorZ); shedGroup.add(topTrim);
+    [-dw/2-0.11, dw/2+0.11].forEach(tx=>{
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.22, dh+0.2, 0.16), doorFrameMat);
+      st.position.set(tx, baseElevation + dh/2, doorZ); shedGroup.add(st);
+    });
+
+    // Left & Right swinging leaves
+    [-1,1].forEach(side=>{
+      const pivot = new THREE.Group();
+      pivot.position.set(side * (dw/2), baseElevation, doorZ + 0.02);
+      const leafW = dw/2 - 0.04;
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, dh-0.06, 0.12), doorLeafMat);
+      leaf.position.set(-side * (leafW/2), dh/2, 0);
+      leaf.castShadow = true;
+      pivot.add(leaf);
+
+      // Decorative recessed panels + X-brace hint
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(leafW-0.45, dh*0.38, 0.15), new THREE.MeshStandardMaterial({color:'#E5E7EB',roughness:0.6}));
+      panel.position.set(-side*(leafW/2), dh*0.72, 0.01); pivot.add(panel);
+      const panel2 = panel.clone(); panel2.position.y = dh*0.28; pivot.add(panel2);
+
+      // Hinges & Handle
+      [0.2, 0.5, 0.8].forEach(f=>{
+        const hg = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.11, 0.16), hingeMat);
+        hg.position.set(-side*0.18, dh*f, 0.02); pivot.add(hg);
+      });
+      if(side === 1){
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.22), hingeMat);
+        handle.position.set(-leafW + 0.25, dh*0.48, 0.05); pivot.add(handle);
+      }
+      if(state.doorsOpen) pivot.rotation.y = side * 1.15;
+      shedGroup.add(pivot);
+    });
+  } else {
+    // Roll-up or Sectional Garage Door
+    const isRoll = state.doorId === 'rollup5';
+    const gw = isRoll ? 5 : (state.doorId === 'garage9' ? 9 : 8);
+    const gh = Math.min(isRoll ? 5.8 : 6.7, H - 0.25);
+    const cavity = new THREE.Mesh(new THREE.BoxGeometry(gw-0.1, gh, 0.14), darkInteriorMat);
+    cavity.position.set(0, baseElevation + gh/2, L/2 - 0.02);
+    shedGroup.add(cavity);
+
+    // Frame
+    const topT = new THREE.Mesh(new THREE.BoxGeometry(gw+0.45, 0.26, 0.18), doorFrameMat);
+    topT.position.set(0, baseElevation + gh + 0.12, doorZ); shedGroup.add(topT);
+    [-gw/2-0.12, gw/2+0.12].forEach(tx=>{
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.24, gh+0.2, 0.18), doorFrameMat);
+      st.position.set(tx, baseElevation + gh/2, doorZ); shedGroup.add(st);
+    });
+
+    const openLift = state.doorsOpen ? gh * 0.72 : 0;
+    const visH = Math.max(0.6, gh - openLift);
+    const gDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(gw-0.08, visH, 0.12),
+      new THREE.MeshStandardMaterial({ color: isRoll ? '#CBD5E1' : '#F8FAFC', roughness: isRoll?0.4:0.55, metalness: isRoll?0.35:0.05 })
+    );
+    gDoor.position.set(0, baseElevation + openLift + visH/2, doorZ + 0.01);
+    gDoor.castShadow = true;
+    shedGroup.add(gDoor);
+
+    // Horizontal panel seams
+    const rows = isRoll ? 10 : 4;
+    for(let r=1;r<rows;r++){
+      const sy = baseElevation + openLift + (visH/rows)*r;
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(gw-0.12, 0.04, 0.15), new THREE.MeshStandardMaterial({color:'#94A3B8'}));
+      seam.position.set(0, sy, doorZ + 0.02);
+      shedGroup.add(seam);
+    }
+
+    // Sunburst top windows
+    if(state.doorId === 'garage8_sun' && !state.doorsOpen){
+      const glassMat = new THREE.MeshStandardMaterial({ color:'#1E3A5F', roughness:0.15, metalness:0.65 });
+      for(let i=-1.5;i<=1.5;i+=1){
+        const win = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.82, 0.16), glassMat);
+        win.position.set(i*1.85, baseElevation + gh - 0.78, doorZ + 0.02);
+        shedGroup.add(win);
+      }
+    }
+  }
+
+  // ---------------- WINDOWS (on sides & front if space) ----------------
+  function addWindow(x, y, z, rotY){
+    const wg = new THREE.Group();
+    const dims = {'18x27':[1.6, 2.25], '24x36':[2.0, 2.85], '30x36':[2.5, 2.85]}[state.windowType];
+    const [ww, wh] = dims;
+
+    // Outer white casing
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(ww+0.26, wh+0.26, 0.14), trimMat);
+    wg.add(frame);
+    // Glass pane
+    const glass = new THREE.Mesh(
+      new THREE.BoxGeometry(ww-0.1, wh-0.1, 0.16),
+      new THREE.MeshStandardMaterial({ color:'#2B4C7E', roughness:0.12, metalness:0.75 })
+    );
+    wg.add(glass);
+    // Grid mullions
+    const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.08, wh, 0.18), trimMat); wg.add(m1);
+    const m2 = new THREE.Mesh(new THREE.BoxGeometry(ww, 0.08, 0.18), trimMat); wg.add(m2);
+    const m3 = new THREE.Mesh(new THREE.BoxGeometry(ww, 0.06, 0.18), trimMat); m3.position.y = wh*0.25; wg.add(m3);
+    const m4 = new THREE.Mesh(new THREE.BoxGeometry(ww, 0.06, 0.18), trimMat); m4.position.y = -wh*0.25; wg.add(m4);
+
+    if(state.shutters){
+      const shMat = new THREE.MeshStandardMaterial({ color: state.shingleColor.hex, roughness:0.7 });
+      [-1,1].forEach(s=>{
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.58, wh+0.12, 0.10), shMat);
+        sh.position.set(s*(ww/2 + 0.44), 0, 0.02);
+        sh.castShadow = true;
+        wg.add(sh);
+      });
+    }
+
+    if(state.flowerBoxes){
+      const box = new THREE.Mesh(new THREE.BoxGeometry(ww+0.2, 0.46, 0.44), trimMat);
+      box.position.set(0, -wh/2 - 0.34, 0.22);
+      box.castShadow = true;
+      wg.add(box);
+      // Foliage & flowers
+      const leafMat = new THREE.MeshStandardMaterial({ color:'#2D6A4F', roughness:0.9 });
+      const flwMat = new THREE.MeshStandardMaterial({ color:'#DC2626', roughness:0.7 });
+      for(let i=-2;i<=2;i++){
+        const bush = new THREE.Mesh(new THREE.SphereGeometry(0.22, 7, 6), leafMat);
+        bush.position.set(i*(ww/5.2), -wh/2 - 0.06, 0.26);
+        wg.add(bush);
+        if(i%2===0){
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 5), flwMat);
+          fl.position.set(i*(ww/5.2), -wh/2 + 0.09, 0.36);
+          wg.add(fl);
+        }
+      }
+    }
+
+    wg.position.set(x, y, z);
+    wg.rotation.y = rotY;
+    shedGroup.add(wg);
+  }
+
+  const winY = baseElevation + H * 0.56;
+  // Distribute windows naturally on right wall (+X) and left wall (-X)
+  const rightCount = Math.ceil(state.windowCount / 2);
+  const leftCount = Math.floor(state.windowCount / 2);
+  for(let i=0;i<rightCount;i++){
+    const zPos = rightCount===1 ? 0 : -L/4 + (i/(rightCount-1))*(L/2);
+    addWindow(W/2 + 0.04, winY, zPos, Math.PI/2);
+  }
+  for(let i=0;i<leftCount;i++){
+    const zPos = leftCount===1 ? 0 : -L/4 + (i/(leftCount-1))*(L/2);
+    addWindow(-W/2 - 0.04, winY, zPos, -Math.PI/2);
+  }
+
+  // Extra side door (placed near rear of right wall)
+  if(state.extraSideDoor){
+    const sd = new THREE.Group();
+    const sw = 2.5, sh = Math.min(5.9, H-0.25);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(sw+0.3, sh+0.2, 0.14), trimMat);
+    sd.add(fr);
+    const lf = new THREE.Mesh(new THREE.BoxGeometry(sw, sh, 0.16), doorLeafMat);
+    sd.add(lf);
+    const kb = new THREE.Mesh(new THREE.SphereGeometry(0.09,8,8), hingeMat);
+    kb.position.set(sw*0.36, 0, 0.14); sd.add(kb);
+    sd.position.set(W/2 + 0.05, baseElevation + sh/2, -L/2 + 2.4);
+    sd.rotation.y = Math.PI/2;
+    shedGroup.add(sd);
+  }
+
+  // ---------------- TRANSOM ROOF DORMER (Right roof slope) ----------------
+  if(state.dormer !== 'none'){
+    const dLen = state.dormer === '8ft' ? 8 : 6;
+    const dGroup = new THREE.Group();
+    const dH = 1.65;
+    const dDepth = W * 0.42;
+    const dBody = new THREE.Mesh(new THREE.BoxGeometry(dDepth, dH, dLen), wallMat);
+    dBody.position.set(W*0.24, baseElevation + H + prof.peak*0.48, 0);
+    dBody.castShadow = true;
+    dGroup.add(dBody);
+
+    // Dormer shed roof
+    const dRoof = new THREE.Mesh(new THREE.BoxGeometry(dDepth+0.7, 0.22, dLen+0.7), roofMat);
+    dRoof.position.set(W*0.24 + 0.15, baseElevation + H + prof.peak*0.48 + dH/2 + 0.06, 0);
+    dRoof.rotation.z = -0.18;
+    dRoof.castShadow = true;
+    dGroup.add(dRoof);
+
+    // Transom windows across dormer front (+X)
+    const numT = state.dormer === '8ft' ? 4 : 3;
+    const gMat = new THREE.MeshStandardMaterial({ color:'#2B4C7E', roughness:0.15, metalness:0.75 });
+    for(let i=0;i<numT;i++){
+      const tz = -dLen/2 + (dLen/numT)*(i+0.5);
+      const tf = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.0, (dLen/numT)-0.35), trimMat);
+      tf.position.set(W*0.24 + dDepth/2 + 0.03, baseElevation + H + prof.peak*0.48, tz);
+      dGroup.add(tf);
+      const tg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.78, (dLen/numT)-0.55), gMat);
+      tg.position.set(W*0.24 + dDepth/2 + 0.04, baseElevation + H + prof.peak*0.48, tz);
+      dGroup.add(tg);
+    }
+    shedGroup.add(dGroup);
+  }
+
+  // ---------------- ROOF CUPOLA ----------------
+  if(state.cupola !== 'none'){
+    const sc = state.cupola === 'big' ? 1.35 : 0.98;
+    const cup = new THREE.Group();
+    const baseY = baseElevation + H + prof.peak;
+    const cBase = new THREE.Mesh(new THREE.BoxGeometry(1.5*sc, 1.2*sc, 1.5*sc), trimMat);
+    cBase.position.y = baseY + 0.45*sc; cBase.castShadow = true; cup.add(cBase);
+    const louverMat = new THREE.MeshStandardMaterial({ color:'#374151', roughness:0.75 });
+    const cMid = new THREE.Mesh(new THREE.BoxGeometry(1.3*sc, 0.95*sc, 1.3*sc), louverMat);
+    cMid.position.y = baseY + 1.4*sc; cMid.castShadow = true; cup.add(cMid);
+    const copperMat = new THREE.MeshStandardMaterial({ color:'#8C5A3C', metalness:0.65, roughness:0.35 });
+    const cRoof = new THREE.Mesh(new THREE.ConeGeometry(1.28*sc, 1.1*sc, 4), copperMat);
+    cRoof.rotation.y = Math.PI/4;
+    cRoof.position.y = baseY + 2.35*sc; cRoof.castShadow = true; cup.add(cRoof);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.8*sc,6), copperMat);
+    spire.position.y = baseY + 3.1*sc; cup.add(spire);
+    shedGroup.add(cup);
+  }
+
+  // ---------------- FRONT PORCH DECKING ----------------
+  if(state.porch !== 'none'){
+    const pW = Math.min(W, state.porch==='4x6'?6 : state.porch==='4x8'?8 : 10);
+    const pD = 4.0;
+    const isTrex = state.porch === '4x10';
+    const deckMat = new THREE.MeshStandardMaterial({ color: isTrex ? '#7A7672' : '#A98456', roughness:0.82 });
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(pW, 0.34, pD), deckMat);
+    deck.position.set(0, baseElevation - 0.17, L/2 + pD/2);
+    deck.castShadow = true; deck.receiveShadow = true;
+    shedGroup.add(deck);
+
+    // Porch roof overhang + fascia + posts (clear of door swing)
+    const pRoof = new THREE.Mesh(new THREE.BoxGeometry(pW+0.7, 0.24, pD+0.7), roofMat);
+    pRoof.position.set(0, baseElevation + H + 0.12, L/2 + pD/2 + 0.2);
+    pRoof.rotation.x = 0.13;
+    pRoof.castShadow = true;
+    shedGroup.add(pRoof);
+
+    const pFascia = new THREE.Mesh(new THREE.BoxGeometry(pW+0.74, 0.32, 0.16), trimMat);
+    pFascia.position.set(0, baseElevation + H - 0.20, L/2 + pD + 0.48);
+    shedGroup.add(pFascia);
+
+    [-pW/2+0.28, pW/2-0.28].forEach(px=>{
+      const postH = H - 0.18;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, postH, 0.32), trimMat);
+      post.position.set(px, baseElevation + postH/2, L/2 + pD - 0.25);
+      post.castShadow = true;
+      shedGroup.add(post);
+    });
+  }
+
+  // ---------------- SCALE HUMAN FIGURE (5'10" = 5.83 ft) ----------------
+  if(state.showHuman){
+    const hm = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color:'#334155', roughness:0.7, transparent:true, opacity:0.82 });
+    const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.26,2.8,10), mat); legs.position.y=1.4; hm.add(legs);
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.34,2.1,10), mat); torso.position.y=3.85; hm.add(torso);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42,12,10), mat); head.position.y=5.4; hm.add(head);
+    hm.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
+    hm.position.set(W/2 + 2.6, 0, L/2 + 1.4);
+    shedGroup.add(hm);
+  }
+
+  // Update HUD
+  const peakTotal = (baseElevation + H + prof.peak).toFixed(1);
+  document.getElementById('hudDim').textContent = `${W}' × ${L}'`;
+  document.getElementById('hudStyle').textContent = `${STYLES.find(s=>s.id===state.style).name} · ${sidingObj.name}`;
+  document.getElementById('hudHeight').textContent = `Wall height: ${state.wallHeight}" (${(H).toFixed(0)} ft) · Peak: ~${peakTotal} ft`;
+}
+
+// Camera presets
+let camTargetPos = null;
+let lastCamKey = '';
+function getCamSpan(){
+  const extraH = (state.cupola !== 'none' ? 3.5 : 0) + (state.style === 'deluxe12' ? 2.5 : 0) + (state.porch !== 'none' ? 3.5 : 0);
+  return Math.max(state.width, state.length) + extraH * 0.65;
+}
+function setCam(preset){
+  const span = getCamSpan();
+  const d = Math.max(17, span * 1.48);
+  controls.target.set(0, (state.wallHeight/12)*0.55 + (state.cupola!=='none'?1.4:0.6), state.porch!=='none'?1.2:0);
+  const map = {
+    front34: [d*0.78, d*0.52, d*0.85],
+    back34: [-d*0.78, d*0.52, -d*0.85],
+    side: [d*1.12, d*0.36, 0.5],
+    top: [0.1, d*1.45, 0.1]
+  };
+  const p = map[preset] || map.front34;
+  camTargetPos = new THREE.Vector3(p[0], p[1], p[2]);
+}
+
+function applyLighting(){
+  if(state.sunset){
+    scene.background = new THREE.Color('#E8C39E');
+    scene.fog.color.set('#E8C39E');
+    sunLight.color.set('#FFAD60');
+    sunLight.intensity = 1.35;
+    sunLight.position.set(-22, 10, 18);
+    hemiLight.intensity = 0.55;
+  } else {
+    scene.background = new THREE.Color('#D5E6F5');
+    scene.fog.color.set('#D5E6F5');
+    sunLight.color.set('#FFF8EC');
+    sunLight.intensity = 1.15;
+    sunLight.position.set(18, 26, 16);
+    hemiLight.intensity = 0.72;
+  }
+}
+
+function resize(){
+  const wrap = canvas.parentElement;
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  if(w === 0 || h === 0) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+function animate(){
+  requestAnimationFrame(animate);
+  if(camTargetPos){
+    camera.position.lerp(camTargetPos, 0.12);
+    if(camera.position.distanceTo(camTargetPos) < 0.15) camTargetPos = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+// ---------------- UI RENDERING ----------------
+function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+
+function renderUI(){
+  const q = calcQuote();
+
+  // 1. Roof Styles
+  const styleEl = document.getElementById('styleCards');
+  styleEl.innerHTML = STYLES.map(s=>{
+    const minP = Math.min(...Object.values(PRICE_MATRIX[s.id]).map(v=>v[state.sidingIdx]));
+    return `<button class="opt-card ${state.style===s.id?'selected':''}" data-style="${s.id}">
+      <div class="t">${s.name}</div>
+      <div class="s">${s.desc}</div>
+      <div class="p">From ${fmt(minP)}</div>
+    </button>`;
+  }).join('');
+  styleEl.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{ state.style=b.dataset.style; updateAll(); });
+
+  // Width & Length chips
+  const ws = getValidWidths(state.style);
+  const wEl = document.getElementById('widthChips');
+  wEl.innerHTML = ws.map(w=>`<button class="chip ${state.width===w?'selected':''}" data-w="${w}">${w}'</button>`).join('');
+  wEl.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ state.width=Number(b.dataset.w); updateAll(); });
+
+  const ls = getValidLengths(state.style, state.width);
+  const lEl = document.getElementById('lengthChips');
+  lEl.innerHTML = ls.map(l=>`<button class="chip ${state.length===l?'selected':''}" data-l="${l}">${l}'</button>`).join('');
+  lEl.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ state.length=Number(b.dataset.l); updateAll(); });
+
+  // Wall heights
+  const whEl = document.getElementById('wallHeightCards');
+  const whOpts = [
+    { h:72, t:'72" Standard (6 ft)', s:'Included standard wall framing.' },
+    { h:84, t:'84" Tall Walls (7 ft)', s:'Extra headroom & tall entry doors.' },
+    { h:96, t:'96" Workshop (8 ft)', s:'Full 8\' residential ceiling height.' }
+  ];
+  whEl.innerHTML = whOpts.map(o=>{
+    const p = getWallUpgradePrice(o.h);
+    return `<button class="opt-card ${state.wallHeight===o.h?'selected':''}" data-wh="${o.h}">
+      <div class="t">${o.t}</div>
+      <div class="s">${o.s}</div>
+      <div class="p">${p===0?'Included':'+'+fmt(p)}</div>
+    </button>`;
+  }).join('');
+  whEl.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{ state.wallHeight=Number(b.dataset.wh); updateAll(); });
+
+  // 2. Siding cards
+  const key = `${state.width}x${state.length}`;
+  const rowPrices = PRICE_MATRIX[state.style][key];
+  const sidEl = document.getElementById('sidingCards');
+  sidEl.innerHTML = SIDINGS.map(s=>`<button class="opt-card ${state.sidingIdx===s.id?'selected':''}" data-sid="${s.id}">
+    <div class="t">${s.name}</div>
+    <div class="s">${s.desc}</div>
+    <div class="p">${fmt(rowPrices[s.id])}</div>
+  </button>`).join('');
+  sidEl.querySelectorAll('[data-sid]').forEach(b=>b.onclick=()=>{ state.sidingIdx=Number(b.dataset.sid); updateAll(); });
+
+  // Color swatches
+  const swEl = document.getElementById('sidingSwatches');
+  swEl.innerHTML = SIDING_COLORS.map((c,i)=>`<button class="swatch ${state.sidingColor.name===c.name?'selected':''}" data-sc="${i}">
+    <span class="swatch-dot" style="background:${c.hex}"></span>
+    <span class="swatch-name">${c.name}</span>
+  </button>`).join('');
+  swEl.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{ state.sidingColor=SIDING_COLORS[Number(b.dataset.sc)]; updateAll(); });
+
+  const shEl = document.getElementById('shingleSwatches');
+  shEl.innerHTML = SHINGLE_COLORS.map((c,i)=>`<button class="swatch ${state.shingleColor.name===c.name?'selected':''}" data-sh="${i}">
+    <span class="swatch-dot" style="background:${c.hex}"></span>
+    <span class="swatch-name">${c.name}</span>
+  </button>`).join('');
+  shEl.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{ state.shingleColor=SHINGLE_COLORS[Number(b.dataset.sh)]; updateAll(); });
+
+  const trEl = document.getElementById('trimChips');
+  trEl.innerHTML = TRIM_COLORS.map((c,i)=>`<button class="chip ${state.trimColor.name===c.name?'selected':''}" data-tr="${i}">${c.name}</button>`).join('');
+  trEl.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ state.trimColor=TRIM_COLORS[Number(b.dataset.tr)]; updateAll(); });
+
+  // 3. Doors
+  const doorEl = document.getElementById('doorCards');
+  doorEl.innerHTML = DOORS.map(d=>{
+    const disabled = d.minW && state.width < d.minW;
+    return `<button class="opt-card ${state.doorId===d.id?'selected':''}" data-door="${d.id}" ${disabled?'disabled style="opacity:.4;cursor:not-allowed"':''}>
+      <div class="t">${d.name}</div>
+      <div class="s">${d.desc}</div>
+      <div class="p">${d.price===0?'Included':'+'+fmt(d.price)}</div>
+    </button>`;
+  }).join('');
+  doorEl.querySelectorAll('[data-door]').forEach(b=>b.onclick=()=>{ if(!b.disabled){ state.doorId=b.dataset.door; updateAll(); } });
+
+  // Windows & accents
+  const winPrices = {'18x27':125, '24x36':150, '30x36':175};
+  const shutPrice = SIDINGS[state.sidingIdx].isVinyl ? 60 : 45;
+  document.getElementById('windowAddons').innerHTML = `
+    <div class="addon-item ${state.windowCount>0?'active':''}">
+      <div class="addon-info"><div class="t">Windows (${state.windowType}")</div><div class="s">${fmt(winPrices[state.windowType])} each · 4×4 / 6×6 grids</div></div>
+      <div class="addon-ctrl">
+        <button class="qty-btn" id="wDec">−</button>
+        <span class="qty-val">${state.windowCount}</span>
+        <button class="qty-btn" id="wInc">+</button>
+      </div>
+    </div>
+    <div class="addon-item">
+      <div class="addon-info"><div class="t">Window Size</div><div class="s">18×27 ($125) · 24×36 ($150) · 30×36 ($175)</div></div>
+      <div class="addon-ctrl">
+        <select id="wSizeSel" class="f-input" style="width:auto;padding:5px 8px">
+          <option value="18x27" ${state.windowType==='18x27'?'selected':''}>18"×27"</option>
+          <option value="24x36" ${state.windowType==='24x36'?'selected':''}>24"×36"</option>
+          <option value="30x36" ${state.windowType==='30x36'?'selected':''}>30"×36"</option>
+        </select>
+      </div>
+    </div>
+    <div class="addon-item ${state.shutters?'active':''}">
+      <div class="addon-info"><div class="t">${SIDINGS[state.sidingIdx].isVinyl?'Vinyl':'Wood'} Shutters</div><div class="s">+${fmt(shutPrice)} per window</div></div>
+      <div class="addon-ctrl"><input type="checkbox" id="chkShut" ${state.shutters?'checked':''} style="width:18px;height:18px;accent-color:var(--brand)"></div>
+    </div>
+    <div class="addon-item ${state.flowerBoxes?'active':''}">
+      <div class="addon-info"><div class="t">Pine Flower Boxes</div><div class="s">+$39 per window</div></div>
+      <div class="addon-ctrl"><input type="checkbox" id="chkFlw" ${state.flowerBoxes?'checked':''} style="width:18px;height:18px;accent-color:var(--brand)"></div>
+    </div>
+    <div class="addon-item ${state.extraSideDoor?'active':''}">
+      <div class="addon-info"><div class="t">Additional 30"×72" Side Door</div><div class="s">+$350 · convenient side access</div></div>
+      <div class="addon-ctrl"><input type="checkbox" id="chkSideDoor" ${state.extraSideDoor?'checked':''} style="width:18px;height:18px;accent-color:var(--brand)"></div>
+    </div>
+  `;
+  document.getElementById('wDec').onclick=()=>{ state.windowCount=Math.max(0,state.windowCount-1); updateAll(); };
+  document.getElementById('wInc').onclick=()=>{ state.windowCount=Math.min(4,state.windowCount+1); updateAll(); };
+  document.getElementById('wSizeSel').onchange=(e)=>{ state.windowType=e.target.value; updateAll(); };
+  document.getElementById('chkShut').onchange=(e)=>{ state.shutters=e.target.checked; updateAll(); };
+  document.getElementById('chkFlw').onchange=(e)=>{ state.flowerBoxes=e.target.checked; updateAll(); };
+  document.getElementById('chkSideDoor').onchange=(e)=>{ state.extraSideDoor=e.target.checked; updateAll(); };
+
+  // 4. Architectural upgrades
+  document.getElementById('archAddons').innerHTML = `
+    <div class="addon-item ${state.dormer!=='none'?'active':''}">
+      <div class="addon-info"><div class="t">Transom Roof Dormer</div><div class="s">Adds natural light &amp; architectural curb appeal</div></div>
+      <div class="addon-ctrl">
+        <select id="selDormer" class="f-input" style="width:auto;padding:5px 8px">
+          <option value="none" ${state.dormer==='none'?'selected':''}>None</option>
+          ${state.length>=10?`<option value="6ft" ${state.dormer==='6ft'?'selected':''}>6' (+$1,600)</option>`:''}
+          ${state.length>=12?`<option value="8ft" ${state.dormer==='8ft'?'selected':''}>8' (+$1,900)</option>`:''}
+        </select>
+      </div>
+    </div>
+    <div class="addon-item ${state.cupola!=='none'?'active':''}">
+      <div class="addon-info"><div class="t">Roof Cupola (Copper Top)</div><div class="s">Classic New England roofline accent</div></div>
+      <div class="addon-ctrl">
+        <select id="selCupola" class="f-input" style="width:auto;padding:5px 8px">
+          <option value="none" ${state.cupola==='none'?'selected':''}>None</option>
+          <option value="small" ${state.cupola==='small'?'selected':''}>Small (+$800)</option>
+          <option value="big" ${state.cupola==='big'?'selected':''}>Large (+$1,200)</option>
+        </select>
+      </div>
+    </div>
+    <div class="addon-item ${state.porch!=='none'?'active':''}">
+      <div class="addon-info"><div class="t">Front Porch Decking</div><div class="s">Covered entry deck with posts</div></div>
+      <div class="addon-ctrl">
+        <select id="selPorch" class="f-input" style="width:auto;padding:5px 8px">
+          <option value="none" ${state.porch==='none'?'selected':''}>None</option>
+          <option value="4x6" ${state.porch==='4x6'?'selected':''}>4'×6' PT (+$799)</option>
+          ${state.length>=10?`<option value="4x8" ${state.porch==='4x8'?'selected':''}>4'×8' PT (+$899)</option>`:''}
+          ${state.length>=12?`<option value="4x10" ${state.porch==='4x10'?'selected':''}>4'×10' Trex (+$1,999)</option>`:''}
+        </select>
+      </div>
+    </div>
+  `;
+  document.getElementById('selDormer').onchange=(e)=>{ state.dormer=e.target.value; updateAll(); };
+  document.getElementById('selCupola').onchange=(e)=>{ state.cupola=e.target.value; updateAll(); };
+  document.getElementById('selPorch').onchange=(e)=>{ state.porch=e.target.value; updateAll(); };
+
+  document.getElementById('interiorAddons').innerHTML = `
+    <div class="addon-item ${state.loft==='standard'?'active':''}">
+      <div class="addon-info"><div class="t">Overhead Storage Loft</div><div class="s">4' deep heavy-duty loft (+${fmt(getLoftPrice())})</div></div>
+      <div class="addon-ctrl"><input type="checkbox" id="chkLoft" ${state.loft==='standard'?'checked':''} style="width:18px;height:18px;accent-color:var(--brand)"></div>
+    </div>
+    <div class="addon-item ${state.sonoTubes>0?'active':''}">
+      <div class="addon-info"><div class="t">Concrete SonoTubes</div><div class="s">$300 per pier (for uneven/sloped sites)</div></div>
+      <div class="addon-ctrl">
+        <button class="qty-btn" id="stDec">−</button>
+        <span class="qty-val">${state.sonoTubes}</span>
+        <button class="qty-btn" id="stInc">+</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('chkLoft').onchange=(e)=>{ state.loft=e.target.checked?'standard':'none'; updateAll(); };
+  document.getElementById('stDec').onclick=()=>{ state.sonoTubes=Math.max(0,state.sonoTubes-1); updateAll(); };
+  document.getElementById('stInc').onclick=()=>{ state.sonoTubes=Math.min(12,state.sonoTubes+1); updateAll(); };
+
+  // Carry slider text
+  document.getElementById('carryFtVal').textContent = state.carryFt + ' ft';
+  const cf = Math.max(0, state.carryFt - 100);
+  const cfEl = document.getElementById('carryFeeVal');
+  cfEl.textContent = cf === 0 ? 'FREE (first 100 ft included)' : `+${fmt(cf)} carry charge`;
+  cfEl.style.color = cf === 0 ? '#059669' : '#B45309';
+
+  // Summary panel
+  document.getElementById('totalPrice').textContent = fmt(q.total);
+  const monthly = Math.round(q.total * 0.0215);
+  document.getElementById('monthlyEst').textContent = `Est. ~${fmt(monthly)}/mo (60-mo financing)`;
+  document.getElementById('statSqft').textContent = `${state.width * state.length} sq ft`;
+  document.getElementById('statWall').textContent = `${state.wallHeight}"`;
+  document.getElementById('statRoof').textContent = q.styleObj.pitch;
+
+  document.getElementById('breakdownList').innerHTML = q.items.map(it=>
+    `<div class="b-row ${it.free?'free':''}"><span class="k">${it.k}</span><span class="v">${it.free?'FREE':fmt(it.v)}</span></div>`
+  ).join('');
+}
+
+function updateAll(){
+  renderUI();
+  buildShed();
+  const ck = `${state.style}-${state.width}-${state.length}-${state.cupola}-${state.porch}`;
+  if(ck !== lastCamKey){
+    lastCamKey = ck;
+    const activeCam = document.querySelector('[data-cam].active')?.dataset.cam || 'front34';
+    setCam(activeCam);
+  }
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  };
+});
+
+// Camera & stage buttons
+document.querySelectorAll('[data-cam]').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('[data-cam]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    setCam(btn.dataset.cam);
+  };
+});
+document.getElementById('btnDoors').onclick = (e)=>{
+  state.doorsOpen = !state.doorsOpen;
+  e.target.classList.toggle('active', state.doorsOpen);
+  e.target.textContent = state.doorsOpen ? 'Close Doors' : 'Open Doors';
+  buildShed();
+};
+document.getElementById('btnHuman').onclick = (e)=>{
+  state.showHuman = !state.showHuman;
+  e.target.textContent = `Scale Figure: ${state.showHuman?'On':'Off'}`;
+  buildShed();
+};
+document.getElementById('btnSun').onclick = (e)=>{
+  state.sunset = !state.sunset;
+  e.target.classList.toggle('active', state.sunset);
+  e.target.textContent = state.sunset ? 'Daylight' : 'Sunset';
+  applyLighting();
+};
+document.getElementById('carrySlider').oninput = (e)=>{
+  state.carryFt = Number(e.target.value);
+  renderUI();
+};
+
+// Lead form
+document.getElementById('btnToggleLead').onclick = ()=>{
+  document.getElementById('leadForm').classList.toggle('open');
+};
+document.getElementById('leadForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const q = calcQuote();
+  const lines = [
+    `TO: info@statewideshed.net (Prototype Preview — Not Transmitted)`,
+    `SUBJECT: New 3D Shed Quote — ${state.width}'×${state.length}' ${q.styleObj.name} (${fmt(q.total)})`,
+    `--------------------------------------------------`,
+    `Customer: ${document.getElementById('fName').value}`,
+    `Phone: ${document.getElementById('fPhone').value} | Email: ${document.getElementById('fEmail').value}`,
+    `MA Location / ZIP: ${document.getElementById('fZip').value}`,
+    ``,
+    `3D BUILD SPECIFICATION:`,
+    `- Size & Style: ${state.width}'×${state.length}' ${q.styleObj.name}, ${state.wallHeight}" walls`,
+    `- Siding: ${q.sidingObj.name} (${state.sidingColor.name})`,
+    `- Trim: ${state.trimColor.name} | Shingles: ${state.shingleColor.name}`,
+    `- Main Door: ${DOORS.find(d=>d.id===state.doorId).name}`,
+    `- Windows: ${state.windowCount}× ${state.windowType}" (Shutters: ${state.shutters?'Yes':'No'}, Flower Boxes: ${state.flowerBoxes?'Yes':'No'})`,
+    `- Upgrades: Dormer=${state.dormer}, Cupola=${state.cupola}, Porch=${state.porch}, Loft=${state.loft}`,
+    `- Carry Distance: ${state.carryFt} ft`,
+    ``,
+    `ESTIMATED TOTAL: ${fmt(q.total)} (Free MA Delivery & Install)`
+  ];
+  const prev = document.getElementById('payloadPreview');
+  prev.textContent = lines.join('\n');
+  prev.classList.add('show');
+};
+
+// Print / PDF Spec Sheet with live 3D snapshot
+document.getElementById('btnPrintPdf').onclick = ()=>{
+  renderer.render(scene, camera);
+  const imgUrl = canvas.toDataURL('image/png');
+  const q = calcQuote();
+  document.getElementById('psImg').src = imgUrl;
+  document.getElementById('psDate').textContent = new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+  document.getElementById('psSpecs').innerHTML = [
+    `<b>Footprint:</b> ${state.width}' × ${state.length}' (${state.width*state.length} sq ft)`,
+    `<b>Roof Style:</b> ${q.styleObj.name} (${q.styleObj.pitch})`,
+    `<b>Wall Height:</b> ${state.wallHeight}"`,
+    `<b>Siding:</b> ${q.sidingObj.name} — ${state.sidingColor.name}`,
+    `<b>Shingles:</b> ${state.shingleColor.name} (30-Yr Architectural)`,
+    `<b>Trim:</b> ${state.trimColor.name}`,
+    `<b>Entry Door:</b> ${DOORS.find(d=>d.id===state.doorId).name}`,
+    `<b>Windows:</b> ${state.windowCount}× ${state.windowType}"`
+  ].join('<br>');
+  document.getElementById('psBreakdown').innerHTML = q.items.map(i=>
+    `<div style="display:flex;justify-content:space-between"><span>${i.k}</span><b>${i.free?'FREE':fmt(i.v)}</b></div>`
+  ).join('');
+  document.getElementById('psTotal').textContent = `Estimated Total: ${fmt(q.total)}`;
+  window.print();
+};
+
+// Initial render
+updateAll();
+</script>
+</body>
+</html>

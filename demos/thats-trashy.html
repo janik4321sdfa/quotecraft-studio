@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for That&#x27;s Trashy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #bd005e;
+      --qc-accent-hover: #9e004e;
+      --qc-accent-soft: rgba(189, 0, 94, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>That&#x27;s Trashy</strong> using publicly posted rates from
+    <a href="https://www.thats-trashy.com/pricing" target="_blank" rel="noopener noreferrer">thats-trashy.com</a>. Not affiliated with That&#x27;s Trashy.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of That&#x27;s Trashy: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://www.thats-trashy.com/pricing" target="_blank" rel="noopener noreferrer">https://www.thats-trashy.com/pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "That's Trashy",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for That's Trashy · Trenton / North DFW, TX",
+  "phoneDisplay": "(903) 449-5262",
+  "phoneClean": "+19034495262",
+  "enableSms": true,
+  "sourceUrl": "https://www.thats-trashy.com/pricing",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "1–2 Regular Items",
+      "shortName": "1–2 Items",
+      "price": 95,
+      "plus": false,
+      "fill": 0.125,
+      "sub": "Small pickup",
+      "desc": "Couch, mattress, appliance, dresser, or similar pickup",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/4 Trailer",
+      "shortName": "1/4 Trailer",
+      "price": 175,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "14'x8'x4' trailer",
+      "sub": "About 25% of 14.5 yd³",
+      "desc": "About 25% of the 14.5-cubic-yard dump trailer",
+      "maxUnits": 7
+    },
+    {
+      "name": "1/2 Trailer",
+      "shortName": "1/2 Trailer",
+      "price": 350,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "14'x8'x4' trailer",
+      "sub": "About 50% of 14.5 yd³",
+      "desc": "About 50% of the 14.5-cubic-yard dump trailer",
+      "maxUnits": 14,
+      "popular": true
+    },
+    {
+      "name": "3/4 Trailer",
+      "shortName": "3/4 Trailer",
+      "price": 500,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "14'x8'x4' trailer",
+      "sub": "About 75% of 14.5 yd³",
+      "desc": "About 75% of the 14.5-cubic-yard dump trailer",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Trailer",
+      "shortName": "Full Trailer",
+      "price": 600,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "14'x8'x4'",
+      "sub": "Full 14.5 yd³ load",
+      "desc": "Full 14.5-cubic-yard trailer load; 2+ loads priced in person with possible volume discount",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [],
+  "disclaimerNote": "Prices shown before 8.25% Texas sales tax. $0 fuel charge and $0 deposit. Very heavy material, stairs, long carries, or extra disassembly can affect final price.",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

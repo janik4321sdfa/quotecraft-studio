@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Pressure Washing Estimator — Concept Prototype for Splash &amp; Dash Power Wash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #467d94;
+      --qc-accent-hover: #3a697c;
+      --qc-accent-soft: rgba(70, 125, 148, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Splash &amp; Dash Power Wash</strong> using publicly posted rates from
+    <a href="https://splashdashpw.com/" target="_blank" rel="noopener noreferrer">splashdashpw.com</a>. Not affiliated with Splash &amp; Dash Power Wash.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Splash &amp; Dash Power Wash: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://splashdashpw.com/" target="_blank" rel="noopener noreferrer">https://splashdashpw.com/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "Splash & Dash Power Wash",
+  "title": "Instant Pressure Washing Estimator",
+  "subtitle": "Concept prototype for Splash & Dash Power Wash · Torrance, CA",
+  "phoneDisplay": "(310) 344-8104",
+  "phoneClean": "+13103448104",
+  "enableSms": true,
+  "sourceUrl": "https://splashdashpw.com/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Walkway / Sidewalk Cleaning",
+      "shortName": "Walkway",
+      "price": 89,
+      "priceLow": 89,
+      "priceHigh": 89,
+      "plus": true,
+      "fill": 0.15,
+      "sub": "From $89",
+      "desc": "Walkway and sidewalk pressure washing to remove grime and buildup."
+    },
+    {
+      "name": "Fence Cleaning (Wood or Vinyl)",
+      "shortName": "Fence",
+      "price": 129,
+      "priceLow": 129,
+      "priceHigh": 129,
+      "plus": true,
+      "fill": 0.25,
+      "sub": "From $129",
+      "desc": "Gentle pressure washing for wood or vinyl fences."
+    },
+    {
+      "name": "Driveway Cleaning",
+      "shortName": "Driveway",
+      "price": 149,
+      "priceLow": 149,
+      "priceHigh": 149,
+      "plus": true,
+      "fill": 0.35,
+      "sub": "From $149",
+      "desc": "Residential driveway cleaning from oil stains to grime buildup.",
+      "popular": true
+    },
+    {
+      "name": "Patio or Pool Deck Cleaning",
+      "shortName": "Patio / Pool Deck",
+      "price": 179,
+      "priceLow": 179,
+      "priceHigh": 179,
+      "plus": true,
+      "fill": 0.45,
+      "sub": "From $179",
+      "desc": "Concrete, tile, or paver patio and pool deck pressure washing."
+    },
+    {
+      "name": "Driveway + Walkway Combo",
+      "shortName": "Driveway + Walkway",
+      "price": 199,
+      "plus": false,
+      "fill": 0.55,
+      "sub": "Bundle package",
+      "desc": "Popular bundle combining driveway and walkway cleaning."
+    },
+    {
+      "name": "House Exterior Wash (1,000–2,000 sq ft)",
+      "shortName": "House Wash",
+      "price": 379,
+      "priceLow": 379,
+      "priceHigh": 379,
+      "plus": true,
+      "fill": 0.7,
+      "dims": "1,000–2,000 sq ft",
+      "sub": "From $379",
+      "desc": "Siding, stucco, and brick exterior house washing."
+    },
+    {
+      "name": "House Wash + Driveway Bundle",
+      "shortName": "House + Driveway",
+      "price": 449,
+      "plus": false,
+      "fill": 0.8,
+      "sub": "Bundle package",
+      "desc": "Popular bundle combining full house exterior wash and driveway cleaning."
+    },
+    {
+      "name": "Roof or Gutter Soft Wash",
+      "shortName": "Roof / Gutter",
+      "price": 499,
+      "priceLow": 499,
+      "priceHigh": 499,
+      "plus": true,
+      "fill": 0.9,
+      "sub": "From $499",
+      "desc": "Soft wash cleaning for roofs or gutters."
+    },
+    {
+      "name": "Full Exterior Package (House + Driveway + Patio)",
+      "shortName": "Full Exterior",
+      "price": 599,
+      "plus": false,
+      "fill": 1.0,
+      "sub": "Complete bundle",
+      "desc": "Full exterior bundle covering house wash, driveway, and patio."
+    }
+  ],
+  "addons": [
+    {
+      "id": "walkway_add",
+      "name": "Walkway / Sidewalk Add-On",
+      "price": 89,
+      "priceLow": 89,
+      "priceHigh": 89,
+      "note": "Starting at $89"
+    },
+    {
+      "id": "fence_add",
+      "name": "Fence Cleaning (Wood or Vinyl)",
+      "price": 129,
+      "priceLow": 129,
+      "priceHigh": 129,
+      "note": "Starting at $129"
+    },
+    {
+      "id": "patio_add",
+      "name": "Patio or Pool Deck Cleaning",
+      "price": 179,
+      "priceLow": 179,
+      "priceHigh": 179,
+      "note": "Starting at $179"
+    }
+  ],
+  "disclaimerNote": "Prices vary depending on surface size and condition. Bundle discounts available. Commercial & large job pricing available upon request.",
+  "serviceKind": "wash",
+  "tierHeading": "Choose Wash Package",
+  "addonsHeading": "Add Extra Surfaces"
+});
+  </script>
+</body>
+</html>

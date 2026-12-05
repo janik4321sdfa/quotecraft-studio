@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Narrow Way Home Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #014221;
+      --qc-accent-hover: #00371b;
+      --qc-accent-soft: rgba(1, 66, 33, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Narrow Way Home Services</strong> using publicly posted rates from
+    <a href="https://narrowwayhomeservices.com/" target="_blank" rel="noopener noreferrer">narrowwayhomeservices.com</a>. Not affiliated with Narrow Way Home Services.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Narrow Way Home Services: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://narrowwayhomeservices.com/" target="_blank" rel="noopener noreferrer">https://narrowwayhomeservices.com/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Narrow Way Home Services",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Narrow Way Home Services · Warrenton / Northern Virginia, VA",
+  "phoneDisplay": "(540) 935-0945",
+  "phoneClean": "+15409350945",
+  "enableSms": true,
+  "sourceUrl": "https://narrowwayhomeservices.com/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "1/4 Truckload",
+      "shortName": "1/4 Load",
+      "price": 180,
+      "plus": false,
+      "fill": 0.25,
+      "sub": "Quarter truckload",
+      "desc": "Small clutter, furniture, or appliance pickup",
+      "maxUnits": 7
+    },
+    {
+      "name": "1/3 Truckload",
+      "shortName": "1/3 Load",
+      "price": 275,
+      "plus": false,
+      "fill": 0.33,
+      "sub": "One-third truckload",
+      "desc": "Single-room or partial garage cleanout",
+      "maxUnits": 10
+    },
+    {
+      "name": "1/2 Truckload",
+      "shortName": "1/2 Load",
+      "price": 375,
+      "plus": false,
+      "fill": 0.5,
+      "sub": "Half truckload",
+      "desc": "Garage, basement, or renovation debris",
+      "maxUnits": 14,
+      "popular": true
+    },
+    {
+      "name": "3/4 Truckload",
+      "shortName": "3/4 Load",
+      "price": 475,
+      "plus": false,
+      "fill": 0.75,
+      "sub": "Three-quarter truckload",
+      "desc": "Multi-room or large home cleanout",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Truckload",
+      "shortName": "Full Load",
+      "price": 595,
+      "plus": false,
+      "fill": 1.0,
+      "sub": "Full truckload",
+      "desc": "Whole-house, estate, or downsizing cleanout",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [],
+  "disclaimerNote": "Upfront guaranteed pricing with no hidden fees; heavy lifting, recycling/donation, and disposal included. Hazardous materials excluded. MX hosted on HostGator Exim (SMTP 587 verified live).",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

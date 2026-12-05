@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Moving Cost Estimator — Concept Prototype for JH Moving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #8f5513;
+      --qc-accent-hover: #78470f;
+      --qc-accent-soft: rgba(143, 85, 19, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>JH Moving</strong> using publicly posted rates from
+    <a href="https://jhmoving.com/rates/" target="_blank" rel="noopener noreferrer">jhmoving.com</a>. Not affiliated with JH Moving.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of JH Moving: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://jhmoving.com/rates/" target="_blank" rel="noopener noreferrer">https://jhmoving.com/rates/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "JH Moving",
+  "title": "Instant Moving Cost Estimator",
+  "subtitle": "Concept prototype for JH Moving · Richmond, CA",
+  "phoneDisplay": "(510) 495-1884",
+  "phoneClean": "+15104951884",
+  "enableSms": true,
+  "sourceUrl": "https://jhmoving.com/rates/",
+  "defaultTierIdx": 1,
+  "tiers": [
+    {
+      "name": "2 Movers + 1 Truck",
+      "shortName": "2 Movers",
+      "price": 165,
+      "priceLow": 165,
+      "priceHigh": 175,
+      "plus": false,
+      "fill": 0.4,
+      "dims": "≤800 sq ft · Studio / 1BR",
+      "sub": "$165/hr Std · $175/hr Peak",
+      "desc": "1 truck, 2 trained movers, blankets, shrink wrap, tape & tools. 3-hour minimum + truck fee from $99.",
+      "unitCalc": {
+        "label": "Estimated Moving Duration (3-Hour Minimum)",
+        "sliderHint": "Standard Mon–Thu vs. Peak Fri–Sun rate range",
+        "unit": "hrs",
+        "unitSingular": "hr",
+        "unitRateLow": 165,
+        "unitRateHigh": 175,
+        "min": 3,
+        "max": 10,
+        "step": 0.5,
+        "defaultVal": 4,
+        "baseFee": 99,
+        "baseFeeLabel": "Truck fee (starts at $99)"
+      }
+    },
+    {
+      "name": "3 Movers + 1 Truck",
+      "shortName": "3 Movers",
+      "price": 225,
+      "priceLow": 225,
+      "priceHigh": 245,
+      "plus": false,
+      "fill": 0.7,
+      "dims": "≤1,500 sq ft · 1–2BR",
+      "sub": "$225/hr Std · $245/hr Peak",
+      "desc": "Most popular Bay Area crew. 1 truck, 3 movers, blankets, wrap & tools. 3-hour minimum + truck fee from $99.",
+      "unitCalc": {
+        "label": "Estimated Moving Duration (3-Hour Minimum)",
+        "sliderHint": "Standard Mon–Thu vs. Peak Fri–Sun rate range",
+        "unit": "hrs",
+        "unitSingular": "hr",
+        "unitRateLow": 225,
+        "unitRateHigh": 245,
+        "min": 3,
+        "max": 10,
+        "step": 0.5,
+        "defaultVal": 5,
+        "baseFee": 99,
+        "baseFeeLabel": "Truck fee (starts at $99)"
+      },
+      "popular": true
+    },
+    {
+      "name": "4 Movers + 2 Trucks",
+      "shortName": "4 Movers",
+      "price": 295,
+      "priceLow": 295,
+      "priceHigh": 325,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "2,000+ sq ft · 3BR+",
+      "sub": "$295/hr Std · $325/hr Peak",
+      "desc": "2 trucks and 4 movers for 3-bedroom homes or heavy items (piano, safe, gym gear). 3-hour minimum.",
+      "unitCalc": {
+        "label": "Estimated Moving Duration (3-Hour Minimum)",
+        "sliderHint": "Standard Mon–Thu vs. Peak Fri–Sun rate range",
+        "unit": "hrs",
+        "unitSingular": "hr",
+        "unitRateLow": 295,
+        "unitRateHigh": 325,
+        "min": 3,
+        "max": 10,
+        "step": 0.5,
+        "defaultVal": 6,
+        "baseFee": 99,
+        "baseFeeLabel": "Truck fee (starts at $99)"
+      }
+    }
+  ],
+  "addons": [
+    {
+      "id": "extra_mover",
+      "name": "Extra Mover (Beyond 4)",
+      "price": 60,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "+$60/hr per extra mover",
+      "perHour": true
+    }
+  ],
+  "disclaimerNote": "Standard = Mon–Thu mid-month; Peak = Fri–Sun plus first 3 and last 3 days of month. California Double Drive Time applies. 3% card processing fee. No surcharges for stairs, elevators, or long carries.",
+  "serviceKind": "moving",
+  "tierHeading": "Choose Crew Size / Rate Tier",
+  "addonsHeading": "Crew Add-Ons",
+  "paymentOptions": [
+    {
+      "label": "Cash / Zelle / Check (0% fee)",
+      "pct": 0
+    },
+    {
+      "label": "Credit Card (+3% fee)",
+      "pct": 3
+    }
+  ]
+});
+  </script>
+</body>
+</html>

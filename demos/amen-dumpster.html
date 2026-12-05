@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Amen Dumpster &amp; Junk Removal LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #05275b;
+      --qc-accent-hover: #04204c;
+      --qc-accent-soft: rgba(5, 39, 91, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Amen Dumpster &amp; Junk Removal LLC</strong> using publicly posted rates from
+    <a href="https://amendumpster.com/" target="_blank" rel="noopener noreferrer">amendumpster.com</a>. Not affiliated with Amen Dumpster &amp; Junk Removal LLC.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Amen Dumpster &amp; Junk Removal LLC: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://amendumpster.com/" target="_blank" rel="noopener noreferrer">https://amendumpster.com/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Amen Dumpster & Junk Removal LLC",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Amen Dumpster & Junk Removal LLC · Silver Spring, MD",
+  "phoneDisplay": "(301) 728-6261",
+  "phoneClean": "+13017286261",
+  "enableSms": true,
+  "sourceUrl": "https://amendumpster.com/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "10-Yard Dumpster",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 359,
+      "price14": null,
+      "plus": false,
+      "fill": 0.33,
+      "dims": "12'x8'x3.5'",
+      "sub": "1.5 tons (3,000 lbs) incl. · up to 7 days",
+      "desc": "Same-day & next-day delivery across MD, Northern VA & DC; no hidden fees"
+    },
+    {
+      "name": "15-Yard Dumpster",
+      "shortName": "15-Yard",
+      "yards": 15,
+      "price": 489,
+      "price14": null,
+      "plus": false,
+      "fill": 0.66,
+      "dims": "14'x7'x4'",
+      "sub": "2 tons (4,000 lbs) incl. · up to 7 days",
+      "desc": "Home renovations, garage cleanouts & mid-size construction projects"
+    },
+    {
+      "name": "20-Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 549,
+      "price14": null,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "14'x8'x6'",
+      "sub": "2.5 tons (5,000 lbs) incl. · up to 7 days",
+      "desc": "Larger remodels, estate cleanouts & contractor debris",
+      "popular": true
+    }
+  ],
+  "addons": [
+    {
+      "id": "prohibited-items",
+      "name": "Prohibited Item Violation Fee",
+      "price": 150,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Landfill fine + $150 fee if prohibited items discovered"
+    }
+  ],
+  "disclaimerNote": "Flat rates include up to 7-day rental period. Extra weight fee is $120 per additional ton ($0.06/lb). Prohibited items incur landfill fine + $150 fee.",
+  "maxYards": 20,
+  "defaultDurationLabel": "7-day rental",
+  "overweightRate": 120,
+  "projects": [
+    {
+      "label": "Garage / Single Room",
+      "tierIdx": 0
+    },
+    {
+      "label": "Kitchen / Bath Remodel",
+      "tierIdx": 1
+    },
+    {
+      "label": "Whole-Home / Roofing",
+      "tierIdx": 2
+    }
+  ]
+});
+  </script>
+</body>
+</html>

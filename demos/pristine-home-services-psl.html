@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Pressure Washing Estimator — Concept Prototype for Pristine Home Services PSL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #2d5f3f;
+      --qc-accent-hover: #254f34;
+      --qc-accent-soft: rgba(45, 95, 63, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Pristine Home Services PSL</strong> using publicly posted rates from
+    <a href="https://pristinehomeservicespsl.com/" target="_blank" rel="noopener noreferrer">pristinehomeservicespsl.com</a>. Not affiliated with Pristine Home Services PSL.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Pristine Home Services PSL: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://pristinehomeservicespsl.com/" target="_blank" rel="noopener noreferrer">https://pristinehomeservicespsl.com/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "Pristine Home Services PSL",
+  "title": "Instant Pressure Washing Estimator",
+  "subtitle": "Concept prototype for Pristine Home Services PSL · Port Saint Lucie, FL",
+  "phoneDisplay": "(772) 237-0782",
+  "phoneClean": "+17722370782",
+  "enableSms": true,
+  "sourceUrl": "https://pristinehomeservicespsl.com/",
+  "defaultTierIdx": 1,
+  "tiers": [
+    {
+      "name": "Patio / Pool Deck Wash",
+      "shortName": "Patio / Pool Deck",
+      "price": 149,
+      "priceLow": 149,
+      "priceHigh": 149,
+      "plus": true,
+      "fill": 0.25,
+      "sub": "Pavers, stone, or concrete",
+      "desc": "Algae & mildew treatment, surface cleaning, sand replacement if needed, and final rinse."
+    },
+    {
+      "name": "Driveway Pressure Wash",
+      "shortName": "Driveway",
+      "price": 179,
+      "priceLow": 179,
+      "priceHigh": 179,
+      "plus": true,
+      "fill": 0.35,
+      "sub": "Concrete & pavers",
+      "desc": "Oil & rust stain pre-treatment, high-pressure surface cleaning, edge & crack detail, and final rinse.",
+      "popular": true
+    },
+    {
+      "name": "House Soft Wash (1 Story)",
+      "shortName": "1-Story House",
+      "price": 329,
+      "priceLow": 329,
+      "priceHigh": 329,
+      "plus": true,
+      "fill": 0.55,
+      "dims": "1 story",
+      "sub": "Siding, eaves & trim",
+      "desc": "Low-pressure soft wash, mold & mildew treatment, window frames & shutters, plant-safe rinse."
+    },
+    {
+      "name": "Roof Soft Wash",
+      "shortName": "Roof Soft Wash",
+      "price": 399,
+      "priceLow": 399,
+      "priceHigh": 399,
+      "plus": true,
+      "fill": 0.7,
+      "dims": "Tile, shingle, or metal",
+      "sub": "No-damage guarantee",
+      "desc": "Low-pressure chemical treatment for algae, lichen & moss removal plus gutter exterior cleaning."
+    },
+    {
+      "name": "House + Driveway Bundle",
+      "shortName": "House + Driveway",
+      "price": 429,
+      "priceLow": 429,
+      "priceHigh": 429,
+      "plus": true,
+      "fill": 0.8,
+      "dims": "1 story + driveway",
+      "sub": "Save $79 vs. separate",
+      "desc": "1-story house soft wash + standard driveway pressure wash in a single-day service."
+    },
+    {
+      "name": "House Soft Wash (2 Story)",
+      "shortName": "2-Story House",
+      "price": 449,
+      "priceLow": 449,
+      "priceHigh": 449,
+      "plus": true,
+      "fill": 0.85,
+      "dims": "2 story",
+      "sub": "Full exterior",
+      "desc": "Extension-reach soft wash for siding, soffits, fascia, and gutter exteriors with plant-safe rinse."
+    },
+    {
+      "name": "Full Exterior Package",
+      "shortName": "Full Exterior",
+      "price": 539,
+      "priceLow": 539,
+      "priceHigh": 539,
+      "plus": true,
+      "fill": 1.0,
+      "dims": "House + roof + driveway",
+      "sub": "Save $108 vs. separate",
+      "desc": "1-story house soft wash, roof soft wash, and driveway pressure wash bundle."
+    }
+  ],
+  "addons": [
+    {
+      "id": "refresh_clean",
+      "name": "Interior Refresh Clean (Studio/1BR)",
+      "price": 129,
+      "priceLow": 129,
+      "priceHigh": 129,
+      "note": "Starting at $129"
+    },
+    {
+      "id": "deep_clean",
+      "name": "Interior Deep Clean (2–3BR)",
+      "price": 189,
+      "priceLow": 189,
+      "priceHigh": 189,
+      "note": "Starting at $189"
+    },
+    {
+      "id": "moveout_clean",
+      "name": "Interior Move-Out Clean",
+      "price": 349,
+      "priceLow": 349,
+      "priceHigh": 349,
+      "note": "Starting at $349"
+    }
+  ],
+  "disclaimerNote": "Final pricing depends on home size, condition, and add-on services. Annual Maintenance Plan gives 15% off all services year-round.",
+  "serviceKind": "wash",
+  "tierHeading": "Choose Wash Package",
+  "addonsHeading": "Add Extra Surfaces"
+});
+  </script>
+</body>
+</html>

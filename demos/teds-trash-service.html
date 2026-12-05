@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Ted&#x27;s Trash Service, Inc.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #de1e33;
+      --qc-accent-hover: #ba192a;
+      --qc-accent-soft: rgba(222, 30, 51, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Ted&#x27;s Trash Service, Inc.</strong> using publicly posted rates from
+    <a href="https://www.tedstrash.com/roll-off-dumpsters" target="_blank" rel="noopener noreferrer">tedstrash.com</a>. Not affiliated with Ted&#x27;s Trash Service, Inc..
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Ted&#x27;s Trash Service, Inc.: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://www.tedstrash.com/roll-off-dumpsters" target="_blank" rel="noopener noreferrer">https://www.tedstrash.com/roll-off-dumpsters</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Ted's Trash Service, Inc.",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Ted's Trash Service, Inc. · Independence, MO",
+  "phoneDisplay": "(816) 252-1594",
+  "phoneClean": "+18162521594",
+  "enableSms": true,
+  "sourceUrl": "https://www.tedstrash.com/roll-off-dumpsters",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "10-Yard Roll-Off",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 300,
+      "price14": null,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "12'x8'x4'",
+      "sub": "3 tons incl. · 1-week rental",
+      "desc": "Per load; 1-week rental and up to 3 tons (6,000 lbs) disposal"
+    },
+    {
+      "name": "20-Yard Roll-Off",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 350,
+      "price14": 350,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "22'x8'x4'",
+      "sub": "3 tons incl. · 2-week rental",
+      "desc": "Per load; 2-week rental and up to 3 tons (6,000 lbs) disposal"
+    },
+    {
+      "name": "30-Yard Roll-Off",
+      "shortName": "30-Yard",
+      "yards": 30,
+      "price": 400,
+      "price14": 400,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "22'x8'x6'",
+      "sub": "3 tons incl. · 2-week rental",
+      "desc": "Per load; 2-week rental and up to 3 tons (6,000 lbs) disposal",
+      "popular": true
+    },
+    {
+      "name": "40-Yard Roll-Off",
+      "shortName": "40-Yard",
+      "yards": 40,
+      "price": 450,
+      "price14": 450,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "22'x8'x8'",
+      "sub": "3 tons incl. · 2-week rental",
+      "desc": "Per load; 2-week rental and up to 3 tons (6,000 lbs) disposal"
+    }
+  ],
+  "addons": [
+    {
+      "id": "onsite_relocation",
+      "name": "Onsite Relocation",
+      "price": 100,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Moving container to another spot at same address"
+    },
+    {
+      "id": "address_relocation",
+      "name": "Address-to-Address Relocation",
+      "price": 150,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Moving partially loaded container to new address"
+    },
+    {
+      "id": "trip_charge",
+      "name": "Dry-Run / Trip Charge",
+      "price": 75,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "If delivery/removal attempt is turned away or canceled same day"
+    }
+  ],
+  "disclaimerNote": "Includes up to 3 tons (6,000 lbs); overage $50/ton. Extra rental $20/day or $100/week. Heavy debris (concrete, brick, dirt, roofing) requires advance notice; no compactor crushing ($250 fine).",
+  "maxYards": 40,
+  "defaultDurationLabel": "1-wk (10yd) / 2-wk (20–40yd)",
+  "durations": [
+    {
+      "label": "1-wk (10yd) / 2-wk (20–40yd)",
+      "priceKey": "price"
+    },
+    {
+      "label": "14-Day Rental",
+      "priceKey": "price14"
+    }
+  ],
+  "extraDayRate": 20,
+  "overweightRate": 50,
+  "projects": [
+    {
+      "label": "Garage / Single Room",
+      "tierIdx": 0
+    },
+    {
+      "label": "Whole-Home / Roofing",
+      "tierIdx": 1
+    },
+    {
+      "label": "Large Build / Commercial",
+      "tierIdx": 2
+    },
+    {
+      "label": "Demolition / Heavy Site",
+      "tierIdx": 3
+    }
+  ]
+});
+  </script>
+</body>
+</html>

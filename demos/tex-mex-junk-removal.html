@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Tex Mex Junk Removal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #016443;
+      --qc-accent-hover: #005438;
+      --qc-accent-soft: rgba(1, 100, 67, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Tex Mex Junk Removal</strong> using publicly posted rates from
+    <a href="https://texmexjunk.com/our-pricing" target="_blank" rel="noopener noreferrer">texmexjunk.com</a>. Not affiliated with Tex Mex Junk Removal.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Tex Mex Junk Removal: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://texmexjunk.com/our-pricing" target="_blank" rel="noopener noreferrer">https://texmexjunk.com/our-pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Tex Mex Junk Removal",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Tex Mex Junk Removal · Houston, TX",
+  "phoneDisplay": "(832) 589-4987",
+  "phoneClean": "+18325894987",
+  "enableSms": true,
+  "sourceUrl": "https://texmexjunk.com/our-pricing",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Single Item (Mattress / Appliance)",
+      "shortName": "Single Item",
+      "price": 89,
+      "plus": false,
+      "fill": 0.1,
+      "sub": "Select single items",
+      "desc": "Single-item pricing for select items like mattresses ($89) and appliances ($89)",
+      "maxUnits": 2
+    },
+    {
+      "name": "Quarter Load",
+      "shortName": "1/4 Load",
+      "price": 165,
+      "plus": false,
+      "fill": 0.25,
+      "sub": "1–3 small items",
+      "desc": "Standard minimum for most jobs; examples: mattress, dresser, 5–10 boxes",
+      "maxUnits": 7
+    },
+    {
+      "name": "Half Load",
+      "shortName": "1/2 Load",
+      "price": 350,
+      "plus": false,
+      "fill": 0.5,
+      "sub": "4–8 medium items",
+      "desc": "Examples: couch, appliances, furniture",
+      "maxUnits": 14,
+      "popular": true
+    },
+    {
+      "name": "Full Load",
+      "shortName": "Full Load",
+      "price": 550,
+      "plus": false,
+      "fill": 1.0,
+      "sub": "Complete cleanout",
+      "desc": "Examples: full garage or estate cleanout",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [
+    {
+      "id": "stairs",
+      "name": "Second / Third Floor Stairs",
+      "price": 25,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Flat stair/floor fee"
+    },
+    {
+      "id": "tire",
+      "name": "Tires",
+      "price": 15,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Per tire"
+    },
+    {
+      "id": "freon_appliance",
+      "name": "Freon Appliance",
+      "price": null,
+      "priceLow": 50,
+      "priceHigh": 75,
+      "note": "Refrigerant recovery & disposal"
+    },
+    {
+      "id": "hot_tub",
+      "name": "Hot Tub Removal",
+      "price": 399,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Starting at $399"
+    },
+    {
+      "id": "shed_small",
+      "name": "Small Shed Removal",
+      "price": null,
+      "priceLow": 250,
+      "priceHigh": 485,
+      "note": "Large sheds $1,200+"
+    }
+  ],
+  "disclaimerNote": "All-inclusive volume pricing (labor, hauling, disposal, no fuel/trip fees). Extended Houston service zones may carry a distance fee. Curbside discount available.",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

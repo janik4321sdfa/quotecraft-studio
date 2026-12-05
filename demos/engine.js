@@ -1,4 +1,4 @@
-/* QuoteCraft Studio — Zero-dependency Interactive Estimator Engine */
+/* QuoteCraft Studio — Zero-dependency Interactive Estimator Engine v2 */
 (function () {
   function fmt(n) {
     return '$' + Math.round(n).toLocaleString('en-US');
@@ -43,17 +43,74 @@
     );
   }
 
+  function renderServiceSVG(kind, accent, badge, sub) {
+    var label = (badge || 'SERVICE').slice(0, 18);
+    var subTxt = (sub || '').slice(0, 26);
+    if (kind === 'window') {
+      return (
+        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Window cleaning visualizer">' +
+        '  <rect x="52" y="14" width="106" height="72" rx="6" fill="' + accent + '" fill-opacity="0.14" stroke="' + accent + '" stroke-width="2.5"/>' +
+        '  <line x1="105" y1="14" x2="105" y2="86" stroke="' + accent + '" stroke-width="2.2"/>' +
+        '  <line x1="52" y1="50" x2="158" y2="50" stroke="' + accent + '" stroke-width="2.2"/>' +
+        '  <line x1="65" y1="24" x2="82" y2="41" stroke="#fff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round"/>' +
+        '  <line x1="118" y1="58" x2="136" y2="76" stroke="#fff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>' +
+        '  <rect x="44" y="84" width="122" height="5" rx="2.5" fill="currentColor" fill-opacity="0.35"/>' +
+        '  <text x="105" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + subTxt + '</text>' +
+        '</svg>'
+      );
+    }
+    if (kind === 'epoxy') {
+      return (
+        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Garage floor coating visualizer">' +
+        '  <polygon points="48,26 162,26 190,82 20,82" fill="' + accent + '" fill-opacity="0.82" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>' +
+        '  <line x1="76" y1="26" x2="62" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <line x1="134" y1="26" x2="148" y2="82" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <line x1="34" y1="54" x2="176" y2="54" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/>' +
+        '  <circle cx="85" cy="40" r="2.2" fill="#fff" fill-opacity="0.75"/><circle cx="122" cy="66" r="2.2" fill="#fff" fill-opacity="0.75"/>' +
+        '  <circle cx="145" cy="42" r="1.8" fill="#fff" fill-opacity="0.65"/><circle cx="65" cy="68" r="2" fill="#fff" fill-opacity="0.65"/>' +
+        '  <text x="105" y="59" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">' + label + '</text>' +
+        '  <text x="105" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor" fill-opacity="0.74">' + subTxt + '</text>' +
+        '</svg>'
+      );
+    }
+    if (kind === 'moving') {
+      return (
+        '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Moving crew visualizer">' +
+        '  <rect x="20" y="22" width="112" height="56" rx="5" fill="' + accent + '" fill-opacity="0.88" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>' +
+        '  <text x="76" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">' + label + '</text>' +
+        '  <path d="M136 40 H174 L190 58 V78 H136 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>' +
+        '  <circle cx="54" cy="86" r="11" fill="currentColor" fill-opacity="0.85"/><circle cx="54" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
+        '  <circle cx="164" cy="86" r="11" fill="currentColor" fill-opacity="0.85"/><circle cx="164" cy="86" r="4.5" fill="#fff" fill-opacity="0.85"/>' +
+        '  <text x="105" y="108" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" fill-opacity="0.72">' + subTxt + '</text>' +
+        '</svg>'
+      );
+    }
+    // Exterior / Pressure Wash default
+    return (
+      '<svg viewBox="0 0 210 112" xmlns="http://www.w3.org/2000/svg" aria-label="Exterior wash visualizer">' +
+      '  <polygon points="105,14 44,50 166,50" fill="' + accent + '" fill-opacity="0.88"/>' +
+      '  <rect x="56" y="50" width="98" height="36" rx="3" fill="' + accent + '" fill-opacity="0.16" stroke="' + accent + '" stroke-width="2"/>' +
+      '  <rect x="94" y="62" width="22" height="24" rx="2" fill="' + accent + '" fill-opacity="0.65"/>' +
+      '  <circle cx="32" cy="36" r="4" fill="' + accent + '" fill-opacity="0.75"/>' +
+      '  <circle cx="178" cy="34" r="3.5" fill="' + accent + '" fill-opacity="0.6"/>' +
+      '  <circle cx="184" cy="54" r="2.8" fill="' + accent + '" fill-opacity="0.5"/>' +
+      '  <text x="105" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" fill-opacity="0.76">' + (subTxt || label) + '</text>' +
+      '</svg>'
+    );
+  }
+
   window.initQuoteCraft = function (cfg) {
     var root = document.getElementById('qc-app');
     if (!root) return;
 
     var state = {
       trackIdx: 0,
-      tierIdx: cfg.defaultTierIdx != null ? cfg.defaultTierIdx : 1,
+      tierIdx: cfg.defaultTierIdx != null ? cfg.defaultTierIdx : 0,
       durationIdx: 0,
       extraDays: 0,
       extraTons: 0,
       extraMiles: 0,
+      unitQty: {},
       addons: {},
       items: {},
       paymentIdx: 0,
@@ -67,12 +124,22 @@
       return cfg.tiers;
     }
 
+    function getUnitQty(tier, idx) {
+      if (!tier.unitCalc) return 0;
+      var key = state.trackIdx + ':' + idx;
+      if (state.unitQty[key] == null) {
+        state.unitQty[key] = tier.unitCalc.defaultVal != null ? tier.unitCalc.defaultVal : tier.unitCalc.min;
+      }
+      return state.unitQty[key];
+    }
+
     function compute() {
       var tiers = activeTiers();
       var tier = tiers[state.tierIdx] || tiers[0];
       var lines = [];
       var low = 0, high = 0;
       var hasPlus = !!tier.plus;
+      var activeHours = null;
 
       if (cfg.mode === 'dumpster') {
         var basePrice = tier.price;
@@ -88,7 +155,7 @@
           }
         }
         low += basePrice; high += basePrice;
-        lines.push({ label: tier.name + ' (' + durLabel + ')', value: fmt(basePrice) });
+        lines.push({ label: tier.name + ' (' + durLabel + ')', value: fmt(basePrice) + (hasPlus ? '+' : '') });
 
         if (cfg.extraDayRate && state.extraDays > 0) {
           var ed = state.extraDays * cfg.extraDayRate;
@@ -105,10 +172,35 @@
           low += em; high += em;
           lines.push({ label: 'Distance over ' + (cfg.includedMiles || 25) + ' mi (+' + state.extraMiles + ' mi @ ' + fmt(cfg.extraMileRate) + '/mi)', value: '+' + fmt(em) });
         }
+      } else if (tier.unitCalc) {
+        var uc = tier.unitCalc;
+        var qty = getUnitQty(tier, state.tierIdx);
+        if (uc.unit === 'hrs') activeHours = qty;
+        var rLo = uc.unitRateLow != null ? uc.unitRateLow : uc.unitRate;
+        var rHi = uc.unitRateHigh != null ? uc.unitRateHigh : uc.unitRate;
+        var calcLo = qty * rLo;
+        var calcHi = qty * rHi;
+        var minHit = false;
+        if (uc.minCharge && calcLo < uc.minCharge) {
+          calcLo = uc.minCharge;
+          if (calcHi < uc.minCharge) calcHi = uc.minCharge;
+          minHit = true;
+        }
+        low += calcLo; high += calcHi;
+        if (uc.plus) hasPlus = true;
+        var qtyTxt = (qty % 1 === 0 ? qty : qty.toFixed(1)) + ' ' + uc.unit;
+        var rateTxt = rLo === rHi ? fmt(rLo) + '/' + uc.unitSingular : fmt(rLo) + '–' + fmt(rHi) + '/' + uc.unitSingular;
+        var lbl = tier.shortName + ' (' + qtyTxt + ' @ ' + rateTxt + (minHit ? ', min. applies' : '') + ')';
+        var val = calcLo === calcHi ? fmt(calcLo) + (hasPlus ? '+' : '') : fmt(calcLo) + ' – ' + fmt(calcHi) + (hasPlus ? '+' : '');
+        lines.push({ label: lbl, value: val });
+        if (uc.baseFee) {
+          low += uc.baseFee; high += uc.baseFee;
+          lines.push({ label: uc.baseFeeLabel || 'Base fee', value: '+' + fmt(uc.baseFee) });
+        }
       } else {
-        // Junk removal mode
+        // Junk removal or flat/range service tier
         var lo = tier.priceLow != null ? tier.priceLow : tier.price;
-        var hi = tier.priceHigh != null ? tier.priceHigh : tier.price;
+        var hi = tier.priceHigh != null ? tier.priceHigh : (tier.price != null ? tier.price : lo);
         low += lo; high += hi;
         var baseStr = lo === hi ? fmt(lo) + (hasPlus ? '+' : '') : fmt(lo) + ' – ' + fmt(hi) + (hasPlus ? '+' : '');
         var trackPrefix = (cfg.tracks && cfg.tracks.length) ? cfg.tracks[state.trackIdx].short + ': ' : '';
@@ -118,11 +210,24 @@
       (cfg.addons || []).forEach(function (a) {
         var qty = state.addons[a.id] || 0;
         if (qty > 0) {
-          var alo = (a.priceLow != null ? a.priceLow : a.price) * qty;
-          var ahi = (a.priceHigh != null ? a.priceHigh : a.price) * qty;
+          if (a.price == null && a.priceLow == null) {
+            lines.push({ label: a.name, value: 'Quoted on-site' });
+            return;
+          }
+          var mult = (a.perHour && activeHours) ? activeHours : 1;
+          var baseLo = a.priceLow != null ? a.priceLow : a.price;
+          var baseHi = a.priceHigh != null ? a.priceHigh : (a.price != null ? a.price : baseLo);
+          var alo = baseLo * qty * mult;
+          var ahi = baseHi * qty * mult;
           low += alo; high += ahi;
+          var suffix = '';
+          if (a.perHour && activeHours) {
+            suffix = ' (' + qty + ' × ' + activeHours + ' hrs)';
+          } else if (qty > 1) {
+            suffix = ' × ' + qty;
+          }
           lines.push({
-            label: a.name + (qty > 1 ? ' × ' + qty : ''),
+            label: a.name + suffix,
             value: alo === ahi ? '+' + fmt(alo) : '+' + fmt(alo) + '–' + fmt(ahi)
           });
         }
@@ -163,7 +268,6 @@
       var stepNum = 1;
       var leftHtml = '';
 
-      // Optional Track Switcher (e.g. Junk Holler Standard vs Remodel)
       if (cfg.tracks && cfg.tracks.length) {
         leftHtml += '<div class="qc-step">' +
           '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.tracksHeading || 'Select Job Type') + '</div></div>' +
@@ -174,18 +278,16 @@
           '</div></div>';
       }
 
-      // Optional Project Recommender Pills (Dumpster mode)
       if (cfg.projects && cfg.projects.length) {
         leftHtml += '<div class="qc-step">' +
           '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>What Project Are You Tackling?</div><span class="qc-hint">Auto-selects recommended size</span></div>' +
           '<div class="qc-seg">' +
-          cfg.projects.map(function (pr, i) {
+          cfg.projects.map(function (pr) {
             return '<button type="button" class="qc-pill' + (pr.tierIdx === state.tierIdx ? ' active' : '') + '" data-proj="' + pr.tierIdx + '">' + pr.label + '</button>';
           }).join('') +
           '</div></div>';
       }
 
-      // Optional Item-to-Load Helper (Junk Removal mode)
       if (cfg.itemHelper && cfg.itemHelper.length) {
         var totalUnits = 0;
         cfg.itemHelper.forEach(function (it) { totalUnits += (state.items[it.id] || 0) * it.units; });
@@ -202,15 +304,20 @@
           '</div></div>';
       }
 
-      // Main Size / Load Selector + Live Visualizer
-      var vizSvg = cfg.mode === 'dumpster'
-        ? renderDumpsterSVG(tier.yards, cfg.maxYards || 40, accent, tier.dims)
-        : renderTruckSVG(tier.fill || 0.5, accent, tier.vizLabel || (Math.round((tier.fill || 0.5) * 100) + '% of truck'));
+      var vizSvg;
+      if (cfg.mode === 'dumpster') {
+        vizSvg = renderDumpsterSVG(tier.yards, cfg.maxYards || 40, accent, tier.dims);
+      } else if (cfg.mode === 'service') {
+        vizSvg = renderServiceSVG(cfg.serviceKind || 'wash', accent, tier.shortName, tier.dims || tier.sub);
+      } else {
+        vizSvg = renderTruckSVG(tier.fill || 0.5, accent, tier.vizLabel || (Math.round((tier.fill || 0.5) * 100) + '% of truck'));
+      }
 
       var vizTags = (tier.tags || []).map(function (t) { return '<span class="qc-tag">' + t + '</span>'; }).join('');
+      var defaultHeading = cfg.mode === 'dumpster' ? 'Choose Dumpster Size' : (cfg.mode === 'service' ? 'Choose Service Package' : 'Choose Load Size');
 
       leftHtml += '<div class="qc-step">' +
-        '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.tierHeading || (cfg.mode === 'dumpster' ? 'Choose Dumpster Size' : 'Choose Load Size')) + '</div></div>' +
+        '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.tierHeading || defaultHeading) + '</div></div>' +
         '<div class="qc-viz">' +
         '  <div>' + vizSvg + '</div>' +
         '  <div class="qc-viz-meta"><h4>' + tier.name + '</h4><p>' + (tier.desc || '') + '</p><div class="qc-viz-tags">' + vizTags + '</div></div>' +
@@ -218,8 +325,13 @@
         '<div class="qc-options">' +
         tiers.map(function (t, i) {
           var pDisp;
-          if (cfg.mode === 'dumpster' && cfg.durations && cfg.durations[state.durationIdx] && cfg.durations[state.durationIdx].priceKey && t[cfg.durations[state.durationIdx].priceKey] != null) {
-            pDisp = fmt(t[cfg.durations[state.durationIdx].priceKey]);
+          if (t.unitCalc) {
+            var u = t.unitCalc;
+            var rl = u.unitRateLow != null ? u.unitRateLow : u.unitRate;
+            var rh = u.unitRateHigh != null ? u.unitRateHigh : u.unitRate;
+            pDisp = (rl === rh ? fmt(rl) : fmt(rl) + '–' + fmt(rh)) + '/' + u.unitSingular;
+          } else if (cfg.mode === 'dumpster' && cfg.durations && cfg.durations[state.durationIdx] && cfg.durations[state.durationIdx].priceKey && t[cfg.durations[state.durationIdx].priceKey] != null) {
+            pDisp = fmt(t[cfg.durations[state.durationIdx].priceKey]) + (t.plus ? '+' : '');
           } else if (t.priceLow != null && t.priceHigh != null && t.priceLow !== t.priceHigh) {
             pDisp = fmt(t.priceLow) + '–' + fmt(t.priceHigh) + (t.plus ? '+' : '');
           } else {
@@ -234,7 +346,20 @@
         }).join('') +
         '</div></div>';
 
-      // Rental Duration & Overages (Dumpster mode)
+      // Dynamic Unit Slider for hourly / per-pane / per-sqft tiers
+      if (tier.unitCalc) {
+        var uc = tier.unitCalc;
+        var qty = getUnitQty(tier, state.tierIdx);
+        var qtyFmt = (qty % 1 === 0 ? qty : qty.toFixed(1)) + ' ' + uc.unit;
+        leftHtml += '<div class="qc-step">' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + uc.label + '</div>' +
+          (uc.minCharge ? '<span class="qc-hint">Minimum charge: ' + fmt(uc.minCharge) + '</span>' : '') +
+          '</div>' +
+          '<div class="qc-slider-row"><div class="qc-slider-top"><span>' + (uc.sliderHint || 'Adjust quantity') + '</span><span><strong>' + qtyFmt + '</strong></span></div>' +
+          '<input type="range" min="' + uc.min + '" max="' + uc.max + '" step="' + (uc.step || 1) + '" value="' + qty + '" data-unit-slider="1"/></div>' +
+          '</div>';
+      }
+
       if (cfg.mode === 'dumpster' && (cfg.durations || cfg.extraDayRate || cfg.overweightRate || cfg.extraMileRate)) {
         leftHtml += '<div class="qc-step">' +
           '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Rental Period &amp; Extras</div></div>';
@@ -254,29 +379,39 @@
             '<input type="range" min="0" max="4" step="0.5" value="' + state.extraTons + '" data-slider="extraTons"/></div>';
         }
         if (cfg.extraMileRate) {
-          leftHtml += '<div class="qc-slider-row"><div class="qc-slider-top"><span>Delivery distance beyond ' + (cfg.includedMiles || 25) + ' miles (' + fmt(cfg.extraMileRate) + '/mi)</span><span>' + (state.extraMiles ? '+' + state.extraMiles + ' mi (+' + fmt(state.extraMiles * cfg.extraMileRate) + ')' : 'Within standard zone') + '</span></div>' +
-            '<input type="range" min="0" max="30" step="1" value="' + state.extraMiles + '" data-slider="extraMiles"/></div>';
+          leftHtml += '<div class="qc-slider-row"><div class="qc-slider-top"><span>Distance beyond ' + (cfg.includedMiles || 25) + ' mi service radius (' + fmt(cfg.extraMileRate) + '/mi)</span><span>' + (state.extraMiles ? '+' + state.extraMiles + ' mi (+' + fmt(state.extraMiles * cfg.extraMileRate) + ')' : 'Within free radius') + '</span></div>' +
+            '<input type="range" min="0" max="30" step="5" value="' + state.extraMiles + '" data-slider="extraMiles"/></div>';
         }
         leftHtml += '</div>';
       }
 
-      // Special Add-ons
       if (cfg.addons && cfg.addons.length) {
         leftHtml += '<div class="qc-step">' +
-          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Special Items &amp; Disposal Fees</div><span class="qc-hint">Per published rate sheet</span></div>' +
+          '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>' + (cfg.addonsHeading || 'Special Items &amp; Add-Ons') + '</div><span class="qc-hint">Optional surcharges</span></div>' +
           '<div class="qc-addons">' +
           cfg.addons.map(function (a) {
             var q = state.addons[a.id] || 0;
-            var pTxt = a.priceLow != null && a.priceHigh != null ? fmt(a.priceLow) + '–' + fmt(a.priceHigh) : fmt(a.price);
+            if (a.price == null && a.priceLow == null) {
+              return '<div class="qc-addon-row">' +
+                '<div class="qc-addon-info"><strong>' + a.name + '</strong><span>Quoted on-site' + (a.note ? ' · ' + a.note : '') + '</span></div>' +
+                '<button type="button" class="qc-pill' + (q ? ' active' : '') + '" data-addon-toggle="' + a.id + '">' + (q ? 'Added' : '+ Request') + '</button>' +
+                '</div>';
+            }
+            var pTxt;
+            if (a.priceLow != null && a.priceHigh != null && a.priceLow !== a.priceHigh) {
+              pTxt = fmt(a.priceLow) + '–' + fmt(a.priceHigh);
+            } else {
+              pTxt = fmt(a.price != null ? a.price : a.priceLow);
+            }
+            var unitSuffix = a.perHour ? '/hr each' : ' each';
             return '<div class="qc-addon-row">' +
-              '<div class="qc-addon-info"><strong>' + a.name + '</strong><span>' + pTxt + ' each' + (a.note ? ' · ' + a.note : '') + '</span></div>' +
+              '<div class="qc-addon-info"><strong>' + a.name + '</strong><span>' + pTxt + unitSuffix + (a.note ? ' · ' + a.note : '') + '</span></div>' +
               '<div class="qc-mini-ctrl"><button type="button" data-addon-dec="' + a.id + '">−</button><span>' + q + '</span><button type="button" data-addon-inc="' + a.id + '">+</button></div>' +
               '</div>';
           }).join('') +
           '</div></div>';
       }
 
-      // Optional Payment / Curbside controls (e.g. Junk Holler)
       if ((cfg.paymentOptions && cfg.paymentOptions.length) || cfg.curbsideToggle) {
         leftHtml += '<div class="qc-step">' +
           '<div class="qc-step-head"><div class="qc-step-label"><span class="qc-step-num">' + (stepNum++) + '</span>Pickup &amp; Payment Options</div></div>';
@@ -296,7 +431,6 @@
         leftHtml += '</div>';
       }
 
-      // Summary Column
       var totalStr = calc.low === calc.high
         ? fmt(calc.low) + (calc.hasPlus ? '+' : '')
         : fmt(calc.low) + ' – ' + fmt(calc.high) + (calc.hasPlus ? '+' : '');
@@ -403,6 +537,13 @@
           render();
         };
       });
+      root.querySelectorAll('[data-addon-toggle]').forEach(function (el) {
+        el.onclick = function () {
+          var id = el.getAttribute('data-addon-toggle');
+          state.addons[id] = state.addons[id] ? 0 : 1;
+          render();
+        };
+      });
       root.querySelectorAll('[data-item-inc]').forEach(function (el) {
         el.onclick = function () {
           var id = el.getAttribute('data-item-inc');
@@ -431,6 +572,14 @@
           render();
         };
       });
+      var us = root.querySelector('[data-unit-slider]');
+      if (us) {
+        us.oninput = function () {
+          var key = state.trackIdx + ':' + state.tierIdx;
+          state.unitQty[key] = parseFloat(us.value);
+          render();
+        };
+      }
       var copyBtn = document.getElementById('qc-copy-btn');
       if (copyBtn) {
         copyBtn.onclick = function () {

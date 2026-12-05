@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Dotterer Disposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #5899e2;
+      --qc-accent-hover: #4980bd;
+      --qc-accent-soft: rgba(88, 153, 226, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Dotterer Disposal</strong> using publicly posted rates from
+    <a href="https://dottererdisposal.com/dumpster-rental/" target="_blank" rel="noopener noreferrer">dottererdisposal.com</a>. Not affiliated with Dotterer Disposal.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Dotterer Disposal: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://dottererdisposal.com/dumpster-rental/" target="_blank" rel="noopener noreferrer">https://dottererdisposal.com/dumpster-rental/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Dotterer Disposal",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Dotterer Disposal · Birdsboro, PA",
+  "phoneDisplay": "(484) 374-3157",
+  "phoneClean": "+14843743157",
+  "enableSms": true,
+  "sourceUrl": "https://dottererdisposal.com/dumpster-rental/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "10 Cubic Yard Dumpster",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 450,
+      "price14": 450,
+      "plus": false,
+      "fill": 0.33,
+      "dims": "12'x8'x3'",
+      "sub": "1 ton (2,000 lbs) incl. · up to 14 days",
+      "desc": "Around three 8'-bed pickup truck loads; driveway protection & back door included"
+    },
+    {
+      "name": "15 Cubic Yard Dumpster",
+      "shortName": "15-Yard",
+      "yards": 15,
+      "price": 500,
+      "price14": 500,
+      "plus": false,
+      "fill": 0.66,
+      "dims": "14'x8'x4'",
+      "sub": "2 tons (4,000 lbs) incl. · up to 14 days",
+      "desc": "Around four and a half 8'-bed pickup truck loads; driveway protection & back door included"
+    },
+    {
+      "name": "20 Cubic Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 575,
+      "price14": 575,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "14'x8'x5'",
+      "sub": "3 tons (6,000 lbs) incl. · up to 14 days",
+      "desc": "Around six 8'-bed pickup truck loads; driveway protection & back door included",
+      "popular": true
+    }
+  ],
+  "addons": [
+    {
+      "id": "out-of-area",
+      "name": "Out-of-Service-Area Delivery",
+      "price": null,
+      "priceLow": 50,
+      "priceHigh": 175,
+      "note": "$50 to $175 if out of service area"
+    },
+    {
+      "id": "non-acceptable",
+      "name": "Non-Acceptable Item Fee",
+      "price": 250,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Prohibited items (tires, freon, electronics, paint, batteries, propane)"
+    },
+    {
+      "id": "inaccessible",
+      "name": "Inaccessible / Overloaded Container Fee",
+      "price": 200,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "If container cannot be accessed due to blockage, ice, or overloading"
+    }
+  ],
+  "disclaimerNote": "Up to 14-day rental with free delivery, free removal, asphalt driveway protection, and no fuel surcharge. $10/day after 14 days; $115/ton prorated overage (5-ton max hauling capacity).",
+  "maxYards": 20,
+  "defaultDurationLabel": "14-day rental",
+  "durations": [
+    {
+      "label": "14-day rental",
+      "priceKey": "price"
+    },
+    {
+      "label": "14-Day Rental",
+      "priceKey": "price14"
+    }
+  ],
+  "extraDayRate": 10,
+  "overweightRate": 115,
+  "projects": [
+    {
+      "label": "Garage / Single Room",
+      "tierIdx": 0
+    },
+    {
+      "label": "Kitchen / Bath Remodel",
+      "tierIdx": 1
+    },
+    {
+      "label": "Whole-Home / Roofing",
+      "tierIdx": 2
+    }
+  ]
+});
+  </script>
+</body>
+</html>

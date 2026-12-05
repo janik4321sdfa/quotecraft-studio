@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Junk Master Denver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #c5260e;
+      --qc-accent-hover: #a51f0b;
+      --qc-accent-soft: rgba(197, 38, 14, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Junk Master Denver</strong> using publicly posted rates from
+    <a href="https://junkmasterdenver.com/services/junk-removal-pricing-faqs/" target="_blank" rel="noopener noreferrer">junkmasterdenver.com</a>. Not affiliated with Junk Master Denver.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Junk Master Denver: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://junkmasterdenver.com/services/junk-removal-pricing-faqs/" target="_blank" rel="noopener noreferrer">https://junkmasterdenver.com/services/junk-removal-pricing-faqs/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Junk Master Denver",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Junk Master Denver · Commerce City / Denver, CO",
+  "phoneDisplay": "(720) 999-0466",
+  "phoneClean": "+17209990466",
+  "enableSms": true,
+  "sourceUrl": "https://junkmasterdenver.com/services/junk-removal-pricing-faqs/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Minimum Charge",
+      "shortName": "Min. Charge",
+      "price": 85,
+      "plus": false,
+      "fill": 0.08,
+      "dims": "12'x7'x5' truck",
+      "sub": "Single/small pickup",
+      "desc": "Minimum load charge; includes loading and work-area cleanup",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/8 Load",
+      "shortName": "1/8 Load",
+      "price": 150,
+      "plus": false,
+      "fill": 0.125,
+      "dims": "12'x7'x5' truck",
+      "sub": "~0.5 pickup truck",
+      "desc": "1/8 of a 15-cubic-yard truck",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/4 Load",
+      "shortName": "1/4 Load",
+      "price": 250,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "12'x7'x5' truck",
+      "sub": "~1 pickup truck",
+      "desc": "1/4 of a 15-cubic-yard truck",
+      "maxUnits": 7,
+      "popular": true
+    },
+    {
+      "name": "1/3 Load",
+      "shortName": "1/3 Load",
+      "price": 300,
+      "plus": false,
+      "fill": 0.33,
+      "dims": "12'x7'x5' truck",
+      "sub": "5 cu yd",
+      "desc": "1/3 of a 15-cubic-yard truck",
+      "maxUnits": 10
+    },
+    {
+      "name": "1/2 Load",
+      "shortName": "1/2 Load",
+      "price": 350,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "12'x7'x5' truck",
+      "sub": "~2 pickup trucks",
+      "desc": "1/2 of a 15-cubic-yard truck",
+      "maxUnits": 14
+    },
+    {
+      "name": "2/3 Load",
+      "shortName": "2/3 Load",
+      "price": 400,
+      "plus": false,
+      "fill": 0.67,
+      "dims": "12'x7'x5' truck",
+      "sub": "10 cu yd",
+      "desc": "2/3 of a 15-cubic-yard truck",
+      "maxUnits": 18
+    },
+    {
+      "name": "3/4 Load",
+      "shortName": "3/4 Load",
+      "price": 450,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "12'x7'x5' truck",
+      "sub": "~3 pickup trucks",
+      "desc": "3/4 of a 15-cubic-yard truck",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Load",
+      "shortName": "Full Load",
+      "price": 550,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "12'x7'x5'",
+      "sub": "4 pickup trucks (15 yd³)",
+      "desc": "Full 15-cubic-yard truck load (4 regular pickup trucks)",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [
+    {
+      "id": "flat_tv",
+      "name": "Flat Screen TV (LED/LCD/Plasma)",
+      "price": null,
+      "priceLow": 20,
+      "priceHigh": 50,
+      "note": "Local municipality recycling fee, based on size"
+    },
+    {
+      "id": "crt_tv",
+      "name": "Box CRT TV",
+      "price": null,
+      "priceLow": 25,
+      "priceHigh": 50,
+      "note": "Local municipality recycling fee, based on size"
+    },
+    {
+      "id": "dlp_tv",
+      "name": "DLP TV",
+      "price": null,
+      "priceLow": 30,
+      "priceHigh": 50,
+      "note": "Local municipality recycling fee, based on size"
+    },
+    {
+      "id": "rear_proj_tv",
+      "name": "Rear Projection TV",
+      "price": null,
+      "priceLow": 50,
+      "priceHigh": 75,
+      "note": "Local municipality recycling fee, based on size"
+    },
+    {
+      "id": "console_tv",
+      "name": "Old Console TV",
+      "price": null,
+      "priceLow": 50,
+      "priceHigh": 70,
+      "note": "With built-in record players"
+    },
+    {
+      "id": "crt_monitor",
+      "name": "Box Computer Monitor",
+      "price": 20,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Municipality recycling fee"
+    },
+    {
+      "id": "flat_monitor",
+      "name": "Flat Thin Computer Monitor",
+      "price": 10,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Municipality recycling fee"
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "price": 10,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Municipality recycling fee"
+    }
+  ],
+  "disclaimerNote": "All-inclusive load rates cover labor, dump fees, and work-area cleanup on 15 cu yd (12'x7'x5') trucks. Local government recycling fees apply to TVs and computers.",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

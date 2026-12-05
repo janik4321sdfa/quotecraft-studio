@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Javi&#x27;s Dumpster Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #f26a1b;
+      --qc-accent-hover: #cb5916;
+      --qc-accent-soft: rgba(242, 106, 27, 0.1);
+      --qc-header-bg: #151821;
+    }
+  </style>
+</head>
+<body class="qc-dark">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Javi&#x27;s Dumpster Services</strong> using publicly posted rates from
+    <a href="https://www.javisdumpsterservice.com/pricing" target="_blank" rel="noopener noreferrer">javisdumpsterservice.com</a>. Not affiliated with Javi&#x27;s Dumpster Services.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Javi&#x27;s Dumpster Services: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://www.javisdumpsterservice.com/pricing" target="_blank" rel="noopener noreferrer">https://www.javisdumpsterservice.com/pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Javi's Dumpster Services",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Javi's Dumpster Services · Orlando, FL",
+  "phoneDisplay": "(407) 860-8640",
+  "phoneClean": "+14078608640",
+  "enableSms": true,
+  "sourceUrl": "https://www.javisdumpsterservice.com/pricing",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "10 Yard Dumpster",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 385,
+      "price14": null,
+      "plus": false,
+      "fill": 0.2,
+      "dims": "13'x8'x3.5'",
+      "sub": "1 ton incl. · 7 days (clean concrete flat: $450)",
+      "desc": "Concrete, dirt, tile, roofing, garage or one-room cleanout"
+    },
+    {
+      "name": "15 Yard Dumpster",
+      "shortName": "15-Yard",
+      "yards": 15,
+      "price": 475,
+      "price14": null,
+      "plus": false,
+      "fill": 0.4,
+      "dims": "15'x8'x4.5'",
+      "sub": "1.75 tons incl. · 7 days (clean concrete flat: $550)",
+      "desc": "Kitchen or bath remodel, flooring tear-out, small apartment cleanout"
+    },
+    {
+      "name": "20 Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 495,
+      "price14": null,
+      "plus": false,
+      "fill": 0.6,
+      "dims": "16'x8'x5'",
+      "sub": "2 tons incl. · 7 days (clean concrete flat: $650)",
+      "desc": "Most popular. Whole-house cleanout, roof replacement, multi-room remodel",
+      "popular": true
+    },
+    {
+      "name": "30 Yard Dumpster",
+      "shortName": "30-Yard",
+      "yards": 30,
+      "price": 650,
+      "price14": null,
+      "plus": false,
+      "fill": 0.8,
+      "dims": "16'x8'x6'",
+      "sub": "3 tons incl. · 7 days",
+      "desc": "Estate cleanout, new construction, commercial build-out"
+    },
+    {
+      "name": "40 Yard Dumpster",
+      "shortName": "40-Yard",
+      "yards": 40,
+      "price": 800,
+      "price14": null,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "22'x8'x8'",
+      "sub": "4 tons incl. · 7 days",
+      "desc": "Commercial demo, large renovations, bulky light material"
+    }
+  ],
+  "addons": [
+    {
+      "id": "overfill-level",
+      "name": "Above Level Marker Fee",
+      "price": 150,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Fill to level only"
+    },
+    {
+      "id": "blocked-container",
+      "name": "Blocked Container Trip Charge",
+      "price": 150,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "If truck cannot reach box at pickup"
+    },
+    {
+      "id": "beyond-area-fuel",
+      "name": "Extended-Area Fuel Surcharge",
+      "price": null,
+      "priceLow": 200,
+      "priceHigh": 250,
+      "note": "Jobs beyond 30–40 miles of Orlando (Davenport to DeLand)"
+    }
+  ],
+  "disclaimerNote": "Includes delivery, pickup, and 7 days (30 days max). Extra days $30/day; extra tonnage $86/ton. Same-day delivery if ordered by 2pm; card on file only.",
+  "maxYards": 40,
+  "defaultDurationLabel": "7-day rental",
+  "extraDayRate": 30,
+  "overweightRate": 86,
+  "projects": [
+    {
+      "label": "Garage / Single Room",
+      "tierIdx": 0
+    },
+    {
+      "label": "Kitchen / Bath Remodel",
+      "tierIdx": 1
+    },
+    {
+      "label": "Whole-Home / Roofing",
+      "tierIdx": 2
+    },
+    {
+      "label": "Large Build / Commercial",
+      "tierIdx": 3
+    },
+    {
+      "label": "Demolition / Heavy Site",
+      "tierIdx": 4
+    }
+  ]
+});
+  </script>
+</body>
+</html>

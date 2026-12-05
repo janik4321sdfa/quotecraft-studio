@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Roll-Off Dumpster Estimator — Concept Prototype for Ghost Dumpsters 570</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #2B6CB0;
+      --qc-accent-hover: #245a93;
+      --qc-accent-soft: rgba(43, 108, 176, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Ghost Dumpsters 570</strong> using publicly posted rates from
+    <a href="https://getagreendumpster.com/dumpster-rental-prices/" target="_blank" rel="noopener noreferrer">getagreendumpster.com</a>. Not affiliated with Ghost Dumpsters 570.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Ghost Dumpsters 570: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://getagreendumpster.com/dumpster-rental-prices/" target="_blank" rel="noopener noreferrer">https://getagreendumpster.com/dumpster-rental-prices/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "dumpster",
+  "companyName": "Ghost Dumpsters 570",
+  "title": "Instant Roll-Off Dumpster Estimator",
+  "subtitle": "Concept prototype for Ghost Dumpsters 570 · Waymart, PA",
+  "phoneDisplay": "(570) 576-7100",
+  "phoneClean": "+15705767100",
+  "enableSms": true,
+  "sourceUrl": "https://getagreendumpster.com/dumpster-rental-prices/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "10 Yard Dumpster",
+      "shortName": "10-Yard",
+      "yards": 10,
+      "price": 429,
+      "price14": null,
+      "plus": false,
+      "fill": 0.33,
+      "sub": "Up to 1 ton incl. · 7-day rental",
+      "desc": "Easy driveway placement with local delivery in Northeast PA"
+    },
+    {
+      "name": "15 Yard Dumpster",
+      "shortName": "15-Yard",
+      "yards": 15,
+      "price": 479,
+      "price14": null,
+      "plus": false,
+      "fill": 0.66,
+      "sub": "Up to 1 ton incl. · 7-day rental",
+      "desc": "Roll-off for easy loading with same-day or next-day delivery"
+    },
+    {
+      "name": "20 Yard Dumpster",
+      "shortName": "20-Yard",
+      "yards": 20,
+      "price": 579,
+      "price14": null,
+      "plus": false,
+      "fill": 1.0,
+      "sub": "Up to 2 tons incl. · 7-day rental",
+      "desc": "Commercial or estate cleanouts with on-time pick-up and haul-away",
+      "popular": true
+    }
+  ],
+  "addons": [],
+  "disclaimerNote": "Transparent flat rates include local delivery in NEPA and a 7-day rental period with no hidden surcharges. Custom quotes available for multi-dumpster commercial jobs.",
+  "maxYards": 20,
+  "defaultDurationLabel": "7-day rental",
+  "projects": [
+    {
+      "label": "Garage / Single Room",
+      "tierIdx": 0
+    },
+    {
+      "label": "Kitchen / Bath Remodel",
+      "tierIdx": 1
+    },
+    {
+      "label": "Whole-Home / Roofing",
+      "tierIdx": 2
+    }
+  ]
+});
+  </script>
+</body>
+</html>

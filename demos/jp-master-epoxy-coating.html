@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Garage Floor Coating Estimator — Concept Prototype for JP Master Epoxy Coating</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #046bd2;
+      --qc-accent-hover: #0359b0;
+      --qc-accent-soft: rgba(4, 107, 210, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>JP Master Epoxy Coating</strong> using publicly posted rates from
+    <a href="https://jpmasterepoxycoating.com/epoxy-garage-floor-cost-houston/" target="_blank" rel="noopener noreferrer">jpmasterepoxycoating.com</a>. Not affiliated with JP Master Epoxy Coating.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of JP Master Epoxy Coating: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://jpmasterepoxycoating.com/epoxy-garage-floor-cost-houston/" target="_blank" rel="noopener noreferrer">https://jpmasterepoxycoating.com/epoxy-garage-floor-cost-houston/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "JP Master Epoxy Coating",
+  "title": "Instant Garage Floor Coating Estimator",
+  "subtitle": "Concept prototype for JP Master Epoxy Coating · Houston, TX",
+  "phoneDisplay": "(832) 719-0919",
+  "phoneClean": "+18327190919",
+  "enableSms": true,
+  "sourceUrl": "https://jpmasterepoxycoating.com/epoxy-garage-floor-cost-houston/",
+  "defaultTierIdx": 1,
+  "tiers": [
+    {
+      "name": "1-Car Garage — Solid Color Epoxy",
+      "shortName": "1-Car Solid",
+      "price": 1100,
+      "priceLow": 700,
+      "priceHigh": 1500,
+      "plus": false,
+      "fill": 0.2,
+      "dims": "1-car garage",
+      "sub": "$700–$1,500",
+      "desc": "Entry-level solid color epoxy coating for a standard 1-car garage."
+    },
+    {
+      "name": "1-Car Garage — Flake System",
+      "shortName": "1-Car Flake",
+      "price": 1600,
+      "priceLow": 1000,
+      "priceHigh": 2200,
+      "plus": false,
+      "fill": 0.3,
+      "dims": "1-car garage",
+      "sub": "$1,000–$2,200",
+      "desc": "Decorative flake broadcast epoxy system for a 1-car garage.",
+      "popular": true
+    },
+    {
+      "name": "1-Car Garage — Polyaspartic Flake",
+      "shortName": "1-Car Polyaspartic",
+      "price": 2200,
+      "priceLow": 1400,
+      "priceHigh": 3000,
+      "plus": false,
+      "fill": 0.4,
+      "dims": "1-car garage",
+      "sub": "$1,400–$3,000",
+      "desc": "UV-stable polyaspartic flake system built for Houston heat and humidity."
+    },
+    {
+      "name": "2-Car Garage — Solid Color Epoxy",
+      "shortName": "2-Car Solid",
+      "price": 2100,
+      "priceLow": 1400,
+      "priceHigh": 2800,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "2-car garage",
+      "sub": "$1,400–$2,800",
+      "desc": "Solid color epoxy system for a standard 2-car garage."
+    },
+    {
+      "name": "2-Car Garage — Flake System",
+      "shortName": "2-Car Flake",
+      "price": 3100,
+      "priceLow": 2000,
+      "priceHigh": 4200,
+      "plus": false,
+      "fill": 0.65,
+      "dims": "2-car garage",
+      "sub": "$2,000–$4,200",
+      "desc": "Full decorative chip flake system for a 2-car garage."
+    },
+    {
+      "name": "2-Car Garage — Polyaspartic Flake",
+      "shortName": "2-Car Polyaspartic",
+      "price": 4150,
+      "priceLow": 2800,
+      "priceHigh": 5500,
+      "plus": false,
+      "fill": 0.78,
+      "dims": "2-car garage",
+      "sub": "$2,800–$5,500",
+      "desc": "Flake base with UV-stable polyaspartic topcoat for a 2-car garage."
+    },
+    {
+      "name": "3-Car Garage — Solid Color Epoxy",
+      "shortName": "3-Car Solid",
+      "price": 3100,
+      "priceLow": 2000,
+      "priceHigh": 4200,
+      "plus": false,
+      "fill": 0.85,
+      "dims": "3-car garage",
+      "sub": "$2,000–$4,200",
+      "desc": "Solid color epoxy coating for a 3-car garage."
+    },
+    {
+      "name": "3-Car Garage — Flake System",
+      "shortName": "3-Car Flake",
+      "price": 4750,
+      "priceLow": 3200,
+      "priceHigh": 6300,
+      "plus": false,
+      "fill": 0.92,
+      "dims": "3-car garage",
+      "sub": "$3,200–$6,300",
+      "desc": "Decorative flake broadcast system for a 3-car garage."
+    },
+    {
+      "name": "3-Car Garage — Polyaspartic Flake",
+      "shortName": "3-Car Polyaspartic",
+      "price": 6350,
+      "priceLow": 4200,
+      "priceHigh": 8500,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "3-car garage",
+      "sub": "$4,200–$8,500",
+      "desc": "Full polyaspartic flake system for a 3-car garage."
+    }
+  ],
+  "addons": [
+    {
+      "id": "crack_repair",
+      "name": "Crack Repair & Concrete Restoration",
+      "price": null,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Quoted after slab inspection"
+    },
+    {
+      "id": "moisture_mitigation",
+      "name": "Moisture Vapor Mitigation",
+      "price": null,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Recommended for Houston clay soil slabs"
+    }
+  ],
+  "disclaimerNote": "Ranges reflect straightforward Houston installations with normal slab conditions. Final quote depends on exact square footage, coating system, crack repair, and moisture testing.",
+  "serviceKind": "epoxy",
+  "tierHeading": "Choose Garage Size & Coating System",
+  "addonsHeading": "Surface Prep & Slab Add-Ons"
+});
+  </script>
+</body>
+</html>

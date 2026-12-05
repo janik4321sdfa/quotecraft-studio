@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Garage Floor Coating Estimator — Concept Prototype for Superior Epoxy Floors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #0693e3;
+      --qc-accent-hover: #057bbe;
+      --qc-accent-soft: rgba(6, 147, 227, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Superior Epoxy Floors</strong> using publicly posted rates from
+    <a href="https://superiorepoxyflooring.com/epoxy-sale/" target="_blank" rel="noopener noreferrer">superiorepoxyflooring.com</a>. Not affiliated with Superior Epoxy Floors.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Superior Epoxy Floors: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://superiorepoxyflooring.com/epoxy-sale/" target="_blank" rel="noopener noreferrer">https://superiorepoxyflooring.com/epoxy-sale/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "Superior Epoxy Floors",
+  "title": "Instant Garage Floor Coating Estimator",
+  "subtitle": "Concept prototype for Superior Epoxy Floors · Phoenix, AZ",
+  "phoneDisplay": "(480) 620-8871",
+  "phoneClean": "+14806208871",
+  "enableSms": true,
+  "sourceUrl": "https://superiorepoxyflooring.com/epoxy-sale/",
+  "defaultTierIdx": 1,
+  "tiers": [
+    {
+      "name": "2-Car Garage Sale Package (Medium Broadcast Flake)",
+      "shortName": "2-Car Garage",
+      "price": 1399,
+      "priceLow": 1399,
+      "priceHigh": 1399,
+      "plus": false,
+      "fill": 0.4,
+      "dims": "300–499 sq ft",
+      "sub": "300–499 sq ft · 4-yr warranty",
+      "desc": "Diamond-grind prep, high-solid epoxy basecoat, medium broadcast decorative flake, and UV-stable polyaspartic topcoat."
+    },
+    {
+      "name": "3-Car Garage Sale Package (Medium Broadcast Flake)",
+      "shortName": "3-Car Garage",
+      "price": 1799,
+      "priceLow": 1799,
+      "priceHigh": 1799,
+      "plus": false,
+      "fill": 0.65,
+      "dims": "500–699 sq ft",
+      "sub": "500–699 sq ft · 4-yr warranty",
+      "desc": "Diamond-grind prep, high-solid epoxy basecoat, decorative flake, and polyaspartic clear coat.",
+      "popular": true
+    },
+    {
+      "name": "Large Garage Sale Package (Medium Broadcast Flake)",
+      "shortName": "Large Garage",
+      "price": 2799,
+      "priceLow": 2799,
+      "priceHigh": 2799,
+      "plus": false,
+      "fill": 0.85,
+      "dims": "700–900 sq ft",
+      "sub": "700–900 sq ft · 4-yr warranty",
+      "desc": "Diamond-grind prep, epoxy basecoat, decorative flake, and polyaspartic clear coat for oversized garages."
+    },
+    {
+      "name": "Metallic Epoxy Floor System",
+      "shortName": "Metallic Epoxy",
+      "price": 12,
+      "priceLow": 12,
+      "priceHigh": 12,
+      "plus": true,
+      "fill": 1.0,
+      "dims": "Starting at $12/sq ft",
+      "sub": "$12+/sq ft · 12-yr warranty",
+      "desc": "Custom marble-look metallic epoxy finish for garages, showrooms, and interior floors.",
+      "unitCalc": {
+        "label": "Floor Area (Square Feet)",
+        "sliderHint": "Slide to approximate garage / floor sq ft",
+        "unit": "sq ft",
+        "unitSingular": "sq ft",
+        "unitRate": 12,
+        "min": 250,
+        "max": 1200,
+        "step": 50,
+        "defaultVal": 450,
+        "plus": true
+      }
+    }
+  ],
+  "addons": [],
+  "disclaimerNote": "Sale packages include diamond-grind prep, ResinTek epoxy basecoat, decorative flake, polyaspartic topcoat, and 4-year warranty (Premium Full Broadcast carries 20-yr warranty; Metallic 12-yr). 4 interest-free payments with $0 down available.",
+  "serviceKind": "epoxy",
+  "tierHeading": "Choose Garage Size & Coating System",
+  "addonsHeading": "Surface Prep & Slab Add-Ons"
+});
+  </script>
+</body>
+</html>

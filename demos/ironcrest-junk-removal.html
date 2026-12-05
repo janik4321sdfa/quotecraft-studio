@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for IronCrest Junk Removal LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #517302;
+      --qc-accent-hover: #446001;
+      --qc-accent-soft: rgba(81, 115, 2, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>IronCrest Junk Removal LLC</strong> using publicly posted rates from
+    <a href="https://ironcrestjunkremoval.net/" target="_blank" rel="noopener noreferrer">ironcrestjunkremoval.net</a>. Not affiliated with IronCrest Junk Removal LLC.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of IronCrest Junk Removal LLC: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://ironcrestjunkremoval.net/" target="_blank" rel="noopener noreferrer">https://ironcrestjunkremoval.net/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "IronCrest Junk Removal LLC",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for IronCrest Junk Removal LLC · Hillsboro / Portland Metro, OR",
+  "phoneDisplay": "(971) 464-1719",
+  "phoneClean": "+19714641719",
+  "enableSms": true,
+  "sourceUrl": "https://ironcrestjunkremoval.net/",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Minimum Pickup",
+      "shortName": "Minimum",
+      "price": 110,
+      "plus": false,
+      "fill": 0.08,
+      "dims": "6'x12' dump trailer",
+      "sub": "Small pickup",
+      "desc": "Minimum pickup in 6x12 dump trailer",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/8 Load",
+      "shortName": "1/8 Load",
+      "priceLow": 140,
+      "priceHigh": 180,
+      "plus": false,
+      "fill": 0.125,
+      "dims": "6'x12' dump trailer",
+      "sub": "1/8 trailer",
+      "desc": "1/8 load of a 6x12 dump trailer",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/4 Load",
+      "shortName": "1/4 Load",
+      "priceLow": 200,
+      "priceHigh": 280,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "6'x12' dump trailer",
+      "sub": "1/4 trailer",
+      "desc": "1/4 load of a 6x12 dump trailer",
+      "maxUnits": 7,
+      "popular": true
+    },
+    {
+      "name": "1/2 Load",
+      "shortName": "1/2 Load",
+      "priceLow": 320,
+      "priceHigh": 420,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "6'x12' dump trailer",
+      "sub": "1/2 trailer",
+      "desc": "1/2 load of a 6x12 dump trailer",
+      "maxUnits": 14
+    },
+    {
+      "name": "3/4 Load",
+      "shortName": "3/4 Load",
+      "priceLow": 450,
+      "priceHigh": 580,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "6'x12' dump trailer",
+      "sub": "3/4 trailer",
+      "desc": "3/4 load of a 6x12 dump trailer",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Load",
+      "shortName": "Full Load",
+      "priceLow": 600,
+      "priceHigh": 750,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "6'x12' dump trailer",
+      "sub": "Full 6x12 trailer",
+      "desc": "Full load of a 6x12 dump trailer",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [
+    {
+      "id": "mattress",
+      "name": "Mattress",
+      "price": 75,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "$75/each"
+    },
+    {
+      "id": "appliance",
+      "name": "Appliance",
+      "price": 125,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "$125/each"
+    },
+    {
+      "id": "tire",
+      "name": "Tire",
+      "price": null,
+      "priceLow": 15,
+      "priceHigh": 25,
+      "note": "+$15–$25 each"
+    }
+  ],
+  "disclaimerNote": "Based on 6x12 dump trailer space; labor and disposal fees are reviewed and confirmed before work begins. Dirt/concrete custom priced; stairs or long carries may apply.",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

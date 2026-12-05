@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Grab My Junk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #ff6201;
+      --qc-accent-hover: #d65200;
+      --qc-accent-soft: rgba(255, 98, 1, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Grab My Junk</strong> using publicly posted rates from
+    <a href="https://grabmyjunk.org/pricing" target="_blank" rel="noopener noreferrer">grabmyjunk.org</a>. Not affiliated with Grab My Junk.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Grab My Junk: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://grabmyjunk.org/pricing" target="_blank" rel="noopener noreferrer">https://grabmyjunk.org/pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Grab My Junk",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Grab My Junk · North Metro Atlanta, GA",
+  "phoneDisplay": "(470) 205-9321",
+  "phoneClean": "+14702059321",
+  "enableSms": true,
+  "sourceUrl": "https://grabmyjunk.org/pricing",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Minimum Pickup (Single Item)",
+      "shortName": "Single Item",
+      "price": 120,
+      "priceLow": 120,
+      "priceHigh": 120,
+      "plus": false,
+      "fill": 0.1,
+      "dims": "6'x14' dump trailer (~12 cu yd)",
+      "sub": "Single item minimum",
+      "desc": "Single items like a mattress, fridge, or couch",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/4 Load",
+      "shortName": "1/4 Load",
+      "price": 200,
+      "priceLow": 150,
+      "priceHigh": 250,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "6'x14' dump trailer (~12 cu yd)",
+      "sub": "About 3 cubic yards",
+      "desc": "Small pile, a few bulky items, or one-room pickup (1-2 pickup loads)",
+      "maxUnits": 7
+    },
+    {
+      "name": "1/2 Load",
+      "shortName": "1/2 Load",
+      "price": 312,
+      "priceLow": 250,
+      "priceHigh": 375,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "6'x14' dump trailer (~12 cu yd)",
+      "sub": "About 6 cubic yards (most common)",
+      "desc": "A garage bay, several pieces of furniture, or a shed's worth (2-3 pickup loads)",
+      "maxUnits": 14,
+      "popular": true
+    },
+    {
+      "name": "3/4 Load",
+      "shortName": "3/4 Load",
+      "price": 438,
+      "priceLow": 375,
+      "priceHigh": 500,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "6'x14' dump trailer (~12 cu yd)",
+      "sub": "About 9 cubic yards",
+      "desc": "Big garage clean-out, basement, or remodel debris (3-5 pickup loads)",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Load",
+      "shortName": "Full Load",
+      "price": 562,
+      "priceLow": 500,
+      "priceHigh": 625,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "6'x14' dump trailer (~12 cu yd)",
+      "sub": "About 12 cubic yards (best value)",
+      "desc": "Whole-house cleanouts, estates, and heavy furniture loads (4-6 pickup loads)",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [],
+  "disclaimerNote": "Labor, hauling, and dump fees included. Exact number is set free on-site before anything moves. Heavy materials (concrete, brick, dirt, shingles, tile) are quoted by weight.",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>

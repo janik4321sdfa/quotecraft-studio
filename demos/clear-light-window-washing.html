@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Window Cleaning Estimator — Concept Prototype for Clear Light Window Washing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #00a4a6;
+      --qc-accent-hover: #00898b;
+      --qc-accent-soft: rgba(0, 164, 166, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Clear Light Window Washing</strong> using publicly posted rates from
+    <a href="https://clearlightwindowwashing.com/pricing/" target="_blank" rel="noopener noreferrer">clearlightwindowwashing.com</a>. Not affiliated with Clear Light Window Washing.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Clear Light Window Washing: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://clearlightwindowwashing.com/pricing/" target="_blank" rel="noopener noreferrer">https://clearlightwindowwashing.com/pricing/</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "service",
+  "companyName": "Clear Light Window Washing",
+  "title": "Instant Window Cleaning Estimator",
+  "subtitle": "Concept prototype for Clear Light Window Washing · Petaluma, CA",
+  "phoneDisplay": "(707) 769-9796",
+  "phoneClean": "+17077699796",
+  "enableSms": true,
+  "sourceUrl": "https://clearlightwindowwashing.com/pricing/",
+  "defaultTierIdx": 1,
+  "tiers": [
+    {
+      "name": "Exterior-Only Window Cleaning",
+      "shortName": "Exterior Only",
+      "price": 200,
+      "priceLow": 200,
+      "priceHigh": 200,
+      "plus": true,
+      "fill": 0.4,
+      "dims": "$5/pane · $200 min (≤40 panes)",
+      "sub": "$5/pane · $200 min",
+      "desc": "Exterior-only window washing at $5 per pane with a $200 minimum for 40 panes or fewer.",
+      "unitCalc": {
+        "label": "Estimated Number of Window Panes",
+        "sliderHint": "Slide to your home's pane count",
+        "unit": "panes",
+        "unitSingular": "pane",
+        "unitRate": 5,
+        "min": 10,
+        "max": 100,
+        "step": 2,
+        "defaultVal": 40,
+        "minCharge": 200,
+        "plus": true
+      }
+    },
+    {
+      "name": "Interior & Exterior Window Cleaning",
+      "shortName": "Interior + Exterior",
+      "price": 200,
+      "priceLow": 200,
+      "priceHigh": 200,
+      "plus": true,
+      "fill": 0.75,
+      "dims": "$7/pane · $200 min (≤28 panes)",
+      "sub": "$7/pane · $200 min",
+      "desc": "Full-home inside & outside glass wash, sill wiping, cobweb removal, and quick screen wipe.",
+      "unitCalc": {
+        "label": "Estimated Number of Window Panes",
+        "sliderHint": "Slide to your home's pane count",
+        "unit": "panes",
+        "unitSingular": "pane",
+        "unitRate": 7,
+        "min": 10,
+        "max": 100,
+        "step": 2,
+        "defaultVal": 32,
+        "minCharge": 200,
+        "plus": true
+      },
+      "popular": true
+    },
+    {
+      "name": "Three-Story Window Washing",
+      "shortName": "3-Story Windows",
+      "price": 300,
+      "priceLow": 300,
+      "priceHigh": 300,
+      "plus": true,
+      "fill": 0.9,
+      "dims": "3-story minimum",
+      "sub": "$300 minimum",
+      "desc": "Window washing for three-story homes starting at a $300 minimum."
+    }
+  ],
+  "addons": [
+    {
+      "id": "skylight_ext",
+      "name": "Skylight Cleaning (Exterior Only)",
+      "price": 15,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "$15 each"
+    },
+    {
+      "id": "skylight_both",
+      "name": "Skylight Cleaning (Interior & Exterior)",
+      "price": 25,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "$25 each"
+    },
+    {
+      "id": "solar_1story",
+      "name": "Solar Panel Cleaning (1-Story, ≤20 panels)",
+      "price": 200,
+      "priceLow": 200,
+      "priceHigh": 200,
+      "note": "$200 minimum (2-story starts at $250)"
+    },
+    {
+      "id": "hardscape_pw",
+      "name": "Hardscape Pressure Washing",
+      "price": 200,
+      "priceLow": 200,
+      "priceHigh": 200,
+      "note": "$200 minimum (patios, pathways, decks)"
+    },
+    {
+      "id": "house_pw",
+      "name": "House Pressure Washing",
+      "price": 300,
+      "priceLow": 300,
+      "priceHigh": 300,
+      "note": "$300 minimum"
+    },
+    {
+      "id": "gutter_1story",
+      "name": "Gutter Cleaning (1-Story)",
+      "price": 300,
+      "priceLow": 300,
+      "priceHigh": 300,
+      "note": "$300 min (2-story $400 min)"
+    }
+  ],
+  "disclaimerNote": "Book more than one service same-day for 10% multi-service discount (no weekend discounts; card payment reduces discounts by 5%). Extra-large or extra-high panes may cost more.",
+  "serviceKind": "window",
+  "tierHeading": "Choose Window Cleaning Service",
+  "addonsHeading": "Screens, Skylights & Exterior Add-Ons"
+});
+  </script>
+</body>
+</html>

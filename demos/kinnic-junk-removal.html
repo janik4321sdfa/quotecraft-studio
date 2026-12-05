@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Instant Junk Removal Estimator — Concept Prototype for Kinnic Junk Removal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./engine.css"/>
+  <style>
+    :root {
+      --qc-accent: #517224;
+      --qc-accent-hover: #445f1e;
+      --qc-accent-soft: rgba(81, 114, 36, 0.1);
+      --qc-header-bg: #0f172a;
+    }
+  </style>
+</head>
+<body class="">
+  <div class="qc-proto-bar">
+    <strong>Unofficial Concept Prototype</strong> prepared for <strong>Kinnic Junk Removal</strong> using publicly posted rates from
+    <a href="https://kinnicjunkremoval.com/pricing" target="_blank" rel="noopener noreferrer">kinnicjunkremoval.com</a>. Not affiliated with Kinnic Junk Removal.
+  </div>
+
+  <main class="qc-page">
+    <div id="qc-app"></div>
+
+    <details class="qc-owner-box">
+      <summary>For the owner of Kinnic Junk Removal: How this installs on your site in 2 minutes ($0/month)</summary>
+      <div class="qc-owner-body">
+        <p>This estimator is 100% standalone HTML/CSS/JS — no SaaS subscription, no external tracking, and works on WordPress, Wix, Squarespace, Duda, or plain HTML. All rates are stored in a single editable config object so you can update prices anytime in 10 seconds.</p>
+        <div class="qc-code">&lt;iframe src="https://YOUR-SITE/pricing-calculator.html" style="width:100%;height:780px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <p>Want this customized with your exact logo, booking form / lead email webhook, or ZIP distance rules? Email <a href="mailto:jan.valasek01@gmail.com?subject=Customize%20Calculator%20Prototype">jan.valasek01@gmail.com</a> or visit <a href="../index.html">QuoteCraft Studio</a> — one-time flat price, zero recurring fees. Want this prototype removed immediately? Email <a href="mailto:jan.valasek01@gmail.com?subject=Remove%20Prototype">jan.valasek01@gmail.com</a> with "remove" and it comes down within 24 hours.</p>
+      </div>
+    </details>
+
+    <footer class="qc-footer">
+      Concept demo built by <a href="../index.html">QuoteCraft Studio</a> · All trademarks belong to their respective owners · Rates referenced from <a href="https://kinnicjunkremoval.com/pricing" target="_blank" rel="noopener noreferrer">https://kinnicjunkremoval.com/pricing</a>
+    </footer>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script>
+    window.initQuoteCraft({
+  "mode": "junk",
+  "companyName": "Kinnic Junk Removal",
+  "title": "Instant Junk Removal Estimator",
+  "subtitle": "Concept prototype for Kinnic Junk Removal · River Falls, WI",
+  "phoneDisplay": "(715) 749-6560",
+  "phoneClean": "+17157496560",
+  "enableSms": true,
+  "sourceUrl": "https://kinnicjunkremoval.com/pricing",
+  "defaultTierIdx": 2,
+  "tiers": [
+    {
+      "name": "Single Item (within 15 mi)",
+      "shortName": "Single Item (<15 mi)",
+      "price": 125,
+      "plus": false,
+      "fill": 0.1,
+      "dims": "7'x12'x4' trailer",
+      "sub": "Within 15 mi of River Falls",
+      "desc": "Minimum pickup for a single bulky item within 15 miles",
+      "maxUnits": 2
+    },
+    {
+      "name": "Single Item (15-25 mi)",
+      "shortName": "Single Item (15-25 mi)",
+      "price": 175,
+      "plus": false,
+      "fill": 0.12,
+      "dims": "7'x12'x4' trailer",
+      "sub": "15-25 mi from River Falls",
+      "desc": "Single-item pickup in the 15 to 25 mile radius",
+      "maxUnits": 2
+    },
+    {
+      "name": "1/4 Load",
+      "shortName": "1/4 Load",
+      "price": 225,
+      "plus": false,
+      "fill": 0.25,
+      "dims": "7'x12'x4' trailer (~12 cu yd)",
+      "sub": "1 pickup truck load",
+      "desc": "Roughly 1 pickup truck load of household junk or furniture",
+      "maxUnits": 7,
+      "popular": true
+    },
+    {
+      "name": "1/2 Load",
+      "shortName": "1/2 Load",
+      "price": 395,
+      "plus": false,
+      "fill": 0.5,
+      "dims": "7'x12'x4' trailer (~12 cu yd)",
+      "sub": "2 pickup loads",
+      "desc": "A living room's worth of furniture",
+      "maxUnits": 14
+    },
+    {
+      "name": "3/4 Load",
+      "shortName": "3/4 Load",
+      "price": 525,
+      "plus": false,
+      "fill": 0.75,
+      "dims": "7'x12'x4' trailer (~12 cu yd)",
+      "sub": "3 pickup loads",
+      "desc": "Several rooms of furniture or mid-size cleanout",
+      "maxUnits": 22
+    },
+    {
+      "name": "Full Load",
+      "shortName": "Full Load",
+      "price": 625,
+      "plus": false,
+      "fill": 1.0,
+      "dims": "7'x12'x4' trailer (~12 cu yd)",
+      "sub": "4 pickup loads",
+      "desc": "A packed one-car garage or whole-room cleanout",
+      "maxUnits": 999
+    }
+  ],
+  "addons": [
+    {
+      "id": "stairs-carry",
+      "name": "Stairs / Long Carry (>75 ft)",
+      "price": 25,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "+$25 per floor or per carry over 75 feet"
+    },
+    {
+      "id": "tire-car-off",
+      "name": "Car Tire (off rim)",
+      "price": 25,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Per tire"
+    },
+    {
+      "id": "tire-car-on",
+      "name": "Car Tire (on rim)",
+      "price": 35,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Per tire"
+    },
+    {
+      "id": "tire-truck-off",
+      "name": "Truck / SUV Tire (off rim)",
+      "price": 40,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Per tire"
+    },
+    {
+      "id": "tire-truck-on",
+      "name": "Truck / SUV Tire (on rim)",
+      "price": 55,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Per tire"
+    },
+    {
+      "id": "tv-under50",
+      "name": "Flat-Screen TV (under 50\")",
+      "price": 60,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Certified WI e-waste recycling"
+    },
+    {
+      "id": "tv-50plus",
+      "name": "Flat-Screen TV (50\"+)",
+      "price": 85,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Certified WI e-waste recycling"
+    },
+    {
+      "id": "tv-crt",
+      "name": "Tube / CRT TV or Monitor",
+      "price": 95,
+      "priceLow": null,
+      "priceHigh": null,
+      "note": "Certified WI e-waste recycling"
+    }
+  ],
+  "disclaimerNote": "Written price is a ceiling, never a floor. Free travel within 25 mi ($5/mi beyond). Heavy materials (concrete, dirt, roofing, brick) are 1.5x rate. Card payments add 3%. First-time customers get 10% off (up to $75).",
+  "itemHelper": [
+    {
+      "id": "sofa",
+      "label": "Sofa / Couch",
+      "units": 3
+    },
+    {
+      "id": "mattress",
+      "label": "Mattress / Box",
+      "units": 2
+    },
+    {
+      "id": "appliance",
+      "label": "Washer / Fridge",
+      "units": 2
+    },
+    {
+      "id": "dresser",
+      "label": "Dresser / Table",
+      "units": 2
+    },
+    {
+      "id": "chair",
+      "label": "Chair / Desk",
+      "units": 1
+    },
+    {
+      "id": "boxes",
+      "label": "5 Moving Boxes",
+      "units": 1
+    }
+  ]
+});
+  </script>
+</body>
+</html>
